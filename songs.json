@@ -1,5 +1,14 @@
-
 [
+  {
+    "title": "Weird Christmas",
+    "version": "Holy Speed Mix",
+    "type": "single",
+    "releaseDate": "2026-11-29",
+    "cover": "https://img.youtube.com/vi/75pyzTrC98A/hqdefault.jpg",
+    "youtube": "https://youtu.be/75pyzTrC98A?is=iJDr-FIgFbtaUVcG",
+    "spotify": "https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV",
+    "amazon": "https://music.amazon.de/artists/B0GTWVM9XX"
+  },
   {
     "title": "Turn it up",
     "version": "Dance Edit",
@@ -7,8 +16,8 @@
     "releaseDate": "2026-03-30",
     "cover": "https://img.youtube.com/vi/_TBXMj5wmxc/hqdefault.jpg",
     "youtube": "https://youtu.be/_TBXMj5wmxc?is=JWty8CkZIpbHeULz",
-    "spotify": "https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV",
-    "amazon": "https://music.amazon.de/artists/B0GTWVM9XX"
+    "spotify": "",
+    "amazon": ""
   },
   {
     "title": "Turn it up",
@@ -17,8 +26,8 @@
     "releaseDate": "2026-04-13",
     "cover": "https://img.youtube.com/vi/NHymIj2zL8w/hqdefault.jpg",
     "youtube": "https://youtu.be/NHymIj2zL8w?is=iG0EKJv-tceJVWQc",
-    "spotify": "https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV",
-    "amazon": "https://music.amazon.de/artists/B0GTWVM9XX"
+    "spotify": "",
+    "amazon": ""
   },
   {
     "title": "Turn it up",
@@ -27,8 +36,8 @@
     "releaseDate": "2026-04-06",
     "cover": "https://img.youtube.com/vi/IOdVaeB2zGY/hqdefault.jpg",
     "youtube": "https://youtu.be/IOdVaeB2zGY?is=s75x0p1NNhGgYXEr",
-    "spotify": "https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV",
-    "amazon": "https://music.amazon.de/artists/B0GTWVM9XX"
+    "spotify": "",
+    "amazon": ""
   },
   {
     "title": "LaPalma",
@@ -37,8 +46,8 @@
     "releaseDate": "2026-03-25",
     "cover": "https://img.youtube.com/vi/BotxYQyMAlM/hqdefault.jpg",
     "youtube": "https://youtu.be/BotxYQyMAlM?is=KI0NfBmKe4QCz1ZQ",
-    "spotify": "https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV",
-    "amazon": "https://music.amazon.de/artists/B0GTWVM9XX"
+    "spotify": "",
+    "amazon": ""
   },
   {
     "title": "Justine",
@@ -47,8 +56,8 @@
     "releaseDate": "2026-04-13",
     "cover": "https://img.youtube.com/vi/awBWUTJrsi8/hqdefault.jpg",
     "youtube": "https://youtu.be/awBWUTJrsi8?is=wHlHdu-bImFYrtUh",
-    "spotify": "https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV",
-    "amazon": "https://music.amazon.de/artists/B0GTWVM9XX"
+    "spotify": "",
+    "amazon": ""
   },
   {
     "title": "Justine",
@@ -57,8 +66,8 @@
     "releaseDate": "2026-03-30",
     "cover": "https://img.youtube.com/vi/aki_G6kkFOo/hqdefault.jpg",
     "youtube": "https://youtu.be/aki_G6kkFOo?is=HTOPhvEJgtQfT9rG",
-    "spotify": "https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV",
-    "amazon": "https://music.amazon.de/artists/B0GTWVM9XX"
+    "spotify": "",
+    "amazon": ""
   },
   {
     "title": "Justine",
@@ -67,8 +76,8 @@
     "releaseDate": "2026-04-20",
     "cover": "https://img.youtube.com/vi/YuMUOCtBMnQ/hqdefault.jpg",
     "youtube": "https://youtu.be/YuMUOCtBMnQ?is=Q6icNFvkJGyxrf9k",
-    "spotify": "https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV",
-    "amazon": "https://music.amazon.de/artists/B0GTWVM9XX"
+    "spotify": "",
+    "amazon": ""
   },
   {
     "title": "Justine",
@@ -77,8 +86,8 @@
     "releaseDate": "2026-04-06",
     "cover": "https://img.youtube.com/vi/RGWqLPv4nvY/hqdefault.jpg",
     "youtube": "https://youtu.be/RGWqLPv4nvY?is=ZtWmxR0U0G1UVotV",
-    "spotify": "https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV",
-    "amazon": "https://music.amazon.de/artists/B0GTWVM9XX"
+    "spotify": "",
+    "amazon": ""
   },
   {
     "title": "Blitz & Donner",
@@ -87,28 +96,28 @@
     "releaseDate": "2026-04-13",
     "cover": "https://img.youtube.com/vi/eHlRYouQR6E/hqdefault.jpg",
     "youtube": "https://youtu.be/eHlRYouQR6E?is=U6F6C6PQPShUzz9l",
-    "spotify": "https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV",
-    "amazon": "https://music.amazon.de/artists/B0GTWVM9XX"
+    "spotify": "",
+    "amazon": ""
   },
   {
-    "title": "R-M-B ... are here",
+    "title": "R-M-B … are here",
     "version": "",
     "type": "single",
     "releaseDate": "2026-04-20",
     "cover": "https://img.youtube.com/vi/fsgaUsAFrFU/hqdefault.jpg",
     "youtube": "https://youtu.be/fsgaUsAFrFU?is=8CisO6b0vK8IDTBM",
-    "spotify": "https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV",
-    "amazon": "https://music.amazon.de/artists/B0GTWVM9XX"
+    "spotify": "",
+    "amazon": ""
   },
   {
-    "title": "R-M-B ... are here",
+    "title": "R-M-B … are here",
     "version": "Club Mix",
     "type": "single",
     "releaseDate": "2026-04-27",
     "cover": "https://img.youtube.com/vi/pQMGWzQpCpk/hqdefault.jpg",
     "youtube": "https://youtu.be/pQMGWzQpCpk?is=sWnkSsgIdl2ddYAW",
-    "spotify": "https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV",
-    "amazon": "https://music.amazon.de/artists/B0GTWVM9XX"
+    "spotify": "",
+    "amazon": ""
   },
   {
     "title": "LaPalma",
@@ -117,8 +126,8 @@
     "releaseDate": "2026-04-13",
     "cover": "https://img.youtube.com/vi/FFgYktT2XBs/hqdefault.jpg",
     "youtube": "https://youtu.be/FFgYktT2XBs?is=PeGb5cBF4SnUcSz4",
-    "spotify": "https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV",
-    "amazon": "https://music.amazon.de/artists/B0GTWVM9XX"
+    "spotify": "",
+    "amazon": ""
   },
   {
     "title": "Die Pizza find ich spitza",
@@ -127,8 +136,8 @@
     "releaseDate": "2026-04-22",
     "cover": "https://img.youtube.com/vi/fMzJMtK0Tvc/hqdefault.jpg",
     "youtube": "https://youtu.be/fMzJMtK0Tvc?is=VfoIkdNV1hQKMnQo",
-    "spotify": "https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV",
-    "amazon": "https://music.amazon.de/artists/B0GTWVM9XX"
+    "spotify": "",
+    "amazon": ""
   },
   {
     "title": "No House, No Car, No Boat,",
@@ -137,38 +146,38 @@
     "releaseDate": "2026-04-27",
     "cover": "https://img.youtube.com/vi/ViiobhTAHqE/hqdefault.jpg",
     "youtube": "https://youtu.be/ViiobhTAHqE?is=kz5_5BqJ0EJKdhHY",
-    "spotify": "https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV",
-    "amazon": "https://music.amazon.de/artists/B0GTWVM9XX"
+    "spotify": "",
+    "amazon": ""
   },
   {
-    "title": "Bike'n'Fun",
+    "title": "Bike‘n‘Fun",
     "version": "Spanisch/Englisch Mix",
     "type": "single",
     "releaseDate": "2026-05-22",
     "cover": "https://img.youtube.com/vi/kjAzPH3lTak/hqdefault.jpg",
     "youtube": "https://youtu.be/kjAzPH3lTak?is=XMkqv7NofycYsHNA",
-    "spotify": "https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV",
-    "amazon": "https://music.amazon.de/artists/B0GTWVM9XX"
+    "spotify": "",
+    "amazon": ""
   },
   {
-    "title": "Bike'n'Fun",
+    "title": "Bike‘n‘Fun",
     "version": "Spanisch/Englisch Lili Mix",
     "type": "single",
     "releaseDate": "2026-05-25",
     "cover": "https://img.youtube.com/vi/5hGBpUnYiSM/hqdefault.jpg",
     "youtube": "https://youtu.be/5hGBpUnYiSM?is=M3ojZdlIvi4jnD1a",
-    "spotify": "https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV",
-    "amazon": "https://music.amazon.de/artists/B0GTWVM9XX"
+    "spotify": "",
+    "amazon": ""
   },
   {
-    "title": "Bike'n'Fun",
+    "title": "Bike‘n‘Fun",
     "version": "Spanisch/Englisch Siegmund Rockabilly Mix",
     "type": "single",
     "releaseDate": "2026-05-25",
     "cover": "https://img.youtube.com/vi/Ped3sWUE8PY/hqdefault.jpg",
     "youtube": "https://youtu.be/Ped3sWUE8PY?is=hO4F5IkIdAcg_bf2",
-    "spotify": "https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV",
-    "amazon": "https://music.amazon.de/artists/B0GTWVM9XX"
+    "spotify": "",
+    "amazon": ""
   },
   {
     "title": "Cycleholic",
@@ -177,18 +186,18 @@
     "releaseDate": "2026-07-24",
     "cover": "https://img.youtube.com/vi/fuOEw1DDcSM/hqdefault.jpg",
     "youtube": "https://youtu.be/fuOEw1DDcSM?is=ipnjhKoSHjSeWmjm",
-    "spotify": "https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV",
-    "amazon": "https://music.amazon.de/artists/B0GTWVM9XX"
+    "spotify": "",
+    "amazon": ""
   },
   {
     "title": "The Pulse of the Earth",
     "version": "Tribal Flute Mix",
     "type": "single",
-    "releaseDate": "2026-09-18",
+    "releaseDate": "2026-08-18",
     "cover": "https://img.youtube.com/vi/kg21wBqmves/hqdefault.jpg",
     "youtube": "https://youtu.be/kg21wBqmves?is=3gUbfnwezMchLpyQ",
-    "spotify": "https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV",
-    "amazon": "https://music.amazon.de/artists/B0GTWVM9XX"
+    "spotify": "",
+    "amazon": ""
   },
   {
     "title": "LaPalma",
@@ -197,8 +206,8 @@
     "releaseDate": "2026-10-05",
     "cover": "https://img.youtube.com/vi/xJInRUzUBcg/hqdefault.jpg",
     "youtube": "https://youtu.be/xJInRUzUBcg?is=ph2bEMBcGboUAbSK",
-    "spotify": "https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV",
-    "amazon": "https://music.amazon.de/artists/B0GTWVM9XX"
+    "spotify": "",
+    "amazon": ""
   },
   {
     "title": "LaPalma",
@@ -207,18 +216,8 @@
     "releaseDate": "2026-10-14",
     "cover": "https://img.youtube.com/vi/E_onL29z7n0/hqdefault.jpg",
     "youtube": "https://youtu.be/E_onL29z7n0?is=jcnoVqielSDIycda",
-    "spotify": "https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV",
-    "amazon": "https://music.amazon.de/artists/B0GTWVM9XX"
-  },
-  {
-    "title": "Step Up to the Beat",
-    "version": "",
-    "type": "single",
-    "releaseDate": "2026-11-16",
-    "cover": "https://img.youtube.com/vi/sbqbGV_wgnQ/hqdefault.jpg",
-    "youtube": "https://youtu.be/sbqbGV_wgnQ",
-    "spotify": "https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV",
-    "amazon": "https://music.amazon.de/artists/B0GTWVM9XX"
+    "spotify": "",
+    "amazon": ""
   },
   {
     "title": "Justine - Seven Heaven",
@@ -227,8 +226,8 @@
     "releaseDate": "2026-06-08",
     "cover": "images/justine-sh7-album.jpeg",
     "youtube": "https://youtube.com/playlist?list=OLAK5uy_n-9S7-5B3ZsIihnUN05MuYzFh8-0tHmPs&si=dA3hRkgRgsKAMNf-",
-    "spotify": "https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV",
-    "amazon": "https://music.amazon.de/artists/B0GTWVM9XX",
+    "spotify": "",
+    "amazon": "",
     "tracks": [
       "Summer Breeze Club Edit",
       "Summer Breeze Club Efit V2",
@@ -246,33 +245,33 @@
     "releaseDate": "2026-06-06",
     "cover": "images/tricolori.jpeg",
     "youtube": "https://youtube.com/playlist?list=OLAK5uy_khdZYLicuoY3Gk2C-C7jgcF-vyFQM86EA&si=YcZnJPenf3ez5glJ",
-    "spotify": "https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV",
-    "amazon": "https://music.amazon.de/artists/B0GTWVM9XX",
+    "spotify": "",
+    "amazon": "",
     "tracks": [
       "Chili Mix",
-      "KÃ¤se Mix",
+      "Käse Mix",
       "Knoblauch Mix"
     ]
   },
   {
-    "title": "Kein Haus, Kein Auto, Kein Boot ... zum Glück",
-    "version": "Summer '26 Mix l-Vl",
+    "title": "Kein Haus, Kein Auto, Kein Boot… zum Glück",
+    "version": "Summer ‘26 Mix l-Vl",
     "type": "album",
     "releaseDate": "2026-07-10",
     "cover": "images/keinhaus-album.jpeg",
     "youtube": "https://youtube.com/playlist?list=OLAK5uy_lHKx_4dxxPe29Ttz19A8n8tpB4KPn4vRY&si=KjeYWJQCfQEivOr4",
-    "spotify": "https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV",
-    "amazon": "https://music.amazon.de/artists/B0GTWVM9XX"
+    "spotify": "",
+    "amazon": ""
   },
   {
-    "title": "Cycleholic - 10 Gears of Rad'l Roll",
+    "title": "Cycleholic - 10 Gears of Rad‘l Roll",
     "version": "Album 10 Titel",
     "type": "album",
     "releaseDate": "2026-09-04",
     "cover": "images/cycleholic-10gorr-album.jpeg",
     "youtube": "https://youtube.com/playlist?list=OLAK5uy_kXFAdl_C76OUxGOuLr37wZwWtNoDVWbAk&si=nfYi9_7EPOapYieD",
-    "spotify": "https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV",
-    "amazon": "https://music.amazon.de/artists/B0GTWVM9XX",
+    "spotify": "",
+    "amazon": "",
     "tracks": [
       "Rockabilly 1st Gear",
       "Rockabilly 2nd Gear",
@@ -293,8 +292,8 @@
     "releaseDate": "2026-09-07",
     "cover": "images/cycleholic-13gatt-album.jpeg",
     "youtube": "https://youtube.com/playlist?list=OLAK5uy_kLYfDaX2CShAaoWUm0wuU__7Bz8Y9Y994&si=jl2pkhR_mTzzJrJs",
-    "spotify": "https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV",
-    "amazon": "https://music.amazon.de/artists/B0GTWVM9XX",
+    "spotify": "",
+    "amazon": "",
     "tracks": [
       "Rap-Mix",
       "Hip-Hop-Mix",
