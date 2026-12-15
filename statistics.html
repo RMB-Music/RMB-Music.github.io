@@ -1,1 +1,2077 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
 
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+
+<title>R.M.B. – Visitor Statistics</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet">
+
+<style>
+
+/* =====================================================
+   R.M.B. – STATISTICS DESIGN
+   ===================================================== */
+
+:root {
+    --background: #121820;
+    --panel: #262b35;
+    --display: #1c2530;
+    --silver: #a9b9cd;
+    --light: #e1ebf7;
+    --text: #c6d7eb;
+    --muted: #8e9eb1;
+    --green: #75ffad;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Michroma", sans-serif;
+    font-size: 12px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+header {
+    background: white;
+    text-align: center;
+}
+
+header img {
+    display: block;
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    padding: 18px;
+    background: var(--panel);
+    border-bottom: 1px solid #536173;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 11px;
+}
+
+nav a:hover {
+    color: white;
+}
+
+main {
+    width: 94%;
+    max-width: 1100px;
+    margin: 35px auto;
+}
+
+h1 {
+    text-align: center;
+    font-size: clamp(16px, 3vw, 25px);
+    font-weight: normal;
+    letter-spacing: 3px;
+    margin: 30px 0;
+}
+
+h2 {
+    font-size: 14px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    margin: 0 0 22px;
+}
+
+button,
+select,
+input {
+    font-family: inherit;
+    font-size: 11px;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid #65758a;
+    border-radius: 4px;
+    padding: 12px;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:hover {
+    border-color: var(--light);
+    background: #354150;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: default;
+}
+
+input {
+    min-width: 0;
+    max-width: 100%;
+    color-scheme: dark;
+}
+
+.status {
+    text-align: center;
+    color: var(--muted);
+    line-height: 1.8;
+    margin: 20px 0;
+    overflow-wrap: anywhere;
+}
+
+.admin-status {
+    color: var(--green);
+    text-align: center;
+    font-size: 10px;
+    margin-bottom: 25px;
+}
+
+
+/* =====================================================
+   FOUR COUNTER DISPLAYS
+   ===================================================== */
+
+.counter-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    margin: 35px auto 45px;
+}
+
+.counter {
+    position: relative;
+    min-width: 0;
+    padding: 6px;
+    border: 1px solid var(--silver);
+    border-radius: 5px;
+    background: var(--display);
+}
+
+.counter-inner {
+    position: relative;
+    background: var(--background);
+    border: 1px solid #384759;
+    border-radius: 3px;
+    text-align: center;
+    padding: 25px 8px;
+}
+
+.corner {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-color: var(--light);
+    border-style: solid;
+    border-width: 0;
+    pointer-events: none;
+}
+
+.corner.tl {
+    top: -1px;
+    left: -1px;
+    border-top-width: 2px;
+    border-left-width: 2px;
+}
+
+.corner.tr {
+    top: -1px;
+    right: -1px;
+    border-top-width: 2px;
+    border-right-width: 2px;
+}
+
+.corner.bl {
+    bottom: -1px;
+    left: -1px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+}
+
+.corner.br {
+    bottom: -1px;
+    right: -1px;
+    border-bottom-width: 2px;
+    border-right-width: 2px;
+}
+
+.counter-label {
+    color: #b9c5d4;
+    font-size: clamp(8px, 1.5vw, 13px);
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+}
+
+.counter-value {
+    font-family: monospace;
+    font-size: clamp(20px, 5.5vw, 58px);
+    font-weight: normal;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: .08em;
+    color: var(--text);
+    overflow-wrap: anywhere;
+    line-height: 1.3;
+}
+
+.counter-date {
+    color: var(--muted);
+    font-size: clamp(8px, 1.4vw, 11px);
+    margin-top: 15px;
+}
+
+
+/* =====================================================
+   CENTRAL DIAMOND
+   ===================================================== */
+
+.central-diamond {
+    position: absolute;
+    width: 27px;
+    height: 27px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    pointer-events: none;
+    filter: drop-shadow(0 0 4px #a9b9cd66);
+}
+
+.central-diamond svg {
+    width: 100%;
+    height: 100%;
+}
+
+
+/* =====================================================
+   STATISTICS PANELS
+   ===================================================== */
+
+.panel {
+    background: #1c2530;
+    border: 1px solid #65758a;
+    border-radius: 5px;
+    padding: 24px;
+    margin-bottom: 28px;
+}
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.custom-range {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.period-description {
+    text-align: center;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.8;
+    margin: 15px 0 25px;
+}
+
+.period-totals {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+
+.period-totals div {
+    background: var(--background);
+    padding: 15px 8px;
+    border: 1px solid #384759;
+}
+
+.period-totals strong {
+    display: block;
+    font-family: monospace;
+    font-size: 24px;
+    font-weight: normal;
+    margin-top: 12px;
+}
+
+
+/* =====================================================
+   VISITOR CHART
+   ===================================================== */
+
+.chart-scroll {
+    overflow-x: auto;
+    padding-bottom: 10px;
+}
+
+.chart {
+    display: flex;
+    align-items: stretch;
+    justify-content: space-around;
+    min-height: 220px;
+    gap: 10px;
+    border-bottom: 1px solid #536173;
+}
+
+.chart-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    flex: 1;
+    min-width: 46px;
+    max-width: 90px;
+    text-align: center;
+}
+
+.chart-number {
+    font-family: monospace;
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.chart-bar {
+    width: 65%;
+    margin: 0 auto;
+    background: linear-gradient(
+        to top,
+        #426b87,
+        #c6d7eb
+    );
+    border: 1px solid #a9b9cd;
+    border-radius: 3px 3px 0 0;
+}
+
+.chart-day {
+    font-size: 9px;
+    margin-top: 12px;
+}
+
+.chart-date {
+    font-size: 9px;
+    color: var(--muted);
+    margin: 7px 0 12px;
+}
+
+
+/* =====================================================
+   PAGE STATISTICS
+   ===================================================== */
+
+.page-row {
+    display: grid;
+    grid-template-columns: 120px 1fr 65px;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #384759;
+}
+
+.page-name {
+    font-size: 10px;
+}
+
+.page-track {
+    height: 12px;
+    background: #10161d;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.page-fill {
+    height: 100%;
+    background: linear-gradient(
+        to right,
+        #426b87,
+        #c6d7eb
+    );
+}
+
+.page-count {
+    text-align: right;
+    font-family: monospace;
+    font-size: 15px;
+}
+
+
+/* =====================================================
+   BROWSER MANAGEMENT
+   ===================================================== */
+
+.device-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.device-form input {
+    flex: 1;
+    min-width: 180px;
+}
+
+.device-info {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 2;
+}
+
+.device-entry {
+    padding: 18px 0;
+    border-bottom: 1px solid #384759;
+}
+
+.device-name {
+    color: var(--light);
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.device-details {
+    font-size: 10px;
+    color: var(--muted);
+    line-height: 1.9;
+    margin-bottom: 12px;
+}
+
+.remove-button {
+    color: #e5a5a5;
+    border-color: #805757;
+}
+
+.current-device {
+    color: var(--green);
+    font-size: 10px;
+    margin-top: 10px;
+}
+
+.access-panel {
+    max-width: 650px;
+    margin: 70px auto;
+    text-align: center;
+    line-height: 2;
+}
+
+.access-panel a {
+    display: inline-block;
+    padding: 14px 20px;
+    margin-top: 20px;
+    border: 1px solid var(--silver);
+    color: var(--text);
+    text-decoration: none;
+}
+
+footer {
+    border-top: 1px solid #536173;
+    padding: 25px 15px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+
+    .counter-grid {
+        gap: 24px;
+    }
+
+    .counter-inner {
+        padding: 20px 4px;
+    }
+
+    .counter-label {
+        letter-spacing: .4px;
+    }
+
+    .central-diamond {
+        width: 21px;
+        height: 21px;
+    }
+
+    .panel {
+        padding: 16px;
+    }
+
+    .page-row {
+        grid-template-columns: 85px 1fr 40px;
+        gap: 8px;
+    }
+
+    .page-name {
+        font-size: 8px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html">
+        <img src="rmb-banner.png" alt="R.M.B.">
+    </a>
+</header>
+
+<nav>
+    <a href="index.html">HOME</a>
+    <a href="music.html">MUSIC</a>
+    <a href="upcoming.html">UPCOMING</a>
+    <a href="about.html">ABOUT</a>
+    <a href="contact.html">CONTACT</a>
+
+    <button id="languageButton" type="button">
+        EN
+    </button>
+</nav>
+
+<main>
+
+<h1>VISITOR STATISTICS</h1>
+
+<div id="statusMessage" class="status"
+     data-i18n="checking">
+    Administratorzugang wird geprüft …
+</div>
+
+
+<!-- ==================================================
+     ACCESS CONTROL
+     ================================================== -->
+
+<section id="accessDenied"
+         class="panel access-panel"
+         hidden>
+
+    <h2 data-i18n="accessTitle">
+        GESCHÜTZTER BEREICH
+    </h2>
+
+    <p data-i18n="accessText">
+        Diese Statistik steht ausschließlich
+        dem Administrator zur Verfügung.
+    </p>
+
+    <a href="contact.html#guestbook"
+       data-i18n="backToAdmin">
+        ZUR ADMINISTRATOR-ANMELDUNG
+    </a>
+
+</section>
+
+
+<!-- ==================================================
+     PRIVATE DASHBOARD
+     ================================================== -->
+
+<div id="dashboard" hidden>
+
+    <div class="admin-status"
+         data-i18n="adminActive">
+        ● ADMINISTRATORZUGANG AKTIV
+    </div>
+
+    <div class="toolbar">
+
+        <button id="refreshButton"
+                type="button"
+                data-i18n="refresh">
+            AKTUALISIEREN
+        </button>
+
+        <button id="logoutButton"
+                type="button"
+                data-i18n="logout">
+            ABMELDEN
+        </button>
+
+    </div>
+
+
+    <!-- FOUR COUNTERS -->
+
+    <section class="counter-grid">
+
+        <div class="counter">
+            <div class="counter-inner">
+
+                <span class="corner tl"></span>
+                <span class="corner tr"></span>
+                <span class="corner bl"></span>
+                <span class="corner br"></span>
+
+                <div class="counter-label"
+                     data-i18n="today">
+                    BESUCHER HEUTE
+                </div>
+
+                <div id="visitorsToday"
+                     class="counter-value">
+                    ——————
+                </div>
+
+                <div id="todayDate"
+                     class="counter-date">
+                </div>
+
+            </div>
+        </div>
+
+        <div class="counter">
+            <div class="counter-inner">
+
+                <span class="corner tl"></span>
+                <span class="corner tr"></span>
+                <span class="corner bl"></span>
+                <span class="corner br"></span>
+
+                <div class="counter-label"
+                     data-i18n="yesterday">
+                    BESUCHER GESTERN
+                </div>
+
+                <div id="visitorsYesterday"
+                     class="counter-value">
+                    ——————
+                </div>
+
+                <div id="yesterdayDate"
+                     class="counter-date">
+                </div>
+
+            </div>
+        </div>
+
+        <div class="counter">
+            <div class="counter-inner">
+
+                <span class="corner tl"></span>
+                <span class="corner tr"></span>
+                <span class="corner bl"></span>
+                <span class="corner br"></span>
+
+                <div class="counter-label"
+                     data-i18n="totalVisitors">
+                    BESUCHER GESAMT
+                </div>
+
+                <div id="visitorsTotal"
+                     class="counter-value">
+                    ——————
+                </div>
+
+                <div class="counter-date"
+                     data-i18n="sinceStart">
+                    Seit Beginn
+                </div>
+
+            </div>
+        </div>
+
+        <div class="counter">
+            <div class="counter-inner">
+
+                <span class="corner tl"></span>
+                <span class="corner tr"></span>
+                <span class="corner bl"></span>
+                <span class="corner br"></span>
+
+                <div class="counter-label"
+                     data-i18n="pageViews">
+                    SEITENAUFRUFE
+                </div>
+
+                <div id="pageViewsTotal"
+                     class="counter-value">
+                    ——————
+                </div>
+
+                <div class="counter-date"
+                     data-i18n="sinceStart">
+                    Seit Beginn
+                </div>
+
+            </div>
+        </div>
+
+
+        <!-- CENTRAL FACETED DIAMOND -->
+
+        <div class="central-diamond"
+             aria-hidden="true">
+
+            <svg viewBox="0 0 40 36">
+
+                <g stroke="#d7e8f7"
+                   stroke-width=".6"
+                   stroke-linejoin="round">
+
+                    <path d="M10 3 H30 L38 12 L20 34 L2 12 Z"
+                          fill="#b8d5e9"/>
+
+                    <path d="M10 3 L13 12 L2 12 Z"
+                          fill="#eaf7ff"/>
+
+                    <path d="M10 3 H30 L27 12 H13 Z"
+                          fill="#f3faff"/>
+
+                    <path d="M30 3 L38 12 H27 Z"
+                          fill="#8ba9c4"/>
+
+                    <path d="M2 12 H13 L20 34 Z"
+                          fill="#688ba9"/>
+
+                    <path d="M13 12 H27 L20 34 Z"
+                          fill="#e4f3ff"/>
+
+                    <path d="M27 12 H38 L20 34 Z"
+                          fill="#426784"/>
+
+                    <path d="M10 3 L20 8 L30 3
+                             M20 8 L13 12
+                             M20 8 L27 12"
+                          fill="none"/>
+
+                </g>
+
+            </svg>
+
+        </div>
+
+    </section>
+
+
+    <!-- VISITOR HISTORY -->
+
+    <section class="panel">
+
+        <h2 data-i18n="visitorHistory">
+            BESUCHERVERLAUF
+        </h2>
+
+        <div class="toolbar">
+
+            <select id="periodSelect">
+
+                <option value="7" data-i18n="last7">
+                    Letzte 7 Tage
+                </option>
+
+                <option value="30" data-i18n="last30">
+                    Letzte 30 Tage
+                </option>
+
+                <option value="month" data-i18n="month">
+                    Aktueller Monat
+                </option>
+
+                <option value="year" data-i18n="year">
+                    Aktuelles Jahr
+                </option>
+
+                <option value="all" data-i18n="all">
+                    Gesamter Zeitraum
+                </option>
+
+                <option value="custom" data-i18n="custom">
+                    Individueller Zeitraum
+                </option>
+
+            </select>
+
+        </div>
+
+        <div id="customRange"
+             class="custom-range"
+             hidden>
+
+            <label for="startDate" data-i18n="from">
+                Von
+            </label>
+
+            <input id="startDate" type="date">
+
+            <label for="endDate" data-i18n="to">
+                Bis
+            </label>
+
+            <input id="endDate" type="date">
+
+            <button id="applyRange"
+                    type="button"
+                    data-i18n="apply">
+                ANWENDEN
+            </button>
+
+        </div>
+
+        <div id="periodDescription"
+             class="period-description">
+        </div>
+
+        <div class="period-totals">
+
+            <div>
+                <span data-i18n="periodVisitors">
+                    BESUCHER IM ZEITRAUM
+                </span>
+                <strong id="periodVisitors">—</strong>
+            </div>
+
+            <div>
+                <span data-i18n="periodViews">
+                    AUFRUFE IM ZEITRAUM
+                </span>
+                <strong id="periodViews">—</strong>
+            </div>
+
+        </div>
+
+        <div class="chart-scroll">
+            <div id="visitorChart" class="chart"></div>
+        </div>
+
+    </section>
+
+
+    <!-- PAGE STATISTICS -->
+
+    <section class="panel">
+
+        <h2 data-i18n="pageStatistics">
+            SEITENSTATISTIK
+        </h2>
+
+        <div class="period-description"
+             data-i18n="selectedPeriod">
+            Seitenaufrufe im ausgewählten Zeitraum
+        </div>
+
+        <div id="pageStatistics"></div>
+
+    </section>
+
+
+    <!-- BROWSER MANAGEMENT -->
+
+    <section class="panel">
+
+        <h2 data-i18n="browserManagement">
+            BROWSER- UND GERÄTEVERWALTUNG
+        </h2>
+
+        <div class="device-info"
+             data-i18n="browserExplanation">
+
+            Eigene Browser können dauerhaft von
+            der Besucherzählung ausgeschlossen werden.
+
+        </div>
+
+        <p id="currentDeviceInfo"
+           class="device-info">
+        </p>
+
+        <form id="excludeDeviceForm"
+              class="device-form">
+
+            <input id="deviceLabel"
+                   type="text"
+                   maxlength="100"
+                   required
+                   placeholder="Gerätebezeichnung">
+
+            <button type="submit"
+                    id="excludeDeviceButton"
+                    data-i18n="excludeBrowser">
+                BROWSER AUSSCHLIESSEN
+            </button>
+
+        </form>
+
+        <div id="deviceList"></div>
+
+    </section>
+
+    <div class="status"
+         data-i18n="countExplanation">
+
+        Besucherzahlen basieren auf eindeutigen
+        Browserkennungen mit erteilter Einwilligung.
+        Sie entsprechen nicht zwingend der Anzahl
+        unterschiedlicher Personen.
+
+    </div>
+
+</div>
+
+</main>
+
+<footer>
+    R.M.B. · Independent Electronic Music
+</footer>
+
+
+<script type="module">
+
+/* =====================================================
+   FIREBASE IMPORTS
+   ===================================================== */
+
+import {
+    getApp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+    getAuth,
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+    getFirestore,
+    collection,
+    getDocsFromServer
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+import "./visitor-counter.js";
+
+
+/* =====================================================
+   CONFIGURATION
+   ===================================================== */
+
+const ADMIN_UID = "z3NvAch8b4fQzgucRtBfk2I4o912";
+
+const TIME_ZONE = "Europe/Berlin";
+
+const PAGES = [
+    ["home", "HOME"],
+    ["music", "MUSIC"],
+    ["upcoming", "UPCOMING"],
+    ["about", "ABOUT"],
+    ["social", "SOCIAL MEDIA"],
+    ["guestbook", "GUESTBOOK"]
+];
+
+const $ = id => document.getElementById(id);
+
+let auth;
+let db;
+
+let views = [];
+let excludedBrowsers = [];
+let excludedSessions = new Set();
+
+let loading = false;
+let authGeneration = 0;
+let loaded = false;
+
+let language = "de";
+
+try {
+
+    language = localStorage.getItem(
+        "rmb_statistics_language"
+    ) || (
+        navigator.language.toLowerCase().startsWith("de")
+            ? "de"
+            : "en"
+    );
+
+} catch {
+    // Default language
+}
+
+if (!["de", "en"].includes(language)) {
+    language = "de";
+}
+
+
+/* =====================================================
+   TRANSLATIONS
+   ===================================================== */
+
+const translations = {
+
+    de: {
+
+        checking: "Administratorzugang wird geprüft …",
+        accessTitle: "GESCHÜTZTER BEREICH",
+        accessText: "Diese Statistik steht ausschließlich dem Administrator zur Verfügung.",
+        backToAdmin: "ZUR ADMINISTRATOR-ANMELDUNG",
+        adminActive: "● ADMINISTRATORZUGANG AKTIV",
+        refresh: "AKTUALISIEREN",
+        logout: "ABMELDEN",
+
+        today: "BESUCHER HEUTE",
+        yesterday: "BESUCHER GESTERN",
+        totalVisitors: "BESUCHER GESAMT",
+        pageViews: "SEITENAUFRUFE",
+        sinceStart: "Seit Beginn",
+
+        visitorHistory: "BESUCHERVERLAUF",
+        last7: "Letzte 7 Tage",
+        last30: "Letzte 30 Tage",
+        month: "Aktueller Monat",
+        year: "Aktuelles Jahr",
+        all: "Gesamter Zeitraum",
+        custom: "Individueller Zeitraum",
+        from: "Von",
+        to: "Bis",
+        apply: "ANWENDEN",
+
+        periodVisitors: "BESUCHER IM ZEITRAUM",
+        periodViews: "AUFRUFE IM ZEITRAUM",
+
+        pageStatistics: "SEITENSTATISTIK",
+        selectedPeriod: "Seitenaufrufe im ausgewählten Zeitraum",
+
+        browserManagement: "BROWSER- UND GERÄTEVERWALTUNG",
+
+        browserExplanation: "Eigene Browser können dauerhaft von der Besucherzählung ausgeschlossen werden.",
+
+        excludeBrowser: "BROWSER AUSSCHLIESSEN",
+        deviceLabel: "Gerätebezeichnung",
+        currentBrowser: "Aktueller Browser",
+        currentExcluded: "● Dieser Browser ist ausgeschlossen.",
+        remove: "AUSSCHLUSS AUFHEBEN",
+        confirmRemove: "Diesen Browser wieder für zukünftige Besuche freigeben?",
+        noDevices: "Keine Browser ausgeschlossen.",
+
+        loading: "Statistik wird geladen …",
+        updated: "Zuletzt aktualisiert",
+        error: "Statistik konnte nicht geladen werden.",
+        actionError: "Aktion konnte nicht ausgeführt werden.",
+        invalidRange: "Bitte einen gültigen Zeitraum auswählen.",
+        noData: "Noch keine Besucher erfasst.",
+
+        countExplanation: "Besucherzahlen basieren auf eindeutigen Browserkennungen mit erteilter Einwilligung. Sie entsprechen nicht zwingend der Anzahl unterschiedlicher Personen.",
+
+        groupedChart: "Darstellung in zusammengefassten Zeitabschnitten"
+
+    },
+
+    en: {
+
+        checking: "Checking administrator access …",
+        accessTitle: "RESTRICTED AREA",
+        accessText: "These statistics are available to the administrator only.",
+        backToAdmin: "BACK TO ADMINISTRATOR LOGIN",
+        adminActive: "● ADMINISTRATOR ACCESS ACTIVE",
+        refresh: "REFRESH",
+        logout: "LOG OUT",
+
+        today: "VISITORS TODAY",
+        yesterday: "VISITORS YESTERDAY",
+        totalVisitors: "TOTAL VISITORS",
+        pageViews: "PAGE VIEWS",
+        sinceStart: "Since tracking began",
+
+        visitorHistory: "VISITOR HISTORY",
+        last7: "Last 7 days",
+        last30: "Last 30 days",
+        month: "Current month",
+        year: "Current year",
+        all: "All time",
+        custom: "Custom date range",
+        from: "From",
+        to: "To",
+        apply: "APPLY",
+
+        periodVisitors: "VISITORS IN PERIOD",
+        periodViews: "VIEWS IN PERIOD",
+
+        pageStatistics: "PAGE STATISTICS",
+        selectedPeriod: "Page views in the selected period",
+
+        browserManagement: "BROWSER AND DEVICE MANAGEMENT",
+
+        browserExplanation: "Your own browsers can be permanently excluded from visitor tracking.",
+
+        excludeBrowser: "EXCLUDE BROWSER",
+        deviceLabel: "Device name",
+        currentBrowser: "Current browser",
+        currentExcluded: "● This browser is excluded.",
+        remove: "REMOVE EXCLUSION",
+        confirmRemove: "Include future visits from this browser again?",
+        noDevices: "No excluded browsers.",
+
+        loading: "Loading statistics …",
+        updated: "Last updated",
+        error: "Statistics could not be loaded.",
+        actionError: "The action could not be completed.",
+        invalidRange: "Please select a valid date range.",
+        noData: "No visitors recorded yet.",
+
+        countExplanation: "Visitor counts are based on unique browser identifiers with consent. They do not necessarily represent individual people.",
+
+        groupedChart: "Chart displayed in grouped time intervals"
+
+    }
+};
+
+function t(key) {
+    return translations[language][key] || key;
+}
+
+function locale() {
+    return language === "de" ? "de-DE" : "en-GB";
+}
+
+function setLanguage(nextLanguage) {
+
+    language = nextLanguage;
+
+    document.documentElement.lang = language;
+
+    try {
+
+        localStorage.setItem(
+            "rmb_statistics_language",
+            language
+        );
+
+    } catch {
+        // Storage unavailable
+    }
+
+    document.querySelectorAll("[data-i18n]")
+        .forEach(element => {
+
+            element.textContent =
+                t(element.dataset.i18n);
+
+        });
+
+    $("languageButton").textContent =
+        language === "de" ? "EN" : "DE";
+
+    $("deviceLabel").placeholder = t("deviceLabel");
+
+    if (loaded && isAdmin()) {
+        renderDashboard();
+    }
+}
+
+$("languageButton").addEventListener("click", () => {
+
+    setLanguage(
+        language === "de" ? "en" : "de"
+    );
+
+});
+
+
+/* =====================================================
+   DATE AND TIME FUNCTIONS
+   ===================================================== */
+
+function dateKey(date = new Date()) {
+
+    const parts = new Intl.DateTimeFormat("en-GB", {
+
+        timeZone: TIME_ZONE,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+
+    }).formatToParts(date);
+
+    const get = type =>
+        parts.find(part => part.type === type).value;
+
+    return `${get("year")}-${get("month")}-${get("day")}`;
+}
+
+function shiftDay(key, amount) {
+
+    const date = new Date(`${key}T12:00:00Z`);
+
+    date.setUTCDate(
+        date.getUTCDate() + amount
+    );
+
+    return date.toISOString().slice(0, 10);
+}
+
+function formatDate(key, options = {}) {
+
+    return new Intl.DateTimeFormat(locale(), {
+
+        timeZone: TIME_ZONE,
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        ...options
+
+    }).format(
+        new Date(`${key}T12:00:00Z`)
+    );
+}
+
+function formatTimestamp(timestamp) {
+
+    if (!timestamp?.toDate) {
+        return "—";
+    }
+
+    return timestamp.toDate().toLocaleString(
+        locale(),
+        { timeZone: TIME_ZONE }
+    );
+}
+
+function counterNumber(number) {
+
+    return String(number).padStart(6, "0");
+}
+
+function uniqueVisitors(records) {
+
+    return new Set(
+        records.map(record => record.browserId)
+    ).size;
+}
+
+
+/* =====================================================
+   ADMINISTRATOR ACCESS
+   ===================================================== */
+
+function isAdmin() {
+
+    return auth?.currentUser?.uid === ADMIN_UID;
+}
+
+function clearDashboard() {
+
+    views = [];
+    excludedBrowsers = [];
+    excludedSessions = new Set();
+
+    loaded = false;
+
+    $("dashboard").hidden = true;
+
+    [
+        "visitorsToday",
+        "visitorsYesterday",
+        "visitorsTotal",
+        "pageViewsTotal",
+        "periodVisitors",
+        "periodViews"
+
+    ].forEach(id => {
+
+        $(id).textContent = "—";
+
+    });
+
+    $("visitorChart").replaceChildren();
+    $("pageStatistics").replaceChildren();
+    $("deviceList").replaceChildren();
+
+}
+
+async function start() {
+
+    setLanguage(language);
+
+    try {
+
+        await window.RMBStatistics.initialize();
+
+        const app = getApp();
+
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        onAuthStateChanged(auth, async user => {
+
+            const generation = ++authGeneration;
+
+            clearDashboard();
+
+            if (!user || user.uid !== ADMIN_UID) {
+
+                $("accessDenied").hidden = false;
+                $("statusMessage").textContent = "";
+
+                return;
+            }
+
+            $("accessDenied").hidden = true;
+            $("dashboard").hidden = false;
+
+            try {
+
+                await loadStatistics(generation);
+
+            } catch (error) {
+
+                showError(error);
+
+            }
+
+        });
+
+    } catch (error) {
+
+        showError(error);
+
+    }
+}
+
+
+/* =====================================================
+   LOAD FIRESTORE DATA
+   ===================================================== */
+
+async function loadStatistics(
+    generation = authGeneration
+) {
+
+    if (!isAdmin() || loading) {
+        return;
+    }
+
+    loading = true;
+
+    $("refreshButton").disabled = true;
+    $("statusMessage").textContent = t("loading");
+
+    try {
+
+        const [
+
+            viewSnapshot,
+            browserSnapshot,
+            sessionSnapshot
+
+        ] = await Promise.all([
+
+            getDocsFromServer(
+                collection(db, "statisticsPageViews")
+            ),
+
+            getDocsFromServer(
+                collection(db, "statisticsExcludedBrowsers")
+            ),
+
+            getDocsFromServer(
+                collection(db, "statisticsExcludedSessions")
+            )
+
+        ]);
+
+        if (
+            !isAdmin() ||
+            generation !== authGeneration
+        ) {
+            return;
+        }
+
+        excludedBrowsers = browserSnapshot.docs.map(
+            item => ({
+                id: item.id,
+                ...item.data()
+            })
+        );
+
+        excludedSessions = new Set(
+            sessionSnapshot.docs.map(item => item.id)
+        );
+
+        views = viewSnapshot.docs
+
+            .map(item => item.data())
+
+            .filter(item => {
+
+                return item.createdAt?.toDate &&
+                    typeof item.browserId === "string" &&
+                    !excludedSessions.has(item.sessionId);
+
+            })
+
+            .map(item => ({
+
+                ...item,
+
+                day: dateKey(
+                    item.createdAt.toDate()
+                )
+
+            }))
+
+            .sort((a, b) =>
+                a.day.localeCompare(b.day)
+            );
+
+        loaded = true;
+
+        renderDashboard();
+
+        $("statusMessage").textContent =
+            `${t("updated")}: ` +
+            new Date().toLocaleString(locale(), {
+                timeZone: TIME_ZONE
+            });
+
+    } finally {
+
+        loading = false;
+
+        $("refreshButton").disabled = false;
+
+    }
+}
+
+
+/* =====================================================
+   FOUR MAIN COUNTERS
+   ===================================================== */
+
+function renderCounters() {
+
+    const today = dateKey();
+    const yesterday = shiftDay(today, -1);
+
+    const todayViews = views.filter(
+        item => item.day === today
+    );
+
+    const yesterdayViews = views.filter(
+        item => item.day === yesterday
+    );
+
+    $("visitorsToday").textContent =
+        counterNumber(uniqueVisitors(todayViews));
+
+    $("visitorsYesterday").textContent =
+        counterNumber(uniqueVisitors(yesterdayViews));
+
+    $("visitorsTotal").textContent =
+        counterNumber(uniqueVisitors(views));
+
+    $("pageViewsTotal").textContent =
+        counterNumber(views.length);
+
+    $("todayDate").textContent =
+        formatDate(today);
+
+    $("yesterdayDate").textContent =
+        formatDate(yesterday);
+}
+
+
+/* =====================================================
+   SELECTED TIME PERIOD
+   ===================================================== */
+
+function getSelectedRange() {
+
+    const today = dateKey();
+
+    const selection = $("periodSelect").value;
+
+    let start = shiftDay(today, -6);
+    let end = today;
+
+    switch (selection) {
+
+        case "30":
+
+            start = shiftDay(today, -29);
+            break;
+
+        case "month":
+
+            start = today.slice(0, 7) + "-01";
+            break;
+
+        case "year":
+
+            start = today.slice(0, 4) + "-01-01";
+            break;
+
+        case "all":
+
+            start = views[0]?.day || today;
+            break;
+
+        case "custom":
+
+            start = $("startDate").value;
+            end = $("endDate").value;
+            break;
+    }
+
+    if (
+        !start ||
+        !end ||
+        start > end ||
+        end > today
+    ) {
+
+        return null;
+    }
+
+    return { start, end };
+}
+
+
+/* =====================================================
+   VISITOR HISTORY CHART
+   ===================================================== */
+
+function renderChart(records, range) {
+
+    const chart = $("visitorChart");
+
+    chart.replaceChildren();
+
+    const dayCount = Math.round(
+
+        (
+            Date.parse(range.end) -
+            Date.parse(range.start)
+        ) / 86400000
+
+    ) + 1;
+
+    const groupSize = Math.max(
+        1,
+        Math.ceil(dayCount / 60)
+    );
+
+    const groups = [];
+
+    for (
+        let offset = 0;
+        offset < dayCount;
+        offset += groupSize
+    ) {
+
+        const start = shiftDay(
+            range.start,
+            offset
+        );
+
+        const end = shiftDay(
+
+            range.start,
+
+            Math.min(
+                offset + groupSize - 1,
+                dayCount - 1
+            )
+
+        );
+
+        const groupRecords = records.filter(
+            item => item.day >= start &&
+                    item.day <= end
+        );
+
+        groups.push({
+
+            start,
+            end,
+            count: uniqueVisitors(groupRecords)
+
+        });
+    }
+
+    const max = Math.max(
+        1,
+        ...groups.map(group => group.count)
+    );
+
+    chart.style.minWidth =
+        `${Math.max(280, groups.length * 55)}px`;
+
+    for (const group of groups) {
+
+        const column = document.createElement("div");
+        column.className = "chart-column";
+
+        const number = document.createElement("div");
+        number.className = "chart-number";
+        number.textContent = group.count;
+
+        const bar = document.createElement("div");
+        bar.className = "chart-bar";
+
+        bar.style.height =
+            `${Math.max(2, group.count / max * 150)}px`;
+
+        const dayLabel = document.createElement("div");
+        dayLabel.className = "chart-day";
+
+        dayLabel.textContent = groupSize === 1
+
+            ? new Intl.DateTimeFormat(locale(), {
+
+                weekday: "short",
+                timeZone: TIME_ZONE
+
+            }).format(
+                new Date(`${group.start}T12:00:00Z`)
+            )
+
+            : `${groupSize} ${language === "de"
+                ? "Tage"
+                : "days"}`;
+
+        if (groupSize > 1) {
+
+            const actualDays = Math.round(
+                (
+                    Date.parse(group.end) -
+                    Date.parse(group.start)
+                ) / 86400000
+            ) + 1;
+
+            dayLabel.textContent =
+                `${actualDays} ${language === "de"
+                    ? "Tage"
+                    : "days"}`;
+        }
+
+        const dateLabel = document.createElement("div");
+        dateLabel.className = "chart-date";
+
+        const shortDate = key =>
+            formatDate(key, {
+                year: undefined
+            });
+
+        dateLabel.textContent = groupSize === 1
+
+            ? shortDate(group.start)
+
+            : `${shortDate(group.start)} – ${shortDate(group.end)}`;
+
+        column.title =
+            `${formatDate(group.start)} – ` +
+            `${formatDate(group.end)}: ${group.count}`;
+
+        column.append(
+            number,
+            bar,
+            dayLabel,
+            dateLabel
+        );
+
+        chart.append(column);
+
+    }
+
+    if (groupSize > 1) {
+
+        $("periodDescription").textContent +=
+            ` · ${t("groupedChart")}`;
+
+    }
+}
+
+
+/* =====================================================
+   PAGE BREAKDOWN
+   ===================================================== */
+
+function renderPageStatistics(records) {
+
+    const container = $("pageStatistics");
+
+    container.replaceChildren();
+
+    const counts = PAGES.map(([key, label]) => ({
+
+        label,
+
+        count: records.filter(
+            item => item.page === key
+        ).length
+
+    }));
+
+    const max = Math.max(
+        1,
+        ...counts.map(item => item.count)
+    );
+
+    for (const item of counts) {
+
+        const row = document.createElement("div");
+        row.className = "page-row";
+
+        const name = document.createElement("div");
+        name.className = "page-name";
+        name.textContent = item.label;
+
+        const track = document.createElement("div");
+        track.className = "page-track";
+
+        const fill = document.createElement("div");
+        fill.className = "page-fill";
+
+        fill.style.width =
+            `${item.count / max * 100}%`;
+
+        track.append(fill);
+
+        const count = document.createElement("div");
+        count.className = "page-count";
+        count.textContent = item.count;
+
+        row.append(name, track, count);
+
+        container.append(row);
+
+    }
+}
+
+
+/* =====================================================
+   BROWSER MANAGEMENT
+   ===================================================== */
+
+function renderDevices() {
+
+    const container = $("deviceList");
+
+    container.replaceChildren();
+
+    const information =
+        window.RMBStatistics.detectDeviceInformation();
+
+    const currentId =
+        window.RMBStatistics.getCurrentBrowserId();
+
+    const currentExcluded = excludedBrowsers.some(
+        item => item.id === currentId
+    );
+
+    $("currentDeviceInfo").textContent =
+
+        `${t("currentBrowser")}: ` +
+        `${information.device} · ` +
+        `${information.browser} · ` +
+        `${information.operatingSystem}`;
+
+    $("excludeDeviceButton").disabled =
+        currentExcluded;
+
+    $("deviceLabel").disabled =
+        currentExcluded;
+
+    if (!excludedBrowsers.length) {
+
+        const empty = document.createElement("p");
+
+        empty.className = "device-info";
+        empty.textContent = t("noDevices");
+
+        container.append(empty);
+
+        return;
+    }
+
+    for (const item of excludedBrowsers) {
+
+        const entry = document.createElement("div");
+        entry.className = "device-entry";
+
+        const name = document.createElement("div");
+        name.className = "device-name";
+        name.textContent = item.label;
+
+        const details = document.createElement("div");
+        details.className = "device-details";
+
+        details.textContent =
+
+            `${item.device} · ` +
+            `${item.browser} · ` +
+            `${item.operatingSystem} · ` +
+            `${formatTimestamp(item.excludedAt)}`;
+
+        const remove = document.createElement("button");
+
+        remove.type = "button";
+        remove.className = "remove-button";
+        remove.textContent = t("remove");
+
+        remove.addEventListener("click", async () => {
+
+            if (
+                !isAdmin() ||
+                !confirm(t("confirmRemove"))
+            ) {
+                return;
+            }
+
+            remove.disabled = true;
+
+            try {
+
+                await window.RMBStatistics
+                    .removeBrowserExclusion(item.id);
+
+                await loadStatistics();
+
+            } catch (error) {
+
+                showError(error, "actionError");
+
+            } finally {
+
+                remove.disabled = false;
+
+            }
+
+        });
+
+        entry.append(name, details, remove);
+
+        if (item.id === currentId) {
+
+            const marker = document.createElement("div");
+
+            marker.className = "current-device";
+            marker.textContent = t("currentExcluded");
+
+            entry.append(marker);
+
+        }
+
+        container.append(entry);
+
+    }
+}
+
+
+/* =====================================================
+   RENDER COMPLETE DASHBOARD
+   ===================================================== */
+
+function renderDashboard() {
+
+    if (!isAdmin() || !loaded) {
+        return;
+    }
+
+    renderCounters();
+    renderDevices();
+    renderSelectedPeriod();
+
+}
+
+function renderSelectedPeriod() {
+
+    if (!isAdmin() || !loaded) {
+        return;
+    }
+
+    const range = getSelectedRange();
+
+    if (!range) {
+
+        $("periodDescription").textContent =
+            t("invalidRange");
+
+        $("visitorChart").replaceChildren();
+        $("pageStatistics").replaceChildren();
+
+        $("periodVisitors").textContent = "—";
+        $("periodViews").textContent = "—";
+
+        return;
+    }
+
+    const records = views.filter(
+        item => item.day >= range.start &&
+                item.day <= range.end
+    );
+
+    $("periodDescription").textContent =
+
+        `${formatDate(range.start)} – ` +
+        `${formatDate(range.end)}`;
+
+    $("periodVisitors").textContent =
+        uniqueVisitors(records);
+
+    $("periodViews").textContent =
+        records.length;
+
+    renderChart(records, range);
+    renderPageStatistics(records);
+
+}
+
+
+/* =====================================================
+   EVENT HANDLERS
+   ===================================================== */
+
+function showError(error, key = "error") {
+
+    console.error("R.M.B. Statistics:", error);
+
+    $("statusMessage").textContent =
+        `${t(key)} ${error?.code || ""}`;
+
+}
+
+$("refreshButton").addEventListener("click", () => {
+
+    loadStatistics().catch(showErrorWrapper);
+
+});
+
+function showErrorWrapper(error) {
+    showError(error);
+}
+
+$("logoutButton").addEventListener("click", async () => {
+
+    try {
+
+        await signOut(auth);
+
+        window.location.href =
+            "contact.html#guestbook";
+
+    } catch (error) {
+
+        showError(error, "actionError");
+
+    }
+
+});
+
+$("periodSelect").addEventListener("change", () => {
+
+    const custom =
+        $("periodSelect").value === "custom";
+
+    $("customRange").hidden = !custom;
+
+    if (custom) {
+
+        $("startDate").value =
+            shiftDay(dateKey(), -6);
+
+        $("endDate").value = dateKey();
+
+        $("startDate").max = dateKey();
+        $("endDate").max = dateKey();
+
+    }
+
+    renderSelectedPeriod();
+
+});
+
+$("applyRange").addEventListener("click", () => {
+
+    renderSelectedPeriod();
+
+});
+
+$("excludeDeviceForm").addEventListener(
+    "submit",
+    async event => {
+
+        event.preventDefault();
+
+        if (!isAdmin()) {
+            return;
+        }
+
+        const label = $("deviceLabel").value.trim();
+
+        if (!label) {
+            return;
+        }
+
+        $("excludeDeviceButton").disabled = true;
+
+        try {
+
+            await window.RMBStatistics
+                .excludeCurrentBrowser(label);
+
+            $("deviceLabel").value = "";
+
+            await loadStatistics();
+
+        } catch (error) {
+
+            showError(error, "actionError");
+
+            $("excludeDeviceButton").disabled = false;
+
+        }
+    }
+);
+
+
+/* =====================================================
+   AUTOMATIC REFRESH
+   ===================================================== */
+
+setInterval(() => {
+
+    if (
+        isAdmin() &&
+        !document.hidden &&
+        loaded &&
+        !loading
+    ) {
+
+        loadStatistics().catch(showErrorWrapper);
+
+    }
+
+}, 300000);
+
+
+/* =====================================================
+   START APPLICATION
+   ===================================================== */
+
+start();
+
+</script>
+
+</body>
+</html>
