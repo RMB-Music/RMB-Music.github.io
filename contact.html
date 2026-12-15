@@ -68,17 +68,13 @@
       font-weight: bold;
       letter-spacing: 1px;
       font-family: 'Michroma', sans-serif;
-      transition:
-        color .2s ease,
-        text-shadow .2s ease;
+      transition: color .2s ease, text-shadow .2s ease;
     }
 
     nav a:hover,
     nav a:focus-visible {
       color: #ffffff;
     }
-
-    /* SILBERWEISSER LICHTSCHEIN */
 
     nav a.active,
     .contact-toggle.active {
@@ -209,7 +205,7 @@
     }
 
     /* ====================================
-       KONTAKT-KACHELN
+       KONTAKT UND SOCIAL MEDIA
     ==================================== */
 
     .tile {
@@ -295,7 +291,7 @@
     }
 
     /* ====================================
-       SPRACHUMSCHALTUNG DE | EN
+       SPRACHUMSCHALTUNG
     ==================================== */
 
     .language-switch {
@@ -315,9 +311,7 @@
       font-size: 11px;
       font-weight: bold;
       cursor: pointer;
-      transition:
-        color .2s ease,
-        text-shadow .2s ease;
+      transition: color .2s ease, text-shadow .2s ease;
     }
 
     .language-button:hover,
@@ -398,8 +392,6 @@
       resize: vertical;
     }
 
-    /* MAXIMAL 250 ZEICHEN */
-
     .character-count {
       margin-top: -5px;
       text-align: right;
@@ -410,8 +402,6 @@
     .character-count.limit {
       color: #ffcc75;
     }
-
-    /* GRUENER ABSENDE-BUTTON */
 
     .guestbook-submit {
       width: 100%;
@@ -432,14 +422,15 @@
         color .2s ease;
     }
 
-    .guestbook-submit:hover {
+    .guestbook-submit:hover:not(:disabled) {
       background: rgba(25,95,55,.9);
       color: #ffffff;
       box-shadow: 0 0 15px rgba(95,255,155,.45);
     }
 
-    .guestbook-submit:active {
-      background: #20583b;
+    .guestbook-submit:disabled {
+      opacity: .5;
+      cursor: default;
     }
 
     .guestbook-note {
@@ -450,6 +441,10 @@
       margin: 3px 0 0;
     }
 
+    .guestbook-note a {
+      color: #9db5d4;
+    }
+
     .guestbook-status {
       padding: 14px;
       background: #172e24;
@@ -458,6 +453,22 @@
       color: #a2edbc;
       font-size: 10px;
       line-height: 2;
+    }
+
+    .guestbook-status.error {
+      background: #30251d;
+      border-color: #785638;
+      color: #ffcc75;
+    }
+
+    /* EINFACHER ZUSAETZLICHER BOT-FILTER */
+
+    .honeypot {
+      position: absolute;
+      left: -10000px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
     }
 
     /* ====================================
@@ -540,7 +551,7 @@
     }
 
     /* ====================================
-       EINZELNE KOMMENTARE UEBERSETZEN
+       KOMMENTARUEBERSETZUNG
     ==================================== */
 
     .translate-button {
@@ -556,11 +567,9 @@
       text-align: left;
     }
 
-    .translate-button:hover,
-    .translate-button:focus-visible {
+    .translate-button:hover {
       color: #ffffff;
-      text-shadow:
-        0 0 5px rgba(255,255,255,.8);
+      text-shadow: 0 0 5px rgba(255,255,255,.8);
     }
 
     .translate-button:disabled {
@@ -587,7 +596,9 @@
       margin-bottom: 8px;
     }
 
-    /* ANTWORT VON R.M.B. */
+    /* ====================================
+       ANTWORT VON R.M.B.
+    ==================================== */
 
     .artist-reply {
       margin-top: 20px;
@@ -618,15 +629,7 @@
     }
 
     /* ====================================
-       PAGINATION - SEITENNAVIGATION
-
-       10 KOMMENTARE PRO SEITE
-       5 SICHTBARE SEITENZAHLEN
-
-       << 10 SEITEN ZURUECK
-       <   1 SEITE ZURUECK
-       >   1 SEITE VOR
-       >> 10 SEITEN VOR
+       SEITENNAVIGATION
     ==================================== */
 
     .pagination-container {
@@ -672,8 +675,6 @@
         0 0 10px rgba(220,235,255,.80);
     }
 
-    /* AKTIVE SEITENZAHL */
-
     .page-button.active {
       background: #344255;
       color: #ffffff;
@@ -682,8 +683,7 @@
         0 0 5px rgba(255,255,255,.95),
         0 0 10px rgba(220,235,255,.80),
         0 0 18px rgba(190,215,245,.55);
-      box-shadow:
-        0 0 7px rgba(200,225,255,.3);
+      box-shadow: 0 0 7px rgba(200,225,255,.3);
     }
 
     .page-button:disabled {
@@ -704,10 +704,6 @@
       line-height: 1.8;
       margin: 18px 0 0;
     }
-
-    /* ====================================
-       GO TO - DIREKTER SEITENSPRUNG
-    ==================================== */
 
     .goto-form {
       display: flex;
@@ -739,8 +735,7 @@
     .goto-input:focus {
       outline: none;
       border-color: #d4e4ff;
-      box-shadow:
-        0 0 7px rgba(200,225,255,.3);
+      box-shadow: 0 0 7px rgba(200,225,255,.3);
     }
 
     .goto-button {
@@ -793,7 +788,7 @@
     }
 
     /* ====================================
-       SMARTPHONE
+       MOBILE DARSTELLUNG
     ==================================== */
 
     @media (max-width: 650px) {
@@ -878,7 +873,6 @@
       .goto-input {
         font-size: 16px;
       }
-
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -888,7 +882,6 @@
       *::after {
         transition: none !important;
       }
-
     }
 
   </style>
@@ -896,23 +889,17 @@
 
 <body>
 
-  <!-- R.M.B. DIAMANT-BANNER -->
-
   <header class="banner">
 
-    <a href="index.html"
-       aria-label="R.M.B. Startseite">
+    <a href="index.html" aria-label="R.M.B. Startseite">
 
-      <img
-        src="rmb-banner.png"
-        alt="R.M.B. Diamond Logo"
-      >
+      <img src="rmb-banner.png" alt="R.M.B. Diamond Logo">
 
     </a>
 
   </header>
 
-  <!-- HAUPTMENUE -->
+  <!-- HAUPTNAVIGATION -->
 
   <nav aria-label="Main navigation">
 
@@ -937,11 +924,7 @@
         <span class="menu-chevron" aria-hidden="true"></span>
       </button>
 
-      <div
-        class="contact-submenu"
-        id="contactSubmenu"
-        hidden
-      >
+      <div class="contact-submenu" id="contactSubmenu" hidden>
 
         <a
           href="#social-media"
@@ -952,10 +935,7 @@
           SOCIAL MEDIA
         </a>
 
-        <a
-          href="#guestbook"
-          id="guestbookLink"
-        >
+        <a href="#guestbook" id="guestbookLink">
           GUESTBOOK
         </a>
 
@@ -981,8 +961,6 @@
 
       </div>
 
-      <!-- E-MAIL -->
-
       <section class="section" aria-labelledby="touch">
 
         <h2 id="touch">Get in Touch</h2>
@@ -1005,15 +983,11 @@
 
       </section>
 
-      <!-- SOCIAL MEDIA -->
-
       <section class="section" aria-labelledby="social">
 
         <h2 id="social">Follow R.M.B.</h2>
 
         <div class="social-grid">
-
-          <!-- TIKTOK -->
 
           <a class="tile"
              href="https://www.tiktok.com/@r.m.b2240"
@@ -1028,8 +1002,6 @@
 
           </a>
 
-          <!-- INSTAGRAM -->
-
           <a class="tile"
              href="https://www.instagram.com/ronny.m.b/"
              target="_blank"
@@ -1043,8 +1015,6 @@
 
           </a>
 
-          <!-- FACEBOOK -->
-
           <a class="tile"
              href="https://www.facebook.com/R.M.B.FFM"
              target="_blank"
@@ -1057,8 +1027,6 @@
             <span class="arrow" aria-hidden="true">↗</span>
 
           </a>
-
-          <!-- YOUTUBE -->
 
           <a class="tile"
              href="https://www.youtube.com/@r1xlmb"
@@ -1077,15 +1045,11 @@
 
       </section>
 
-      <!-- MUSIKPLATTFORMEN -->
-
       <section class="section" aria-labelledby="listen">
 
         <h2 id="listen">Listen to R.M.B.</h2>
 
         <div class="platform-grid">
-
-          <!-- SPOTIFY -->
 
           <a class="tile"
              href="https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV"
@@ -1096,8 +1060,6 @@
 
           </a>
 
-          <!-- AMAZON MUSIC -->
-
           <a class="tile"
              href="https://music.amazon.de/artists/B0GTWVM9XX/r-m-b"
              target="_blank"
@@ -1106,8 +1068,6 @@
             <span class="tile-title">Amazon Music ↗</span>
 
           </a>
-
-          <!-- APPLE MUSIC -->
 
           <a class="tile"
              href="https://music.apple.com/de/artist/r-m-b/1886133179"
@@ -1120,8 +1080,6 @@
 
         </div>
 
-        <!-- DISTROKID HYPERFOLLOW -->
-
         <a class="tile hyperfollow"
            href="https://hyperfollow.com/rmb13"
            target="_blank"
@@ -1131,13 +1089,9 @@
 
           <span class="tile-content">
 
-            <span class="tile-title">
-              R.M.B. – HyperFollow
-            </span>
+            <span class="tile-title">R.M.B. – HyperFollow</span>
 
-            <span class="tile-sub">
-              All music links in one place
-            </span>
+            <span class="tile-sub">All music links in one place</span>
 
           </span>
 
@@ -1155,10 +1109,7 @@
 
     <div id="guestbookPanel" lang="de" hidden>
 
-      <!-- SPRACHUMSCHALTUNG -->
-
-      <div class="language-switch"
-           aria-label="Language selection">
+      <div class="language-switch" aria-label="Language selection">
 
         <button
           class="language-button active"
@@ -1166,12 +1117,9 @@
           type="button"
           aria-label="Deutsch"
           aria-pressed="true"
-        >
-          DE
-        </button>
+        >DE</button>
 
-        <span class="language-divider"
-              aria-hidden="true">|</span>
+        <span class="language-divider" aria-hidden="true">|</span>
 
         <button
           class="language-button"
@@ -1179,9 +1127,7 @@
           type="button"
           aria-label="English"
           aria-pressed="false"
-        >
-          EN
-        </button>
+        >EN</button>
 
       </div>
 
@@ -1195,39 +1141,20 @@
 
       </div>
 
-      <!-- KOMMENTARFORMULAR -->
+      <section class="guestbook-container" aria-labelledby="guestbookHeading">
 
-      <section
-        class="guestbook-container"
-        aria-labelledby="guestbookHeading"
-      >
-
-        <h2 id="guestbookHeading"
-            data-i18n="heading">
-
+        <h2 id="guestbookHeading" data-i18n="heading">
           Hinterlasse einen Kommentar
-
         </h2>
 
-        <p class="guestbook-description"
-           data-i18n="description">
-
-          Ob Feedback, Musikwünsche, Vorschläge oder
-          einfach ein paar persönliche Worte –
-          hier ist Platz dafür.
-
+        <p class="guestbook-description" data-i18n="description">
+          Ob Feedback, Musikwünsche, Vorschläge oder einfach ein paar persönliche Worte – hier ist Platz dafür.
         </p>
 
-        <form
-          class="guestbook-form"
-          id="guestbookForm"
-        >
+        <form class="guestbook-form" id="guestbookForm">
 
-          <label for="guestName"
-                 data-i18n="nameLabel">
-
+          <label for="guestName" data-i18n="nameLabel">
             Name, Künstlername oder Pseudonym
-
           </label>
 
           <input
@@ -1240,11 +1167,8 @@
             required
           >
 
-          <label for="guestComment"
-                 data-i18n="commentLabel">
-
+          <label for="guestComment" data-i18n="commentLabel">
             Dein Kommentar
-
           </label>
 
           <textarea
@@ -1256,33 +1180,65 @@
             required
           ></textarea>
 
-          <div
-            class="character-count"
-            id="characterCount"
-          >
+          <div class="character-count" id="characterCount">
             0 / 250
           </div>
 
+          <!-- VERSTECKTER BOT-FILTER -->
+
+          <div class="honeypot" aria-hidden="true">
+
+            <label for="guestWebsite">Website</label>
+
+            <input
+              id="guestWebsite"
+              type="text"
+              tabindex="-1"
+              autocomplete="off"
+            >
+
+          </div>
+
+          <p class="guestbook-note" data-i18n="publicNotice">
+            Dein Name und Kommentar werden öffentlich angezeigt.
+            Bitte veröffentliche keine privaten Daten.
+          </p>
+
           <button
             class="guestbook-submit"
+            id="submitButton"
             type="submit"
             data-i18n="submit"
+            disabled
           >
             KOMMENTAR ABSENDEN
           </button>
 
-          <p class="guestbook-note"
-             data-i18n="registration">
-
+          <p class="guestbook-note" data-i18n="registration">
             Keine Registrierung erforderlich.
-
           </p>
 
-          <p class="guestbook-note"
-             data-i18n="testNote">
+          <p class="guestbook-note">
 
-            Testbetrieb – öffentliche Einträge
-            sind noch nicht verfügbar.
+            <span data-i18n="protectionNotice">
+              Geschützt durch Google reCAPTCHA.
+            </span>
+
+            <a href="https://policies.google.com/privacy"
+               target="_blank"
+               rel="noopener noreferrer"
+               data-i18n="privacy">
+              Datenschutz
+            </a>
+
+            ·
+
+            <a href="https://policies.google.com/terms"
+               target="_blank"
+               rel="noopener noreferrer"
+               data-i18n="terms">
+              Nutzungsbedingungen
+            </a>
 
           </p>
 
@@ -1298,71 +1254,35 @@
 
       </section>
 
-      <!-- ====================================
-           GAESTEBUCHEINTRAEGE
-      ==================================== -->
+      <!-- GAESTEBUCHEINTRAEGE -->
 
-      <section
-        class="guestbook-entries"
-        aria-labelledby="entriesHeading"
-      >
+      <section class="guestbook-entries" aria-labelledby="entriesHeading">
 
-        <h2 id="entriesHeading"
-            data-i18n="entriesHeading">
-
+        <h2 id="entriesHeading" data-i18n="entriesHeading">
           Gästebucheinträge
-
         </h2>
 
-        <div
-          class="entries-count"
-          id="entriesCount"
-        ></div>
+        <div class="entries-count" id="entriesCount"></div>
 
         <div id="guestbookEntries">
 
-          <div
-            class="guestbook-empty"
-            data-i18n="empty"
-          >
-
-            Es sind noch keine öffentlichen
-            Gästebucheinträge vorhanden.
-
+          <div class="guestbook-empty" data-i18n="loading">
+            Gästebucheinträge werden geladen …
           </div>
 
         </div>
 
         <!-- SEITENNAVIGATION -->
 
-        <div
-          class="pagination-container"
-          id="paginationContainer"
-          hidden
-        >
+        <div class="pagination-container" id="paginationContainer" hidden>
 
-          <div
-            class="pagination"
-            id="pagination"
-          ></div>
+          <div class="pagination" id="pagination"></div>
 
-          <p
-            class="page-information"
-            id="pageInformation"
-          ></p>
+          <p class="page-information" id="pageInformation"></p>
 
-          <!-- GO TO -->
+          <form class="goto-form" id="gotoForm" novalidate hidden>
 
-          <form
-            class="goto-form"
-            id="gotoForm"
-            hidden
-          >
-
-            <label
-              for="gotoPage"
-              data-i18n="gotoLabel"
-            >
+            <label for="gotoPage" data-i18n="gotoLabel">
               Gehe zu Seite:
             </label>
 
@@ -1376,21 +1296,13 @@
               required
             >
 
-            <button
-              class="goto-button"
-              type="submit"
-            >
+            <button class="goto-button" type="submit">
               GO
             </button>
 
           </form>
 
-          <p
-            class="goto-error"
-            id="gotoError"
-            role="status"
-            hidden
-          ></p>
+          <p class="goto-error" id="gotoError" role="status" hidden></p>
 
         </div>
 
@@ -1399,8 +1311,6 @@
     </div>
 
   </main>
-
-  <!-- FUSSZEILE -->
 
   <footer>
     R.M.B. · Independent Electronic Music
@@ -1416,339 +1326,278 @@
          GRUNDEINSTELLUNGEN
       ==================================== */
 
+      const MAX_NAME_LENGTH = 60;
       const MAX_COMMENT_LENGTH = 250;
-
       const COMMENTS_PER_PAGE = 10;
-
       const VISIBLE_PAGE_NUMBERS = 5;
-
       const PAGE_JUMP = 10;
+      const SUBMIT_COOLDOWN = 30000;
 
       /*
-        SERVER-ANBINDUNG:
+        UEBERSETZUNGSDIENST:
 
-        Erst nach Einrichtung der geschuetzten
-        Server-Schnittstellen aktivieren.
-
-        Keine Zugangsdaten oder API-Schluessel
-        direkt in dieser HTML-Datei speichern.
+        Wird separat eingerichtet.
+        Keine privaten API-Schluessel im HTML.
       */
 
-      const API = {
+      const TRANSLATION_API = "";
 
-        entries: "",
+      /* ====================================
+         FIREBASE KONFIGURATION
+      ==================================== */
 
-        submit: "",
+      const firebaseConfig = {
 
-        translate: ""
+        apiKey: "AIzaSyAHmgPoWDOcYsdYSB-2znBGJ4T2Y_YQIxg",
+
+        authDomain: "rmb-guestbook.firebaseapp.com",
+
+        projectId: "rmb-guestbook",
+
+        storageBucket: "rmb-guestbook.firebasestorage.app",
+
+        messagingSenderId: "538747763731",
+
+        appId: "1:538747763731:web:3acb6b34ac67ed775ed3e6"
 
       };
 
-      let currentLanguage = "de";
+      /* OEFFENTLICHER RECAPTCHA-WEBSITESCHLUESSEL */
 
-      let currentPage = 1;
+      const RECAPTCHA_SITE_KEY =
+        "6LcJXkguAAAABiXM6tf_pVyQNUeloUH3B4srMKq";
 
-      let totalEntries = 0;
-
-      let currentEntries = [];
-
-      let statusKey = null;
-
-      let loadRequestId = 0;
+      const SDK_BASE =
+        "https://www.gstatic.com/firebasejs/13.5.1/";
 
       /* ====================================
-         CONTACT UNTERMENUE
+         VARIABLEN
       ==================================== */
 
-      const contactMenu =
-        document.getElementById("contactMenu");
+      let currentLanguage = "de";
+      let currentPage = 1;
+      let totalEntries = 0;
+      let allEntries = [];
+      let statusKey = null;
+      let statusIsError = false;
+      let entriesState = "loading";
+      let firebasePromise = null;
+      let firebaseServices = null;
+      let submitting = false;
+      let lastSubmission = 0;
+      let loadRequestId = 0;
 
-      const contactToggle =
-        document.getElementById("contactToggle");
+      const $ = function (id) {
+        return document.getElementById(id);
+      };
 
-      const contactSubmenu =
-        document.getElementById("contactSubmenu");
+      const contactMenu = $("contactMenu");
+      const contactToggle = $("contactToggle");
+      const contactSubmenu = $("contactSubmenu");
+      const socialMediaLink = $("socialMediaLink");
+      const guestbookLink = $("guestbookLink");
+      const socialMediaPanel = $("socialMediaPanel");
+      const guestbookPanel = $("guestbookPanel");
 
-      const socialMediaLink =
-        document.getElementById("socialMediaLink");
+      const guestbookForm = $("guestbookForm");
+      const guestName = $("guestName");
+      const guestComment = $("guestComment");
+      const guestWebsite = $("guestWebsite");
+      const characterCount = $("characterCount");
+      const guestbookStatus = $("guestbookStatus");
+      const guestbookEntries = $("guestbookEntries");
+      const submitButton = $("submitButton");
+      const entriesCount = $("entriesCount");
 
-      const guestbookLink =
-        document.getElementById("guestbookLink");
+      const paginationContainer = $("paginationContainer");
+      const pagination = $("pagination");
+      const pageInformation = $("pageInformation");
+      const gotoForm = $("gotoForm");
+      const gotoPage = $("gotoPage");
+      const gotoError = $("gotoError");
 
-      const socialMediaPanel =
-        document.getElementById("socialMediaPanel");
-
-      const guestbookPanel =
-        document.getElementById("guestbookPanel");
-
-      /* GAESTEBUCH ELEMENTE */
-
-      const guestbookForm =
-        document.getElementById("guestbookForm");
-
-      const guestName =
-        document.getElementById("guestName");
-
-      const guestComment =
-        document.getElementById("guestComment");
-
-      const characterCount =
-        document.getElementById("characterCount");
-
-      const guestbookStatus =
-        document.getElementById("guestbookStatus");
-
-      const guestbookEntries =
-        document.getElementById("guestbookEntries");
-
-      const entriesCount =
-        document.getElementById("entriesCount");
-
-      const paginationContainer =
-        document.getElementById("paginationContainer");
-
-      const pagination =
-        document.getElementById("pagination");
-
-      const pageInformation =
-        document.getElementById("pageInformation");
-
-      const gotoForm =
-        document.getElementById("gotoForm");
-
-      const gotoPage =
-        document.getElementById("gotoPage");
-
-      const gotoError =
-        document.getElementById("gotoError");
-
-      const languageDE =
-        document.getElementById("languageDE");
-
-      const languageEN =
-        document.getElementById("languageEN");
+      const languageDE = $("languageDE");
+      const languageEN = $("languageEN");
 
       /* ====================================
-         SPRACHDATEI DEUTSCH / ENGLISCH
+         DEUTSCH UND ENGLISCH
       ==================================== */
 
       const translations = {
 
         de: {
 
-          subtitle:
-            "Deine Gedanken. Deine Ideen. Deine Rückmeldungen.",
+          subtitle: "Deine Gedanken. Deine Ideen. Deine Rückmeldungen.",
 
-          heading:
-            "Hinterlasse einen Kommentar",
+          heading: "Hinterlasse einen Kommentar",
 
-          description:
-            "Ob Feedback, Musikwünsche, Vorschläge oder einfach ein paar persönliche Worte – hier ist Platz dafür.",
+          description: "Ob Feedback, Musikwünsche, Vorschläge oder einfach ein paar persönliche Worte – hier ist Platz dafür.",
 
-          nameLabel:
-            "Name, Künstlername oder Pseudonym",
+          nameLabel: "Name, Künstlername oder Pseudonym",
 
-          namePlaceholder:
-            "Dein Name",
+          namePlaceholder: "Dein Name",
 
-          commentLabel:
-            "Dein Kommentar",
+          commentLabel: "Dein Kommentar",
 
-          commentPlaceholder:
-            "Was möchtest du R.M.B. mitteilen?",
+          commentPlaceholder: "Was möchtest du R.M.B. mitteilen?",
 
-          submit:
-            "KOMMENTAR ABSENDEN",
+          submit: "KOMMENTAR ABSENDEN",
 
-          registration:
-            "Keine Registrierung erforderlich.",
+          submitting: "WIRD GESENDET …",
 
-          testNote:
-            "Testbetrieb – öffentliche Einträge sind noch nicht verfügbar.",
+          registration: "Keine Registrierung erforderlich.",
 
-          entriesHeading:
-            "Gästebucheinträge",
+          publicNotice: "Dein Name und Kommentar werden öffentlich angezeigt. Bitte veröffentliche keine privaten Daten.",
 
-          empty:
-            "Es sind noch keine öffentlichen Gästebucheinträge vorhanden.",
+          protectionNotice: "Geschützt durch Google reCAPTCHA.",
 
-          translate:
-            "Übersetzen",
+          privacy: "Datenschutz",
 
-          showOriginal:
-            "Original anzeigen",
+          terms: "Nutzungsbedingungen",
 
-          translated:
-            "Maschinelle Übersetzung",
+          entriesHeading: "Gästebucheinträge",
 
-          translating:
-            "Wird übersetzt …",
+          empty: "Es sind noch keine Gästebucheinträge vorhanden. Hinterlasse gerne den ersten Kommentar.",
 
-          translationUnavailable:
-            "Die Übersetzungsfunktion ist momentan nicht verfügbar.",
+          translate: "Übersetzen",
 
-          translationError:
-            "Die Übersetzung konnte nicht geladen werden.",
+          showOriginal: "Original anzeigen",
 
-          artist:
-            "Künstler",
+          translated: "Maschinelle Übersetzung",
 
-          required:
-            "Bitte gib einen Namen und einen Kommentar ein.",
+          translating: "Wird übersetzt …",
 
-          tooLong:
-            "Dein Kommentar darf maximal 250 Zeichen enthalten.",
+          translationUnavailable: "Die Übersetzungsfunktion ist noch nicht verfügbar.",
 
-          testSuccess:
-            "Das Gästebuch befindet sich noch im Testbetrieb. Dein Kommentar wurde nicht gespeichert oder veröffentlicht.",
+          translationError: "Die Übersetzung konnte nicht geladen werden.",
 
-          submitSuccess:
-            "Vielen Dank! Dein Kommentar wurde übermittelt.",
+          artist: "Künstler",
 
-          submitError:
-            "Dein Kommentar konnte nicht übermittelt werden. Bitte versuche es später erneut.",
+          required: "Bitte gib einen Namen und einen Kommentar ein.",
 
-          loadError:
-            "Die Gästebucheinträge sind momentan nicht verfügbar.",
+          nameTooLong: "Dein Name darf maximal 60 Zeichen enthalten.",
 
-          loading:
-            "Gästebucheinträge werden geladen …",
+          tooLong: "Dein Kommentar darf maximal 250 Zeichen enthalten.",
 
-          count:
-            "{total} Gästebucheinträge insgesamt",
+          submitSuccess: "Vielen Dank! Dein Kommentar wurde gespeichert und veröffentlicht.",
 
-          page:
-            "Seite {page} von {total}",
+          submitError: "Dein Kommentar konnte nicht gespeichert werden. Bitte versuche es später erneut.",
 
-          gotoLabel:
-            "Gehe zu Seite:",
+          loadError: "Die Gästebucheinträge sind momentan nicht verfügbar.",
 
-          invalidPage:
-            "Bitte gib eine Seitenzahl zwischen 1 und {total} ein.",
+          connectionError: "Die Verbindung zum Gästebuch konnte nicht hergestellt werden.",
 
-          previous:
-            "Eine Seite zurück",
+          loading: "Gästebucheinträge werden geladen …",
 
-          next:
-            "Eine Seite vor",
+          cooldown: "Bitte warte einen Moment, bevor du einen weiteren Kommentar absendest.",
 
-          jumpBack:
-            "10 Seiten zurück",
+          count: "{total} Gästebucheinträge insgesamt",
 
-          jumpForward:
-            "10 Seiten vor",
+          countSingle: "1 Gästebucheintrag insgesamt",
 
-          selectPage:
-            "Seite {page} öffnen"
+          page: "Seite {page} von {total}",
+
+          gotoLabel: "Gehe zu Seite:",
+
+          invalidPage: "Bitte gib eine Seitenzahl zwischen 1 und {total} ein.",
+
+          previous: "Eine Seite zurück",
+
+          next: "Eine Seite vor",
+
+          jumpBack: "10 Seiten zurück",
+
+          jumpForward: "10 Seiten vor",
+
+          selectPage: "Seite {page} öffnen"
 
         },
 
         en: {
 
-          subtitle:
-            "Your thoughts. Your ideas. Your feedback.",
+          subtitle: "Your thoughts. Your ideas. Your feedback.",
 
-          heading:
-            "Leave a comment",
+          heading: "Leave a comment",
 
-          description:
-            "Feedback, music requests, suggestions or just a few personal words – this is the place for them.",
+          description: "Feedback, music requests, suggestions or just a few personal words – this is the place for them.",
 
-          nameLabel:
-            "Name, artist name or pseudonym",
+          nameLabel: "Name, artist name or pseudonym",
 
-          namePlaceholder:
-            "Your name",
+          namePlaceholder: "Your name",
 
-          commentLabel:
-            "Your comment",
+          commentLabel: "Your comment",
 
-          commentPlaceholder:
-            "What would you like to tell R.M.B.?",
+          commentPlaceholder: "What would you like to tell R.M.B.?",
 
-          submit:
-            "SUBMIT COMMENT",
+          submit: "SUBMIT COMMENT",
 
-          registration:
-            "No registration required.",
+          submitting: "SUBMITTING …",
 
-          testNote:
-            "Test mode – public entries are not available yet.",
+          registration: "No registration required.",
 
-          entriesHeading:
-            "Guestbook entries",
+          publicNotice: "Your name and comment will be publicly visible. Please do not publish private information.",
 
-          empty:
-            "There are no public guestbook entries yet.",
+          protectionNotice: "Protected by Google reCAPTCHA.",
 
-          translate:
-            "Translate",
+          privacy: "Privacy",
 
-          showOriginal:
-            "Show original",
+          terms: "Terms of Service",
 
-          translated:
-            "Machine translation",
+          entriesHeading: "Guestbook entries",
 
-          translating:
-            "Translating …",
+          empty: "There are no guestbook entries yet. Feel free to leave the first comment.",
 
-          translationUnavailable:
-            "The translation feature is currently unavailable.",
+          translate: "Translate",
 
-          translationError:
-            "The translation could not be loaded.",
+          showOriginal: "Show original",
 
-          artist:
-            "Artist",
+          translated: "Machine translation",
 
-          required:
-            "Please enter your name and a comment.",
+          translating: "Translating …",
 
-          tooLong:
-            "Your comment must not exceed 250 characters.",
+          translationUnavailable: "The translation feature is not available yet.",
 
-          testSuccess:
-            "The guestbook is currently in test mode. Your comment has not been saved or published.",
+          translationError: "The translation could not be loaded.",
 
-          submitSuccess:
-            "Thank you! Your comment has been submitted.",
+          artist: "Artist",
 
-          submitError:
-            "Your comment could not be submitted. Please try again later.",
+          required: "Please enter your name and a comment.",
 
-          loadError:
-            "Guestbook entries are currently unavailable.",
+          nameTooLong: "Your name must not exceed 60 characters.",
 
-          loading:
-            "Loading guestbook entries …",
+          tooLong: "Your comment must not exceed 250 characters.",
 
-          count:
-            "{total} guestbook entries in total",
+          submitSuccess: "Thank you! Your comment has been saved and published.",
 
-          page:
-            "Page {page} of {total}",
+          submitError: "Your comment could not be saved. Please try again later.",
 
-          gotoLabel:
-            "Go to page:",
+          loadError: "Guestbook entries are currently unavailable.",
 
-          invalidPage:
-            "Please enter a page number between 1 and {total}.",
+          connectionError: "The guestbook connection could not be established.",
 
-          previous:
-            "Previous page",
+          loading: "Loading guestbook entries …",
 
-          next:
-            "Next page",
+          cooldown: "Please wait a moment before submitting another comment.",
 
-          jumpBack:
-            "Go back 10 pages",
+          count: "{total} guestbook entries in total",
 
-          jumpForward:
-            "Go forward 10 pages",
+          countSingle: "1 guestbook entry in total",
 
-          selectPage:
-            "Open page {page}"
+          page: "Page {page} of {total}",
+
+          gotoLabel: "Go to page:",
+
+          invalidPage: "Please enter a page number between 1 and {total}.",
+
+          previous: "Previous page",
+
+          next: "Next page",
+
+          jumpBack: "Go back 10 pages",
+
+          jumpForward: "Go forward 10 pages",
+
+          selectPage: "Open page {page}"
 
         }
 
@@ -1756,8 +1605,7 @@
 
       function text(key, values = {}) {
 
-        let result =
-          translations[currentLanguage][key] || key;
+        let result = translations[currentLanguage][key] || key;
 
         Object.keys(values).forEach(function (name) {
 
@@ -1772,192 +1620,249 @@
       }
 
       /* ====================================
-         UNTERMENUE STEUERUNG
+         CONTACT UNTERMENUE
       ==================================== */
 
       function openMenu() {
 
         contactMenu.classList.add("open");
-
         contactSubmenu.hidden = false;
-
-        contactToggle.setAttribute(
-          "aria-expanded", "true"
-        );
+        contactToggle.setAttribute("aria-expanded", "true");
       }
 
       function closeMenu() {
 
         contactMenu.classList.remove("open");
-
         contactSubmenu.hidden = true;
-
-        contactToggle.setAttribute(
-          "aria-expanded", "false"
-        );
+        contactToggle.setAttribute("aria-expanded", "false");
       }
 
       function showPanel(panel) {
 
-        const showGuestbook =
-          panel === "guestbook";
+        const showGuestbook = panel === "guestbook";
 
-        socialMediaPanel.hidden =
-          showGuestbook;
+        socialMediaPanel.hidden = showGuestbook;
+        guestbookPanel.hidden = !showGuestbook;
 
-        guestbookPanel.hidden =
-          !showGuestbook;
-
-        socialMediaLink.classList.toggle(
-          "active", !showGuestbook
-        );
-
-        guestbookLink.classList.toggle(
-          "active", showGuestbook
-        );
+        socialMediaLink.classList.toggle("active", !showGuestbook);
+        guestbookLink.classList.toggle("active", showGuestbook);
 
         if (showGuestbook) {
 
-          guestbookLink.setAttribute(
-            "aria-current", "location"
-          );
+          guestbookLink.setAttribute("aria-current", "location");
+          socialMediaLink.removeAttribute("aria-current");
 
-          socialMediaLink.removeAttribute(
-            "aria-current"
-          );
-
-          document.title =
-            "Guestbook | R.M.B.";
+          document.title = "Guestbook | R.M.B.";
 
           loadEntries(currentPage);
 
         } else {
 
-          socialMediaLink.setAttribute(
-            "aria-current", "location"
-          );
+          socialMediaLink.setAttribute("aria-current", "location");
+          guestbookLink.removeAttribute("aria-current");
 
-          guestbookLink.removeAttribute(
-            "aria-current"
-          );
-
-          document.title =
-            "Contact & Social Media | R.M.B.";
+          document.title = "Contact & Social Media | R.M.B.";
         }
       }
 
       function updateFromHash() {
 
         showPanel(
-          window.location.hash === "#guestbook"
+          location.hash === "#guestbook"
             ? "guestbook"
             : "social-media"
         );
       }
 
-      contactToggle.addEventListener(
-        "click",
-        function () {
+      contactToggle.addEventListener("click", function () {
 
-          if (contactMenu.classList.contains("open")) {
-
-            closeMenu();
-
-          } else {
-
-            openMenu();
-          }
+        if (contactMenu.classList.contains("open")) {
+          closeMenu();
+        } else {
+          openMenu();
         }
-      );
 
-      socialMediaLink.addEventListener(
-        "click",
-        function (event) {
+      });
 
-          event.preventDefault();
+      socialMediaLink.addEventListener("click", function (event) {
 
-          if (location.hash !== "#social-media") {
+        event.preventDefault();
 
-            history.pushState(null, "", "#social-media");
+        if (location.hash !== "#social-media") {
 
-          }
+          history.pushState(null, "", "#social-media");
+        }
 
-          showPanel("social-media");
+        showPanel("social-media");
+        closeMenu();
+        contactToggle.focus();
+
+      });
+
+      guestbookLink.addEventListener("click", function (event) {
+
+        event.preventDefault();
+
+        if (location.hash !== "#guestbook") {
+
+          history.pushState(null, "", "#guestbook");
+        }
+
+        showPanel("guestbook");
+        closeMenu();
+        contactToggle.focus();
+
+      });
+
+      document.addEventListener("click", function (event) {
+
+        if (!contactMenu.contains(event.target)) {
+          closeMenu();
+        }
+
+      });
+
+      document.addEventListener("keydown", function (event) {
+
+        if (
+          event.key === "Escape" &&
+          contactMenu.classList.contains("open")
+        ) {
 
           closeMenu();
-
           contactToggle.focus();
+
         }
-      );
 
-      guestbookLink.addEventListener(
-        "click",
-        function (event) {
+      });
 
-          event.preventDefault();
-
-          if (location.hash !== "#guestbook") {
-
-            history.pushState(null, "", "#guestbook");
-
-          }
-
-          showPanel("guestbook");
-
-          closeMenu();
-
-          contactToggle.focus();
-        }
-      );
-
-      document.addEventListener(
-        "click",
-        function (event) {
-
-          if (!contactMenu.contains(event.target)) {
-
-            closeMenu();
-          }
-        }
-      );
-
-      document.addEventListener(
-        "keydown",
-        function (event) {
-
-          if (
-            event.key === "Escape" &&
-            contactMenu.classList.contains("open")
-          ) {
-
-            closeMenu();
-
-            contactToggle.focus();
-          }
-        }
-      );
-
-      window.addEventListener(
-        "hashchange",
-        updateFromHash
-      );
-
-      window.addEventListener(
-        "popstate",
-        updateFromHash
-      );
+      window.addEventListener("hashchange", updateFromHash);
+      window.addEventListener("popstate", updateFromHash);
 
       /* ====================================
-         SPRACHE UMSCHALTEN
+         FIREBASE INITIALISIEREN
 
-         ORIGINALKOMMENTARE UND EINGABEN
-         BLEIBEN UNVERAENDERT.
+         WIRD ERST BEIM OEFFNEN DES
+         GAESTEBUCHS GELADEN.
+      ==================================== */
+
+      async function initializeFirebase() {
+
+        if (firebasePromise) {
+          return firebasePromise;
+        }
+
+        firebasePromise = (async function () {
+
+          const [
+
+            appModule,
+            appCheckModule,
+            authModule,
+            firestoreModule
+
+          ] = await Promise.all([
+
+            import(SDK_BASE + "firebase-app.js"),
+
+            import(SDK_BASE + "firebase-app-check.js"),
+
+            import(SDK_BASE + "firebase-auth.js"),
+
+            import(SDK_BASE + "firebase-firestore.js")
+
+          ]);
+
+          const app = appModule.getApps().length
+
+            ? appModule.getApp()
+
+            : appModule.initializeApp(firebaseConfig);
+
+          /* APP CHECK VOR AUTH UND FIRESTORE */
+
+          const appCheck = appCheckModule.initializeAppCheck(
+
+            app,
+
+            {
+
+              provider: new appCheckModule.ReCaptchaEnterpriseProvider(
+                RECAPTCHA_SITE_KEY
+              ),
+
+              isTokenAutoRefreshEnabled: true
+
+            }
+
+          );
+
+          const auth = authModule.getAuth(app);
+
+          const db = firestoreModule.getFirestore(app);
+
+          firebaseServices = {
+
+            app,
+            appCheck,
+            auth,
+            db,
+            authModule,
+            firestoreModule,
+
+            guestbookCollection: firestoreModule.collection(
+              db,
+              "guestbook"
+            )
+
+          };
+
+          return firebaseServices;
+
+        })();
+
+        try {
+
+          return await firebasePromise;
+
+        } catch (error) {
+
+          console.error("Firebase initialization:", error);
+
+          throw error;
+        }
+      }
+
+      /* ====================================
+         ANONYME AUTHENTIFIZIERUNG
+
+         ERST BEIM ABSENDEN EINES KOMMENTARS.
+      ==================================== */
+
+      async function ensureAnonymousLogin(services) {
+
+        const auth = services.auth;
+        const authModule = services.authModule;
+
+        await auth.authStateReady();
+
+        if (auth.currentUser) {
+
+          return auth.currentUser;
+        }
+
+        const credential = await authModule.signInAnonymously(auth);
+
+        return credential.user;
+      }
+
+      /* ====================================
+         SPRACHUMSCHALTUNG
       ==================================== */
 
       function setLanguage(language) {
 
         if (!translations[language]) {
-
           language = "de";
         }
 
@@ -1965,31 +1870,27 @@
 
         guestbookPanel.lang = language;
 
-        guestbookPanel.querySelectorAll(
-          "[data-i18n]"
-        ).forEach(function (element) {
+        guestbookPanel.querySelectorAll("[data-i18n]")
 
-          element.textContent =
-            text(element.dataset.i18n);
+          .forEach(function (element) {
 
-        });
+            element.textContent = text(element.dataset.i18n);
 
-        guestbookPanel.querySelectorAll(
-          "[data-i18n-placeholder]"
-        ).forEach(function (element) {
+          });
 
-          element.placeholder =
-            text(element.dataset.i18nPlaceholder);
+        guestbookPanel.querySelectorAll("[data-i18n-placeholder]")
 
-        });
+          .forEach(function (element) {
 
-        languageDE.classList.toggle(
-          "active", language === "de"
-        );
+            element.placeholder = text(
+              element.dataset.i18nPlaceholder
+            );
 
-        languageEN.classList.toggle(
-          "active", language === "en"
-        );
+          });
+
+        languageDE.classList.toggle("active", language === "de");
+
+        languageEN.classList.toggle("active", language === "en");
 
         languageDE.setAttribute(
           "aria-pressed",
@@ -2001,10 +1902,13 @@
           String(language === "en")
         );
 
+        submitButton.textContent = text(
+          submitting ? "submitting" : "submit"
+        );
+
         if (statusKey) {
 
-          guestbookStatus.textContent =
-            text(statusKey);
+          guestbookStatus.textContent = text(statusKey);
         }
 
         gotoError.hidden = true;
@@ -2022,50 +1926,45 @@
         }
 
         renderEntries();
-
         renderPagination();
       }
 
-      languageDE.addEventListener(
-        "click",
-        function () {
+      languageDE.addEventListener("click", function () {
 
-          setLanguage("de");
-        }
-      );
+        setLanguage("de");
 
-      languageEN.addEventListener(
-        "click",
-        function () {
+      });
 
-          setLanguage("en");
-        }
-      );
+      languageEN.addEventListener("click", function () {
 
-      /* SPRACHE WIEDERHERSTELLEN */
+        setLanguage("en");
+
+      });
 
       try {
 
-        const savedLanguage =
-          localStorage.getItem(
-            "rmbGuestbookLanguage"
-          );
+        const savedLanguage = localStorage.getItem(
+          "rmbGuestbookLanguage"
+        );
 
-        if (
-          savedLanguage === "de" ||
-          savedLanguage === "en"
-        ) {
+        currentLanguage = ["de", "en"].includes(savedLanguage)
 
-          currentLanguage = savedLanguage;
+          ? savedLanguage
 
-        } else {
+          : navigator.language.toLowerCase().startsWith("de")
 
-          currentLanguage =
-            navigator.language
-              .toLowerCase()
-              .startsWith("de")
-              ? "de"
-              : "en";
+            ? "de"
+
+            : "en";
+
+        lastSubmission = Number(
+          localStorage.getItem("rmbGuestbookLastSubmission") || 0
+        );
+
+        if (!Number.isFinite(lastSubmission) ||
+            lastSubmission > Date.now()) {
+
+          lastSubmission = 0;
         }
 
       } catch (error) {
@@ -2079,8 +1978,7 @@
 
       function updateCharacterCount() {
 
-        const length =
-          guestComment.value.length;
+        const length = guestComment.value.length;
 
         characterCount.textContent =
           length + " / " + MAX_COMMENT_LENGTH;
@@ -2098,252 +1996,227 @@
 
       updateCharacterCount();
 
-      /* STATUSMELDUNGEN */
+      /* ====================================
+         STATUSMELDUNGEN
+      ==================================== */
 
-      function showStatus(key) {
+      function showStatus(key, isError = false) {
 
         statusKey = key;
+        statusIsError = isError;
 
-        guestbookStatus.textContent =
-          text(key);
+        guestbookStatus.textContent = text(key);
+
+        guestbookStatus.classList.toggle(
+          "error",
+          statusIsError
+        );
 
         guestbookStatus.hidden = false;
       }
 
       /* ====================================
-         KOMMENTAR ABSENDEN
+         KOMMENTAR DAUERHAFT SPEICHERN
       ==================================== */
 
-      guestbookForm.addEventListener(
-        "submit",
-        async function (event) {
+      guestbookForm.addEventListener("submit", async function (event) {
 
-          event.preventDefault();
+        event.preventDefault();
 
-          const name =
-            guestName.value.trim();
-
-          const comment =
-            guestComment.value.trim();
-
-          if (!name || !comment) {
-
-            showStatus("required");
-
-            return;
-          }
-
-          if (
-            guestComment.value.length >
-            MAX_COMMENT_LENGTH
-          ) {
-
-            showStatus("tooLong");
-
-            return;
-          }
-
-          /* TESTBETRIEB */
-
-          if (!API.submit) {
-
-            showStatus("testSuccess");
-
-            return;
-          }
-
-          /* SPAETERE SERVER-ANBINDUNG */
-
-          const submitButton =
-            guestbookForm.querySelector(
-              'button[type="submit"]'
-            );
-
-          submitButton.disabled = true;
-
-          try {
-
-            const response = await fetch(
-
-              API.submit,
-
-              {
-
-                method: "POST",
-
-                headers: {
-                  "Content-Type": "application/json"
-                },
-
-                body: JSON.stringify({
-
-                  name: name,
-
-                  comment: comment
-
-                })
-
-              }
-
-            );
-
-            if (!response.ok) {
-
-              throw new Error("Submit failed");
-            }
-
-            guestbookForm.reset();
-
-            updateCharacterCount();
-
-            showStatus("submitSuccess");
-
-            await loadEntries(1);
-
-          } catch (error) {
-
-            showStatus("submitError");
-
-          } finally {
-
-            submitButton.disabled = false;
-          }
-        }
-      );
-
-      /* ====================================
-         SEITENANZAHL BERECHNEN
-      ==================================== */
-
-      function getTotalPages() {
-
-        return Math.max(
-
-          1,
-
-          Math.ceil(
-            totalEntries / COMMENTS_PER_PAGE
-          )
-
-        );
-      }
-
-      /* ====================================
-         KOMMENTARE LADEN
-
-         SERVER LIEFERT SPAETER NUR DIE
-         10 KOMMENTARE DER AKTUELLEN SEITE.
-
-         ERWARTETES DATENFORMAT:
-
-         {
-           "total": 123,
-           "entries": [
-             {
-               "id": 1,
-               "name": "...",
-               "comment": "...",
-               "createdAt": "...",
-               "reply": "..."
-             }
-           ]
-         }
-
-         NEUESTE EINTRAEGE ZUERST.
-      ==================================== */
-
-      async function loadEntries(page) {
-
-        const requestedPage =
-          Math.max(
-            1,
-            Math.min(
-              getTotalPages(),
-              page
-            )
-          );
-
-        currentPage = requestedPage;
-
-        const requestId = ++loadRequestId;
-
-        if (!API.entries) {
-
-          currentEntries = [];
-
-          totalEntries = 0;
-
-          currentPage = 1;
-
-          renderEntries();
-
-          renderPagination();
-
+        if (submitting) {
           return;
         }
 
-        showEntriesMessage("loading");
+        const name = guestName.value.trim();
+        const comment = guestComment.value.trim();
+
+        if (!name || !comment) {
+
+          showStatus("required", true);
+          return;
+        }
+
+        if (name.length > MAX_NAME_LENGTH) {
+
+          showStatus("nameTooLong", true);
+          return;
+        }
+
+        if (comment.length > MAX_COMMENT_LENGTH) {
+
+          showStatus("tooLong", true);
+          return;
+        }
+
+        /* EINFACHER BOT-FILTER */
+
+        if (guestWebsite.value.trim()) {
+
+          showStatus("submitError", true);
+          return;
+        }
+
+        /* LOKALE WARTEZEIT GEGEN SCHNELLE WIEDERHOLUNGEN */
+
+        if (Date.now() - lastSubmission < SUBMIT_COOLDOWN) {
+
+          showStatus("cooldown", true);
+          return;
+        }
+
+        submitting = true;
+
+        submitButton.disabled = true;
+
+        submitButton.textContent = text("submitting");
+
+        guestbookStatus.hidden = true;
 
         try {
 
-          const url = new URL(
-            API.entries,
-            window.location.href
+          const services = await initializeFirebase();
+
+          await ensureAnonymousLogin(services);
+
+          const firestore = services.firestoreModule;
+
+          /* ERSTELLUNGSZEIT VOM FIREBASE-SERVER */
+
+          await firestore.addDoc(
+
+            services.guestbookCollection,
+
+            {
+
+              name: name,
+
+              comment: comment,
+
+              createdAt: firestore.serverTimestamp()
+
+            }
+
           );
 
-          url.searchParams.set(
-            "page",
-            String(requestedPage)
-          );
+          lastSubmission = Date.now();
 
-          url.searchParams.set(
-            "limit",
-            String(COMMENTS_PER_PAGE)
-          );
+          try {
 
-          const response = await fetch(
+            localStorage.setItem(
 
-            url,
+              "rmbGuestbookLastSubmission",
 
-            { cache: "no-store" }
+              String(lastSubmission)
 
-          );
-
-          if (!response.ok) {
-
-            throw new Error("Loading failed");
-          }
-
-          const data = await response.json();
-
-          if (requestId !== loadRequestId) {
-
-            return;
-          }
-
-          if (
-            !Array.isArray(data.entries) ||
-            !Number.isInteger(data.total) ||
-            data.total < 0
-          ) {
-
-            throw new Error("Invalid response");
-          }
-
-          totalEntries = data.total;
-
-          currentEntries =
-            data.entries.slice(
-              0,
-              COMMENTS_PER_PAGE
             );
 
-          if (currentPage > getTotalPages()) {
+          } catch (error) {
 
-            await loadEntries(getTotalPages());
+            // Lokale Speicherung optional.
+          }
 
+          guestbookForm.reset();
+
+          updateCharacterCount();
+
+          showStatus("submitSuccess");
+
+          await loadEntries(1);
+
+        } catch (error) {
+
+          console.error("Guestbook submit:", error);
+
+          showStatus("submitError", true);
+
+        } finally {
+
+          submitting = false;
+
+          submitButton.disabled = !firebaseServices;
+
+          submitButton.textContent = text("submit");
+        }
+
+      });
+
+      /* ====================================
+         GAESTEBUCHEINTRAEGE LADEN
+
+         NEUESTE EINTRAEGE ZUERST.
+         SEITENWEISE DARSTELLUNG IM BROWSER.
+      ==================================== */
+
+      async function loadEntries(page = 1) {
+
+        const requestId = ++loadRequestId;
+
+        entriesState = "loading";
+
+        renderEntries();
+
+        renderPagination();
+
+        try {
+
+          const services = await initializeFirebase();
+
+          const firestore = services.firestoreModule;
+
+          const entriesQuery = firestore.query(
+
+            services.guestbookCollection,
+
+            firestore.orderBy("createdAt", "desc")
+
+          );
+
+          const snapshot = await firestore.getDocsFromServer(
+            entriesQuery
+          );
+
+          if (requestId !== loadRequestId) {
             return;
           }
+
+          allEntries = snapshot.docs.map(function (document) {
+
+            const data = document.data();
+
+            return {
+
+              id: document.id,
+
+              name: String(data.name || ""),
+
+              comment: String(data.comment || ""),
+
+              createdAt: data.createdAt?.toDate
+
+                ? data.createdAt.toDate()
+
+                : null,
+
+              reply: typeof data.reply === "string"
+
+                ? data.reply
+
+                : ""
+
+            };
+
+          });
+
+          totalEntries = allEntries.length;
+
+          currentPage = Math.max(
+            1,
+            Math.min(page, getTotalPages())
+          );
+
+          entriesState = "ready";
+
+          submitButton.disabled = submitting;
 
           renderEntries();
 
@@ -2352,132 +2225,168 @@
         } catch (error) {
 
           if (requestId !== loadRequestId) {
-
             return;
           }
 
-          currentEntries = [];
+          console.error("Guestbook load:", error);
 
-          showEntriesMessage("loadError");
+          entriesState = "error";
 
-          paginationContainer.hidden = true;
+          allEntries = [];
+
+          totalEntries = 0;
+
+          renderEntries();
+
+          renderPagination();
+
+          if (!firebaseServices) {
+
+            submitButton.disabled = true;
+
+            showStatus("connectionError", true);
+
+          } else {
+
+            submitButton.disabled = submitting;
+          }
         }
+      }
+
+      /* ====================================
+         ANZAHL DER SEITEN
+      ==================================== */
+
+      function getTotalPages() {
+
+        return Math.max(
+
+          1,
+
+          Math.ceil(totalEntries / COMMENTS_PER_PAGE)
+
+        );
       }
 
       function showEntriesMessage(key) {
 
         guestbookEntries.replaceChildren();
 
-        const message =
-          document.createElement("div");
+        const message = document.createElement("div");
 
-        message.className =
-          "guestbook-empty";
+        message.className = "guestbook-empty";
 
-        message.dataset.i18n = key;
-
-        message.textContent =
-          text(key);
+        message.textContent = text(key);
 
         guestbookEntries.appendChild(message);
       }
 
       /* ====================================
-         EINZELNE KOMMENTARE DARSTELLEN
-
-         TEXTCONTENT VERHINDERT DIE
-         AUSFUEHRUNG FREMDER HTML-CODES.
+         KOMMENTARE ANZEIGEN
       ==================================== */
 
       function renderEntries() {
 
         guestbookEntries.replaceChildren();
 
-        entriesCount.textContent =
-          text("count", {
+        if (entriesState === "loading") {
 
-            total: totalEntries
+          entriesCount.textContent = "";
 
-          });
+          showEntriesMessage("loading");
 
-        if (!currentEntries.length) {
+          return;
+        }
+
+        if (entriesState === "error") {
+
+          entriesCount.textContent = "";
+
+          showEntriesMessage("loadError");
+
+          return;
+        }
+
+        entriesCount.textContent = totalEntries === 1
+
+          ? text("countSingle")
+
+          : text("count", { total: totalEntries });
+
+        if (!allEntries.length) {
 
           showEntriesMessage("empty");
 
           return;
         }
 
-        currentEntries.forEach(function (entry) {
+        const start = (currentPage - 1) * COMMENTS_PER_PAGE;
 
-          const article =
-            document.createElement("article");
+        const entries = allEntries.slice(
 
-          article.className =
-            "guestbook-entry";
+          start,
 
-          const header =
-            document.createElement("div");
+          start + COMMENTS_PER_PAGE
 
-          header.className =
-            "entry-header";
+        );
 
-          const avatar =
-            document.createElement("div");
+        entries.forEach(function (entry) {
 
-          avatar.className =
-            "entry-avatar";
+          const article = document.createElement("article");
+
+          article.className = "guestbook-entry";
+
+          const header = document.createElement("div");
+
+          header.className = "entry-header";
+
+          const avatar = document.createElement("div");
+
+          avatar.className = "entry-avatar";
 
           avatar.textContent =
-            String(entry.name || "?")
-              .charAt(0)
-              .toUpperCase();
 
-          avatar.setAttribute(
-            "aria-hidden", "true"
-          );
+            Array.from(entry.name || "?")[0].toUpperCase();
 
-          const details =
-            document.createElement("div");
+          avatar.setAttribute("aria-hidden", "true");
 
-          const name =
-            document.createElement("div");
+          const details = document.createElement("div");
 
-          name.className =
-            "entry-name";
+          const name = document.createElement("div");
 
-          name.textContent =
-            String(entry.name || "");
+          name.className = "entry-name";
 
-          const date =
-            document.createElement("time");
+          /* TEXTCONTENT STATT FREMDER HTML-CODES */
 
-          date.className =
-            "entry-date";
+          name.textContent = entry.name;
 
-          const created =
-            new Date(entry.createdAt);
+          const date = document.createElement("time");
 
-          if (!Number.isNaN(created.getTime())) {
+          date.className = "entry-date";
 
-            date.dateTime =
-              created.toISOString();
+          if (
 
-            date.textContent =
-              created.toLocaleString(
+            entry.createdAt instanceof Date &&
 
-                currentLanguage === "de"
-                  ? "de-DE"
-                  : "en-GB",
+            !Number.isNaN(entry.createdAt.getTime())
 
-                {
+          ) {
 
-                  dateStyle: "medium",
+            date.dateTime = entry.createdAt.toISOString();
 
-                  timeStyle: "short"
+            date.textContent = entry.createdAt.toLocaleString(
 
-                }
+              currentLanguage === "de" ? "de-DE" : "en-GB",
 
-              );
+              {
+
+                dateStyle: "medium",
+
+                timeStyle: "short"
+
+              }
+
+            );
           }
 
           details.append(name, date);
@@ -2486,46 +2395,39 @@
 
           article.appendChild(header);
 
-          const originalComment =
-            String(entry.comment || "");
-
           appendTranslatableText(
 
             article,
 
-            originalComment,
+            entry.comment,
 
             "entry-comment"
 
           );
 
-          /* ANTWORT DES KUENSTLERS */
+          /* OFFIZIELLE ANTWORT VON R.M.B.
+
+             KANN NUR UEBER ADMINISTRATIVE
+             DATENBANKZUGRIFFE HINZUGEFUEGT WERDEN.
+          */
 
           if (entry.reply) {
 
-            const reply =
-              document.createElement("div");
+            const reply = document.createElement("div");
 
-            reply.className =
-              "artist-reply";
+            reply.className = "artist-reply";
 
-            const artist =
-              document.createElement("span");
+            const artist = document.createElement("span");
 
-            artist.className =
-              "artist-name";
+            artist.className = "artist-name";
 
-            artist.textContent =
-              "R.M.B. ◆";
+            artist.textContent = "R.M.B. ◆";
 
-            const badge =
-              document.createElement("span");
+            const badge = document.createElement("span");
 
-            badge.className =
-              "artist-badge";
+            badge.className = "artist-badge";
 
-            badge.textContent =
-              text("artist");
+            badge.textContent = text("artist");
 
             reply.append(artist, badge);
 
@@ -2533,7 +2435,7 @@
 
               reply,
 
-              String(entry.reply),
+              entry.reply,
 
               "entry-comment"
 
@@ -2548,52 +2450,45 @@
       }
 
       /* ====================================
-         INDIVIDUELLE UEBERSETZUNG
+         KOMMENTARUEBERSETZUNG
 
-         JEDER KOMMENTAR HAT SEINEN
-         EIGENEN UEBERSETZUNGS-BUTTON.
-
-         DE = ZIELSPRACHE DEUTSCH
-         EN = ZIELSPRACHE ENGLISCH
-
-         ORIGINAL BLEIBT UNVERAENDERT.
+         ORIGINALTEXT BLEIBT UNVERAENDERT.
+         EXTERNER DIENST FOLGT SEPARAT.
       ==================================== */
 
-      function appendTranslatableText(
-        container,
-        original,
-        className
-      ) {
+      function appendTranslatableText(container, original, className) {
 
-        const paragraph =
-          document.createElement("p");
+        const paragraph = document.createElement("p");
 
-        paragraph.className =
-          className;
+        paragraph.className = className;
 
-        paragraph.textContent =
-          original;
+        paragraph.textContent = original;
 
-        const button =
-          document.createElement("button");
+        container.appendChild(paragraph);
 
-        button.className =
-          "translate-button";
+        /*
+          UEBERSETZUNGS-BUTTON WIRD ERST SICHTBAR,
+          WENN EIN DIENST EINGERICHTET IST.
+        */
+
+        if (!TRANSLATION_API) {
+
+          return;
+        }
+
+        const button = document.createElement("button");
+
+        button.className = "translate-button";
 
         button.type = "button";
 
-        button.textContent =
-          text("translate");
+        button.textContent = text("translate");
 
-        button.setAttribute(
-          "aria-expanded", "false"
-        );
+        button.setAttribute("aria-expanded", "false");
 
-        const translationBox =
-          document.createElement("div");
+        const translationBox = document.createElement("div");
 
-        translationBox.className =
-          "translated-comment";
+        translationBox.className = "translated-comment";
 
         translationBox.hidden = true;
 
@@ -2601,201 +2496,149 @@
 
         let cachedTranslation = null;
 
-        const targetLanguage =
-          currentLanguage;
+        const targetLanguage = currentLanguage;
 
-        button.addEventListener(
+        button.addEventListener("click", async function () {
 
-          "click",
+          if (translated) {
 
-          async function () {
+            paragraph.hidden = false;
 
-            if (translated) {
+            translationBox.hidden = true;
 
-              paragraph.hidden = false;
+            button.textContent = text("translate");
 
-              translationBox.hidden = true;
+            button.setAttribute("aria-expanded", "false");
 
-              button.textContent =
-                text("translate");
+            translated = false;
 
-              button.setAttribute(
-                "aria-expanded", "false"
-              );
-
-              translated = false;
-
-              return;
-            }
-
-            if (!API.translate) {
-
-              translationBox.textContent =
-                text("translationUnavailable");
-
-              translationBox.hidden = false;
-
-              return;
-            }
-
-            button.disabled = true;
-
-            button.textContent =
-              text("translating");
-
-            try {
-
-              if (!cachedTranslation) {
-
-                const response = await fetch(
-
-                  API.translate,
-
-                  {
-
-                    method: "POST",
-
-                    headers: {
-
-                      "Content-Type":
-                        "application/json"
-
-                    },
-
-                    body: JSON.stringify({
-
-                      text: original,
-
-                      source: "auto",
-
-                      target: targetLanguage
-
-                    })
-
-                  }
-
-                );
-
-                if (!response.ok) {
-
-                  throw new Error(
-                    "Translation failed"
-                  );
-                }
-
-                const data =
-                  await response.json();
-
-                if (
-                  typeof data.translatedText
-                    !== "string"
-                ) {
-
-                  throw new Error(
-                    "Invalid translation"
-                  );
-                }
-
-                cachedTranslation =
-                  data.translatedText;
-              }
-
-              if (
-                currentLanguage !== targetLanguage ||
-                !container.isConnected
-              ) {
-
-                return;
-              }
-
-              translationBox.replaceChildren();
-
-              const note =
-                document.createElement("span");
-
-              note.className =
-                "translation-note";
-
-              note.textContent =
-                text("translated");
-
-              const translationText =
-                document.createElement("span");
-
-              translationText.textContent =
-                cachedTranslation;
-
-              translationBox.append(
-
-                note,
-
-                translationText
-
-              );
-
-              paragraph.hidden = true;
-
-              translationBox.hidden = false;
-
-              button.textContent =
-                text("showOriginal");
-
-              button.setAttribute(
-                "aria-expanded", "true"
-              );
-
-              translated = true;
-
-            } catch (error) {
-
-              translationBox.textContent =
-                text("translationError");
-
-              translationBox.hidden = false;
-
-              button.textContent =
-                text("translate");
-
-            } finally {
-
-              button.disabled = false;
-            }
-
+            return;
           }
 
-        );
+          button.disabled = true;
 
-        container.append(
+          button.textContent = text("translating");
 
-          paragraph,
+          try {
 
-          button,
+            if (cachedTranslation === null) {
 
-          translationBox
+              const response = await fetch(
 
-        );
+                TRANSLATION_API,
+
+                {
+
+                  method: "POST",
+
+                  headers: {
+                    "Content-Type": "application/json"
+                  },
+
+                  body: JSON.stringify({
+
+                    text: original,
+
+                    source: "auto",
+
+                    target: targetLanguage
+
+                  })
+
+                }
+
+              );
+
+              if (!response.ok) {
+
+                throw new Error("Translation failed");
+              }
+
+              const data = await response.json();
+
+              if (typeof data.translatedText !== "string") {
+
+                throw new Error("Invalid translation");
+              }
+
+              cachedTranslation = data.translatedText;
+
+            }
+
+            if (
+
+              currentLanguage !== targetLanguage ||
+
+              !container.isConnected
+
+            ) {
+
+              return;
+            }
+
+            translationBox.replaceChildren();
+
+            const note = document.createElement("span");
+
+            note.className = "translation-note";
+
+            note.textContent = text("translated");
+
+            const translatedText = document.createElement("span");
+
+            translatedText.textContent = cachedTranslation;
+
+            translationBox.append(note, translatedText);
+
+            paragraph.hidden = true;
+
+            translationBox.hidden = false;
+
+            button.textContent = text("showOriginal");
+
+            button.setAttribute("aria-expanded", "true");
+
+            translated = true;
+
+          } catch (error) {
+
+            translationBox.textContent = text("translationError");
+
+            translationBox.hidden = false;
+
+            button.textContent = text("translate");
+
+          } finally {
+
+            button.disabled = false;
+          }
+
+        });
+
+        container.append(button, translationBox);
       }
 
       /* ====================================
-         PAGINATION
-
-         5 DYNAMISCHE SEITENZAHLEN
-
-         EINZELPFEILE +/- 1
-         DOPPELPFEILE +/- 10
+         DYNAMISCHE SEITENNAVIGATION
       ==================================== */
 
       function createPageButton(
+
         label,
+
         destination,
+
         accessibleLabel,
+
         disabled,
+
         active,
+
         arrow
+
       ) {
 
-        const button =
-          document.createElement("button");
+        const button = document.createElement("button");
 
         button.type = "button";
 
@@ -2810,56 +2653,39 @@
 
           button.classList.add("active");
 
-          button.setAttribute(
-            "aria-current",
-            "page"
-          );
+          button.setAttribute("aria-current", "page");
         }
 
         button.textContent = label;
 
-        button.setAttribute(
-
-          "aria-label",
-
-          accessibleLabel
-
-        );
+        button.setAttribute("aria-label", accessibleLabel);
 
         button.title = accessibleLabel;
 
         button.disabled = disabled;
 
-        button.addEventListener(
+        button.addEventListener("click", function () {
 
-          "click",
+          changePage(destination);
 
-          function () {
-
-            changePage(destination);
-
-          }
-
-        );
+        });
 
         return button;
       }
 
       function renderPagination() {
 
-        const totalPages =
-          getTotalPages();
+        const totalPages = getTotalPages();
 
         pagination.replaceChildren();
 
         gotoError.hidden = true;
 
-        /* ERST AB MEHR ALS 10 KOMMENTAREN */
-
         paginationContainer.hidden =
-          totalPages <= 1;
 
-        if (totalPages <= 1) {
+          entriesState !== "ready" || totalPages <= 1;
+
+        if (paginationContainer.hidden) {
 
           return;
         }
@@ -2872,11 +2698,13 @@
 
         );
 
-        const visibleCount =
-          Math.min(
-            VISIBLE_PAGE_NUMBERS,
-            totalPages
-          );
+        const visibleCount = Math.min(
+
+          VISIBLE_PAGE_NUMBERS,
+
+          totalPages
+
+        );
 
         const start = Math.max(
 
@@ -2884,8 +2712,7 @@
 
           Math.min(
 
-            currentPage -
-              Math.floor(visibleCount / 2),
+            currentPage - Math.floor(visibleCount / 2),
 
             totalPages - visibleCount + 1
 
@@ -2893,10 +2720,9 @@
 
         );
 
-        const end =
-          start + visibleCount - 1;
+        const end = start + visibleCount - 1;
 
-        /* DOPPELPFEIL - 10 ZURUECK */
+        /* DOPPELPFEIL: 10 SEITEN ZURUECK */
 
         pagination.appendChild(
 
@@ -2904,10 +2730,7 @@
 
             "«",
 
-            Math.max(
-              1,
-              currentPage - PAGE_JUMP
-            ),
+            Math.max(1, currentPage - PAGE_JUMP),
 
             text("jumpBack"),
 
@@ -2921,7 +2744,7 @@
 
         );
 
-        /* EINZELPFEIL - 1 ZURUECK */
+        /* EINZELPFEIL: 1 SEITE ZURUECK */
 
         pagination.appendChild(
 
@@ -2943,13 +2766,9 @@
 
         );
 
-        /* DYNAMISCHE SEITENZAHLEN */
+        /* FUENF DYNAMISCHE SEITENZAHLEN */
 
-        for (
-          let page = start;
-          page <= end;
-          page++
-        ) {
+        for (let page = start; page <= end; page++) {
 
           pagination.appendChild(
 
@@ -2959,11 +2778,7 @@
 
               page,
 
-              text("selectPage", {
-
-                page: page
-
-              }),
+              text("selectPage", { page: page }),
 
               false,
 
@@ -2976,7 +2791,7 @@
           );
         }
 
-        /* EINZELPFEIL - 1 VOR */
+        /* EINZELPFEIL: 1 SEITE VOR */
 
         pagination.appendChild(
 
@@ -2984,10 +2799,7 @@
 
             "›",
 
-            Math.min(
-              totalPages,
-              currentPage + 1
-            ),
+            Math.min(totalPages, currentPage + 1),
 
             text("next"),
 
@@ -3001,7 +2813,7 @@
 
         );
 
-        /* DOPPELPFEIL - 10 VOR */
+        /* DOPPELPFEIL: 10 SEITEN VOR */
 
         pagination.appendChild(
 
@@ -3009,13 +2821,7 @@
 
             "»",
 
-            Math.min(
-
-              totalPages,
-
-              currentPage + PAGE_JUMP
-
-            ),
+            Math.min(totalPages, currentPage + PAGE_JUMP),
 
             text("jumpForward"),
 
@@ -3029,54 +2835,57 @@
 
         );
 
-        /* SEITE X VON Y */
+        pageInformation.textContent = text(
 
-        pageInformation.textContent =
+          "page",
 
-          text("page", {
+          {
 
             page: currentPage,
 
             total: totalPages
 
-          });
+          }
 
-        /* GO TO AB MEHR ALS 5 SEITEN */
+        );
 
         gotoForm.hidden =
+
           totalPages <= VISIBLE_PAGE_NUMBERS;
 
-        gotoPage.max =
-          String(totalPages);
+        gotoPage.max = String(totalPages);
       }
 
       /* ====================================
          SEITE WECHSELN
       ==================================== */
 
-      async function changePage(page) {
+      function changePage(page) {
 
         if (
+
           !Number.isInteger(page) ||
+
           page < 1 ||
-          page > getTotalPages()
+
+          page > getTotalPages() ||
+
+          page === currentPage
+
         ) {
 
           return;
         }
 
-        if (page === currentPage) {
-
-          return;
-        }
+        currentPage = page;
 
         gotoError.hidden = true;
 
-        await loadEntries(page);
+        renderEntries();
 
-        document.getElementById(
-          "entriesHeading"
-        ).scrollIntoView({
+        renderPagination();
+
+        $("entriesHeading").scrollIntoView({
 
           behavior: "auto",
 
@@ -3086,54 +2895,47 @@
       }
 
       /* ====================================
-         GO TO - DIREKTER SEITENSPRUNG
+         GO TO
       ==================================== */
 
-      gotoForm.addEventListener(
+      gotoForm.addEventListener("submit", function (event) {
 
-        "submit",
+        event.preventDefault();
 
-        function (event) {
+        const page = Number(gotoPage.value);
 
-          event.preventDefault();
+        const totalPages = getTotalPages();
 
-          const page =
-            Number(gotoPage.value);
+        if (
 
-          const totalPages =
-            getTotalPages();
+          !Number.isInteger(page) ||
 
-          if (
+          page < 1 ||
 
-            !Number.isInteger(page) ||
+          page > totalPages
 
-            page < 1 ||
+        ) {
 
-            page > totalPages
+          gotoError.textContent = text(
 
-          ) {
+            "invalidPage",
 
-            gotoError.textContent =
+            { total: totalPages }
 
-              text("invalidPage", {
+          );
 
-                total: totalPages
+          gotoError.hidden = false;
 
-              });
-
-            gotoError.hidden = false;
-
-            return;
-          }
-
-          gotoError.hidden = true;
-
-          gotoPage.value = "";
-
-          changePage(page);
+          return;
         }
 
-      );
+        gotoPage.value = "";
+
+        gotoError.hidden = true;
+
+        changePage(page);
+
+      });
 
       /* ====================================
          INITIALISIERUNG
