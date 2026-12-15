@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
+
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
+
 <title>R.M.B. – Besucherstatistik</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet">
@@ -144,18 +146,26 @@ input {
 
 
 /* =====================================================
-   VIER KOMPAKTE ZÄHLER IN EINER REIHE
+   VIER BÜNDIGE ZÄHLER MIT DREI DIAMANTEN
    ===================================================== */
 
 .counter-grid {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        30px
+        minmax(0, 1fr)
+        30px
+        minmax(0, 1fr)
+        30px
+        minmax(0, 1fr);
+
+    align-items: stretch;
     width: 100%;
-    max-width: 860px;
-    gap: 14px;
-    column-gap: 14px;
-    margin: 22px auto 28px;
+    margin: 22px 0 28px;
+    gap: 0;
 }
 
 .counter {
@@ -167,16 +177,9 @@ input {
     background: var(--display);
 }
 
-.counter:nth-child(2) {
-    margin-right: 5px;
-}
-
-.counter:nth-child(3) {
-    margin-left: 5px;
-}
-
 .counter-inner {
     position: relative;
+    height: 100%;
     background: var(--background);
     border: 1px solid #384759;
     border-radius: 2px;
@@ -249,24 +252,29 @@ input {
 
 
 /* =====================================================
-   ZENTRALER DIAMANT
+   DREI DIAMANTEN IN DEN ZWISCHENRÄUMEN
    ===================================================== */
 
-.central-diamond {
+.diamond-definitions {
     position: absolute;
-    width: 17px;
-    height: 17px;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 5;
+    width: 0;
+    height: 0;
+    overflow: hidden;
     pointer-events: none;
-    filter: drop-shadow(0 0 4px #a9b9cd66);
 }
 
-.central-diamond svg {
-    width: 100%;
-    height: 100%;
+.counter-diamond {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.counter-diamond svg {
+    display: block;
+    width: 17px;
+    height: 17px;
+    filter: drop-shadow(0 0 4px #a9b9cd66);
 }
 
 
@@ -550,15 +558,48 @@ footer {
 @media (max-width: 760px) {
 
     .counter-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        max-width: 420px;
-        gap: 18px;
-        margin: 20px auto 25px;
+        grid-template-columns:
+            minmax(0, 1fr)
+            26px
+            minmax(0, 1fr);
+
+        grid-template-areas:
+            "heute diamant1 gestern"
+            ". diamant2 ."
+            "gesamt diamant3 aufrufe";
+
+        grid-template-rows: auto 22px auto;
+
+        width: 100%;
+        margin: 20px 0 25px;
     }
 
-    .counter:nth-child(2),
-    .counter:nth-child(3) {
-        margin: 0;
+    .counter-today {
+        grid-area: heute;
+    }
+
+    .counter-yesterday {
+        grid-area: gestern;
+    }
+
+    .counter-total {
+        grid-area: gesamt;
+    }
+
+    .counter-views {
+        grid-area: aufrufe;
+    }
+
+    .diamond-one {
+        grid-area: diamant1;
+    }
+
+    .diamond-two {
+        grid-area: diamant2;
+    }
+
+    .diamond-three {
+        grid-area: diamant3;
     }
 
     .counter-inner {
@@ -571,6 +612,11 @@ footer {
 
     .counter-value {
         font-size: clamp(20px, 5vw, 28px);
+    }
+
+    .counter-diamond svg {
+        width: 15px;
+        height: 15px;
     }
 }
 
@@ -603,30 +649,94 @@ footer {
 }
 
 </style>
+
 </head>
 
 <body>
 
+
+<!-- ==================================================
+     DIAMANT-VORLAGE
+     ================================================== -->
+
+<svg class="diamond-definitions"
+     xmlns="http://www.w3.org/2000/svg"
+     aria-hidden="true">
+
+    <defs>
+
+        <symbol id="rmbDiamond"
+                viewBox="0 0 40 36">
+
+            <g stroke="#d7e8f7"
+               stroke-width=".6"
+               stroke-linejoin="round">
+
+                <path d="M10 3 H30 L38 12 L20 34 L2 12 Z"
+                      fill="#b8d5e9"/>
+
+                <path d="M10 3 L13 12 L2 12 Z"
+                      fill="#eaf7ff"/>
+
+                <path d="M10 3 H30 L27 12 H13 Z"
+                      fill="#f3faff"/>
+
+                <path d="M30 3 L38 12 H27 Z"
+                      fill="#8ba9c4"/>
+
+                <path d="M2 12 H13 L20 34 Z"
+                      fill="#688ba9"/>
+
+                <path d="M13 12 H27 L20 34 Z"
+                      fill="#e4f3ff"/>
+
+                <path d="M27 12 H38 L20 34 Z"
+                      fill="#426784"/>
+
+                <path d="M10 3 L20 8 L30 3
+                         M20 8 L13 12
+                         M20 8 L27 12"
+                      fill="none"/>
+
+            </g>
+
+        </symbol>
+
+    </defs>
+
+</svg>
+
+
 <header>
+
     <a href="index.html">
         <img src="rmb-banner.png" alt="R.M.B.">
     </a>
+
 </header>
 
+
 <nav>
+
     <a href="index.html">STARTSEITE</a>
     <a href="music.html">MUSIK</a>
     <a href="upcoming.html">VORSCHAU</a>
     <a href="about.html">ÜBER MICH</a>
     <a href="contact.html">KONTAKT</a>
+
 </nav>
+
 
 <main>
 
 <h1>BESUCHERSTATISTIK</h1>
 
-<div id="statusMessage" class="status" role="status">
+<div id="statusMessage"
+     class="status"
+     role="status">
+
     Administratorzugang wird geprüft …
+
 </div>
 
 
@@ -646,7 +756,9 @@ footer {
     </p>
 
     <a href="contact.html#guestbook">
+
         ZUR ADMINISTRATOR-ANMELDUNG
+
     </a>
 
 </section>
@@ -659,33 +771,42 @@ footer {
 <div id="dashboard" hidden>
 
     <div class="admin-status">
+
         ● ADMINISTRATORZUGANG AKTIV
+
     </div>
 
     <div class="toolbar admin-toolbar">
 
         <button id="refreshButton" type="button">
+
             AKTUALISIEREN
+
         </button>
 
         <button id="backButton" type="button">
+
             ZURÜCK ZUM GÄSTEBUCH
+
         </button>
 
         <button id="logoutButton" type="button">
+
             ABMELDEN
+
         </button>
 
     </div>
 
 
     <!-- ==============================================
-         VIER KOMPAKTE ZÄHLER
+         ZÄHLER 1 – BESUCHER HEUTE
          ============================================== -->
 
     <section class="counter-grid">
 
-        <div class="counter">
+        <div class="counter counter-today">
+
             <div class="counter-inner">
 
                 <span class="corner tl"></span>
@@ -694,12 +815,16 @@ footer {
                 <span class="corner br"></span>
 
                 <div class="counter-label">
+
                     BESUCHER HEUTE
+
                 </div>
 
                 <div id="visitorsToday"
                      class="counter-value">
+
                     ——————
+
                 </div>
 
                 <div id="todayDate"
@@ -707,9 +832,30 @@ footer {
                 </div>
 
             </div>
+
         </div>
 
-        <div class="counter">
+
+        <!-- DIAMANT 1 -->
+
+        <div class="counter-diamond diamond-one"
+             aria-hidden="true">
+
+            <svg viewBox="0 0 40 36">
+
+                <use href="#rmbDiamond"></use>
+
+            </svg>
+
+        </div>
+
+
+        <!-- ==========================================
+             ZÄHLER 2 – BESUCHER GESTERN
+             ========================================== -->
+
+        <div class="counter counter-yesterday">
+
             <div class="counter-inner">
 
                 <span class="corner tl"></span>
@@ -718,12 +864,16 @@ footer {
                 <span class="corner br"></span>
 
                 <div class="counter-label">
+
                     BESUCHER GESTERN
+
                 </div>
 
                 <div id="visitorsYesterday"
                      class="counter-value">
+
                     ——————
+
                 </div>
 
                 <div id="yesterdayDate"
@@ -731,97 +881,108 @@ footer {
                 </div>
 
             </div>
-        </div>
 
-        <div class="counter">
-            <div class="counter-inner">
-
-                <span class="corner tl"></span>
-                <span class="corner tr"></span>
-                <span class="corner bl"></span>
-                <span class="corner br"></span>
-
-                <div class="counter-label">
-                    BESUCHER GESAMT
-                </div>
-
-                <div id="visitorsTotal"
-                     class="counter-value">
-                    ——————
-                </div>
-
-                <div class="counter-date">
-                    Seit Beginn
-                </div>
-
-            </div>
-        </div>
-
-        <div class="counter">
-            <div class="counter-inner">
-
-                <span class="corner tl"></span>
-                <span class="corner tr"></span>
-                <span class="corner bl"></span>
-                <span class="corner br"></span>
-
-                <div class="counter-label">
-                    SEITENAUFRUFE
-                </div>
-
-                <div id="pageViewsTotal"
-                     class="counter-value">
-                    ——————
-                </div>
-
-                <div class="counter-date">
-                    Seit Beginn
-                </div>
-
-            </div>
         </div>
 
 
-        <!-- ZENTRALER DIAMANT -->
+        <!-- DIAMANT 2 -->
 
-        <div class="central-diamond"
+        <div class="counter-diamond diamond-two"
              aria-hidden="true">
 
             <svg viewBox="0 0 40 36">
 
-                <g stroke="#d7e8f7"
-                   stroke-width=".6"
-                   stroke-linejoin="round">
-
-                    <path d="M10 3 H30 L38 12 L20 34 L2 12 Z"
-                          fill="#b8d5e9"/>
-
-                    <path d="M10 3 L13 12 L2 12 Z"
-                          fill="#eaf7ff"/>
-
-                    <path d="M10 3 H30 L27 12 H13 Z"
-                          fill="#f3faff"/>
-
-                    <path d="M30 3 L38 12 H27 Z"
-                          fill="#8ba9c4"/>
-
-                    <path d="M2 12 H13 L20 34 Z"
-                          fill="#688ba9"/>
-
-                    <path d="M13 12 H27 L20 34 Z"
-                          fill="#e4f3ff"/>
-
-                    <path d="M27 12 H38 L20 34 Z"
-                          fill="#426784"/>
-
-                    <path d="M10 3 L20 8 L30 3
-                             M20 8 L13 12
-                             M20 8 L27 12"
-                          fill="none"/>
-
-                </g>
+                <use href="#rmbDiamond"></use>
 
             </svg>
+
+        </div>
+
+
+        <!-- ==========================================
+             ZÄHLER 3 – BESUCHER GESAMT
+             ========================================== -->
+
+        <div class="counter counter-total">
+
+            <div class="counter-inner">
+
+                <span class="corner tl"></span>
+                <span class="corner tr"></span>
+                <span class="corner bl"></span>
+                <span class="corner br"></span>
+
+                <div class="counter-label">
+
+                    BESUCHER GESAMT
+
+                </div>
+
+                <div id="visitorsTotal"
+                     class="counter-value">
+
+                    ——————
+
+                </div>
+
+                <div class="counter-date">
+
+                    Seit Beginn
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- DIAMANT 3 -->
+
+        <div class="counter-diamond diamond-three"
+             aria-hidden="true">
+
+            <svg viewBox="0 0 40 36">
+
+                <use href="#rmbDiamond"></use>
+
+            </svg>
+
+        </div>
+
+
+        <!-- ==========================================
+             ZÄHLER 4 – SEITENAUFRUFE
+             ========================================== -->
+
+        <div class="counter counter-views">
+
+            <div class="counter-inner">
+
+                <span class="corner tl"></span>
+                <span class="corner tr"></span>
+                <span class="corner bl"></span>
+                <span class="corner br"></span>
+
+                <div class="counter-label">
+
+                    SEITENAUFRUFE
+
+                </div>
+
+                <div id="pageViewsTotal"
+                     class="counter-value">
+
+                    ——————
+
+                </div>
+
+                <div class="counter-date">
+
+                    Seit Beginn
+
+                </div>
+
+            </div>
 
         </div>
 
@@ -841,12 +1002,41 @@ footer {
             <select id="periodSelect"
                     aria-label="Auswertungszeitraum">
 
-                <option value="7">Letzte 7 Tage</option>
-                <option value="30">Letzte 30 Tage</option>
-                <option value="month">Aktueller Monat</option>
-                <option value="year">Aktuelles Jahr</option>
-                <option value="all">Gesamter Zeitraum</option>
-                <option value="custom">Individueller Zeitraum</option>
+                <option value="7">
+
+                    Letzte 7 Tage
+
+                </option>
+
+                <option value="30">
+
+                    Letzte 30 Tage
+
+                </option>
+
+                <option value="month">
+
+                    Aktueller Monat
+
+                </option>
+
+                <option value="year">
+
+                    Aktuelles Jahr
+
+                </option>
+
+                <option value="all">
+
+                    Gesamter Zeitraum
+
+                </option>
+
+                <option value="custom">
+
+                    Individueller Zeitraum
+
+                </option>
 
             </select>
 
@@ -857,13 +1047,17 @@ footer {
              hidden>
 
             <label for="startDate">Von</label>
+
             <input id="startDate" type="date">
 
             <label for="endDate">Bis</label>
+
             <input id="endDate" type="date">
 
             <button id="applyRange" type="button">
+
                 ANWENDEN
+
             </button>
 
         </div>
@@ -875,19 +1069,37 @@ footer {
         <div class="period-totals">
 
             <div>
-                <span>BESUCHER IM ZEITRAUM</span>
+
+                <span>
+
+                    BESUCHER IM ZEITRAUM
+
+                </span>
+
                 <strong id="periodVisitors">—</strong>
+
             </div>
 
             <div>
-                <span>AUFRUFE IM ZEITRAUM</span>
+
+                <span>
+
+                    AUFRUFE IM ZEITRAUM
+
+                </span>
+
                 <strong id="periodViews">—</strong>
+
             </div>
 
         </div>
 
         <div class="chart-scroll">
-            <div id="visitorChart" class="chart"></div>
+
+            <div id="visitorChart"
+                 class="chart">
+            </div>
+
         </div>
 
     </section>
@@ -902,7 +1114,9 @@ footer {
         <h2>SEITENSTATISTIK</h2>
 
         <div class="period-description">
+
             Seitenaufrufe im ausgewählten Zeitraum
+
         </div>
 
         <div id="pageStatistics"></div>
@@ -919,13 +1133,18 @@ footer {
         <h2>BROWSER- UND GERÄTEVERWALTUNG</h2>
 
         <div class="device-info">
+
             Eigene Browser können dauerhaft von
             der Besucherzählung ausgeschlossen werden.
+
         </div>
 
-        <p id="currentDeviceInfo" class="device-info"></p>
+        <p id="currentDeviceInfo"
+           class="device-info">
+        </p>
 
-        <form id="excludeDeviceForm" class="device-form">
+        <form id="excludeDeviceForm"
+              class="device-form">
 
             <input id="deviceLabel"
                    type="text"
@@ -936,7 +1155,9 @@ footer {
 
             <button type="submit"
                     id="excludeDeviceButton">
+
                 BROWSER AUSSCHLIESSEN
+
             </button>
 
         </form>
@@ -946,18 +1167,23 @@ footer {
     </section>
 
     <div class="status">
+
         Besucherzahlen basieren auf eindeutigen
         Browserkennungen mit erteilter Einwilligung.
         Sie entsprechen nicht zwingend der Anzahl
         unterschiedlicher Personen.
+
     </div>
 
 </div>
 
 </main>
 
+
 <footer>
+
     R.M.B. · Unabhängige elektronische Musik
+
 </footer>
 
 
@@ -986,6 +1212,7 @@ window.RMBStatisticsWatchdog = setTimeout(() => {
 }, 15000);
 
 </script>
+
 
 <script type="module">
 
@@ -1048,7 +1275,9 @@ function dateKey(date = new Date()) {
         parts.find(part => part.type === type).value;
 
     return `${get("year")}-${get("month")}-${get("day")}`;
+
 }
+
 
 function shiftDay(key, amount) {
 
@@ -1059,7 +1288,9 @@ function shiftDay(key, amount) {
     );
 
     return date.toISOString().slice(0, 10);
+
 }
+
 
 function formatDate(key, options = {}) {
 
@@ -1073,32 +1304,50 @@ function formatDate(key, options = {}) {
         ...options
 
     }).format(
+
         new Date(`${key}T12:00:00Z`)
+
     );
+
 }
+
 
 function formatTimestamp(timestamp) {
 
     if (!timestamp?.toDate) {
+
         return "—";
+
     }
 
     return timestamp.toDate().toLocaleString(
+
         "de-DE",
-        { timeZone: TIME_ZONE }
+
+        {
+            timeZone: TIME_ZONE
+        }
+
     );
+
 }
+
 
 function counterNumber(number) {
 
     return String(number).padStart(6, "0");
+
 }
+
 
 function uniqueVisitors(records) {
 
     return new Set(
+
         records.map(record => record.browserId)
+
     ).size;
+
 }
 
 
@@ -1109,7 +1358,9 @@ function uniqueVisitors(records) {
 function isAdmin() {
 
     return auth?.currentUser?.uid === ADMIN_UID;
+
 }
+
 
 function clearDashboard() {
 
@@ -1142,7 +1393,9 @@ function clearDashboard() {
 
     $("deviceLabel").value = "";
     $("currentDeviceInfo").textContent = "";
+
 }
+
 
 function finishAccessCheck() {
 
@@ -1151,6 +1404,7 @@ function finishAccessCheck() {
     clearTimeout(
         window.RMBStatisticsWatchdog
     );
+
 }
 
 
@@ -1163,6 +1417,7 @@ async function start() {
     try {
 
         $("statusMessage").textContent =
+
             "Verbindung zur Besucherstatistik wird hergestellt …";
 
         const [
@@ -1174,12 +1429,15 @@ async function start() {
         ] = await Promise.all([
 
             import(SDK + "firebase-app.js"),
+
             import(SDK + "firebase-auth.js"),
+
             import(SDK + "firebase-firestore.js")
 
         ]);
 
         firebaseAuth = authModule;
+
         firebaseFirestore = firestoreModule;
 
         await import("./visitor-counter.js");
@@ -1187,9 +1445,12 @@ async function start() {
         if (!window.RMBStatistics) {
 
             throw new Error(
+
                 "Das Modul zur Besuchererfassung " +
                 "konnte nicht geladen werden."
+
             );
+
         }
 
         await window.RMBStatistics.initialize();
@@ -1197,9 +1458,11 @@ async function start() {
         const app = firebaseApp.getApp();
 
         auth = firebaseAuth.getAuth(app);
+
         db = firebaseFirestore.getFirestore(app);
 
         $("statusMessage").textContent =
+
             "Administratorzugang wird geprüft …";
 
         firebaseAuth.onAuthStateChanged(
@@ -1211,39 +1474,52 @@ async function start() {
                 const generation = ++authGeneration;
 
                 finishAccessCheck();
+
                 clearDashboard();
 
                 if (!user || user.uid !== ADMIN_UID) {
 
                     $("accessDenied").hidden = false;
+
                     $("statusMessage").textContent = "";
 
                     return;
+
                 }
 
                 $("accessDenied").hidden = true;
+
                 $("dashboard").hidden = false;
 
                 try {
 
                     if (activeLoad) {
+
                         await activeLoad.catch(() => {});
+
                     }
 
                     if (
+
                         generation === authGeneration &&
                         isAdmin()
+
                     ) {
 
                         await loadStatistics(generation);
+
                     }
 
                 } catch (error) {
 
                     if (generation === authGeneration) {
+
                         showError(error);
+
                     }
+
                 }
+
             },
 
             error => {
@@ -1251,10 +1527,15 @@ async function start() {
                 finishAccessCheck();
 
                 showError(
+
                     error,
+
                     "Administratorprüfung fehlgeschlagen."
+
                 );
+
             }
+
         );
 
     } catch (error) {
@@ -1262,10 +1543,15 @@ async function start() {
         finishAccessCheck();
 
         showError(
+
             error,
+
             "Die Besucherstatistik konnte nicht gestartet werden."
+
         );
+
     }
+
 }
 
 
@@ -1274,15 +1560,21 @@ async function start() {
    ===================================================== */
 
 function loadStatistics(
+
     generation = authGeneration
+
 ) {
 
     if (!isAdmin()) {
+
         return Promise.resolve();
+
     }
 
     if (activeLoad) {
+
         return activeLoad;
+
     }
 
     loading = true;
@@ -1290,6 +1582,7 @@ function loadStatistics(
     $("refreshButton").disabled = true;
 
     $("statusMessage").textContent =
+
         "Statistik wird geladen …";
 
     activeLoad = (async () => {
@@ -1297,6 +1590,7 @@ function loadStatistics(
         const {
 
             collection,
+
             getDocsFromServer
 
         } = firebaseFirestore;
@@ -1310,35 +1604,53 @@ function loadStatistics(
         ] = await Promise.all([
 
             getDocsFromServer(
+
                 collection(db, "statisticsPageViews")
+
             ),
 
             getDocsFromServer(
+
                 collection(db, "statisticsExcludedBrowsers")
+
             ),
 
             getDocsFromServer(
+
                 collection(db, "statisticsExcludedSessions")
+
             )
 
         ]);
 
         if (
+
             !isAdmin() ||
+
             generation !== authGeneration
+
         ) {
+
             return;
+
         }
 
         excludedBrowsers = browserSnapshot.docs.map(
+
             item => ({
+
                 id: item.id,
+
                 ...item.data()
+
             })
+
         );
 
         excludedSessions = new Set(
+
             sessionSnapshot.docs.map(item => item.id)
+
         );
 
         views = viewSnapshot.docs
@@ -1348,7 +1660,9 @@ function loadStatistics(
             .filter(item => {
 
                 return item.createdAt?.toDate &&
+
                     typeof item.browserId === "string" &&
+
                     !excludedSessions.has(item.sessionId);
 
             })
@@ -1358,13 +1672,17 @@ function loadStatistics(
                 ...item,
 
                 day: dateKey(
+
                     item.createdAt.toDate()
+
                 )
 
             }))
 
             .sort((a, b) =>
+
                 a.day.localeCompare(b.day)
+
             );
 
         loaded = true;
@@ -1378,7 +1696,12 @@ function loadStatistics(
             new Date().toLocaleString(
 
                 "de-DE",
-                { timeZone: TIME_ZONE }
+
+                {
+
+                    timeZone: TIME_ZONE
+
+                }
 
             ) +
 
@@ -1387,6 +1710,7 @@ function loadStatistics(
     })().finally(() => {
 
         loading = false;
+
         activeLoad = null;
 
         $("refreshButton").disabled = false;
@@ -1394,6 +1718,7 @@ function loadStatistics(
     });
 
     return activeLoad;
+
 }
 
 
@@ -1404,33 +1729,53 @@ function loadStatistics(
 function renderCounters() {
 
     const today = dateKey();
+
     const yesterday = shiftDay(today, -1);
 
     const todayViews = views.filter(
+
         item => item.day === today
+
     );
 
     const yesterdayViews = views.filter(
+
         item => item.day === yesterday
+
     );
 
     $("visitorsToday").textContent =
+
         counterNumber(uniqueVisitors(todayViews));
 
     $("visitorsYesterday").textContent =
+
         counterNumber(uniqueVisitors(yesterdayViews));
 
     $("visitorsTotal").textContent =
+
         counterNumber(uniqueVisitors(views));
 
     $("pageViewsTotal").textContent =
+
         counterNumber(views.length);
 
     $("todayDate").textContent =
-        formatDate(today, { weekday: "long" });
+
+        formatDate(today, {
+
+            weekday: "long"
+
+        });
 
     $("yesterdayDate").textContent =
-        formatDate(yesterday, { weekday: "long" });
+
+        formatDate(yesterday, {
+
+            weekday: "long"
+
+        });
+
 }
 
 
@@ -1445,42 +1790,69 @@ function getSelectedRange() {
     const selection = $("periodSelect").value;
 
     let start = shiftDay(today, -6);
+
     let end = today;
 
     switch (selection) {
 
         case "30":
+
             start = shiftDay(today, -29);
+
             break;
 
         case "month":
+
             start = today.slice(0, 7) + "-01";
+
             break;
 
         case "year":
+
             start = today.slice(0, 4) + "-01-01";
+
             break;
 
         case "all":
+
             start = views[0]?.day || today;
+
             break;
 
         case "custom":
+
             start = $("startDate").value;
+
             end = $("endDate").value;
+
             break;
+
     }
 
     if (
+
         !start ||
+
         !end ||
+
         start > end ||
+
         end > today
+
     ) {
+
         return null;
+
     }
 
-    return { start, end };
+    return {
+
+        start,
+
+        end
+
+    };
+
 }
 
 
@@ -1497,15 +1869,21 @@ function renderChart(records, range) {
     const dayCount = Math.round(
 
         (
+
             Date.parse(range.end) -
+
             Date.parse(range.start)
+
         ) / 86400000
 
     ) + 1;
 
     const groupSize = Math.max(
+
         1,
+
         Math.ceil(dayCount / 60)
+
     );
 
     const groups = [];
@@ -1513,14 +1891,19 @@ function renderChart(records, range) {
     for (
 
         let offset = 0;
+
         offset < dayCount;
+
         offset += groupSize
 
     ) {
 
         const start = shiftDay(
+
             range.start,
+
             offset
+
         );
 
         const end = shiftDay(
@@ -1528,14 +1911,19 @@ function renderChart(records, range) {
             range.start,
 
             Math.min(
+
                 offset + groupSize - 1,
+
                 dayCount - 1
+
             )
+
         );
 
         const groupRecords = records.filter(
 
             item => item.day >= start &&
+
                     item.day <= end
 
         );
@@ -1543,38 +1931,49 @@ function renderChart(records, range) {
         groups.push({
 
             start,
+
             end,
+
             count: uniqueVisitors(groupRecords)
 
         });
+
     }
 
     const max = Math.max(
 
         1,
+
         ...groups.map(group => group.count)
 
     );
 
     chart.style.minWidth =
+
         `${Math.max(280, groups.length * 55)}px`;
 
     for (const group of groups) {
 
         const column = document.createElement("div");
+
         column.className = "chart-column";
 
         const number = document.createElement("div");
+
         number.className = "chart-number";
+
         number.textContent = group.count;
 
         const bar = document.createElement("div");
+
         bar.className = "chart-bar";
 
         bar.style.height =
+
             `${Math.max(2, group.count / max * 85)}px`;
 
         const dayLabel = document.createElement("div");
+
         dayLabel.className = "chart-day";
 
         if (groupSize === 1) {
@@ -1584,6 +1983,7 @@ function renderChart(records, range) {
                 new Intl.DateTimeFormat("de-DE", {
 
                     weekday: "short",
+
                     timeZone: TIME_ZONE
 
                 }).format(
@@ -1597,14 +1997,19 @@ function renderChart(records, range) {
             const actualDays = Math.round(
 
                 (
+
                     Date.parse(group.end) -
+
                     Date.parse(group.start)
+
                 ) / 86400000
 
             ) + 1;
 
             dayLabel.textContent =
+
                 `${actualDays} ${actualDays === 1 ? "Tag" : "Tage"}`;
+
         }
 
         const dateLabel = document.createElement("div");
@@ -1614,7 +2019,9 @@ function renderChart(records, range) {
         const shortDate = key =>
 
             formatDate(key, {
+
                 year: undefined
+
             });
 
         dateLabel.textContent = groupSize === 1
@@ -1626,23 +2033,33 @@ function renderChart(records, range) {
         column.title =
 
             `${formatDate(group.start)} – ` +
+
             `${formatDate(group.end)}: ${group.count}`;
 
         column.append(
+
             number,
+
             bar,
+
             dayLabel,
+
             dateLabel
+
         );
 
         chart.append(column);
+
     }
 
     if (groupSize > 1) {
 
         $("periodDescription").textContent +=
+
             " · Darstellung in zusammengefassten Zeitabschnitten";
+
     }
+
 }
 
 
@@ -1661,7 +2078,9 @@ function renderPageStatistics(records) {
         label,
 
         count: records.filter(
+
             item => item.page === key
+
         ).length
 
     }));
@@ -1669,6 +2088,7 @@ function renderPageStatistics(records) {
     const max = Math.max(
 
         1,
+
         ...counts.map(item => item.count)
 
     );
@@ -1676,35 +2096,49 @@ function renderPageStatistics(records) {
     for (const item of counts) {
 
         const row = document.createElement("div");
+
         row.className = "page-row";
 
         const name = document.createElement("div");
+
         name.className = "page-name";
+
         name.textContent = item.label;
 
         const track = document.createElement("div");
+
         track.className = "page-track";
 
         const fill = document.createElement("div");
+
         fill.className = "page-fill";
 
         fill.style.width =
+
             `${item.count / max * 100}%`;
 
         track.append(fill);
 
         const count = document.createElement("div");
+
         count.className = "page-count";
+
         count.textContent = item.count;
 
         row.append(
+
             name,
+
             track,
+
             count
+
         );
 
         container.append(row);
+
     }
+
 }
 
 
@@ -1719,13 +2153,17 @@ function renderDevices() {
     container.replaceChildren();
 
     const information =
+
         window.RMBStatistics.detectDeviceInformation();
 
     const currentId =
+
         window.RMBStatistics.getCurrentBrowserId();
 
     const currentExcluded = excludedBrowsers.some(
+
         item => item.id === currentId
+
     );
 
     $("currentDeviceInfo").textContent =
@@ -1733,13 +2171,17 @@ function renderDevices() {
         "Aktueller Browser: " +
 
         `${information.device} · ` +
+
         `${information.browser} · ` +
+
         `${information.operatingSystem}`;
 
     $("excludeDeviceButton").disabled =
+
         currentExcluded;
 
     $("deviceLabel").disabled =
+
         currentExcluded;
 
     if (!excludedBrowsers.length) {
@@ -1749,36 +2191,47 @@ function renderDevices() {
         empty.className = "device-info";
 
         empty.textContent =
+
             "Keine Browser ausgeschlossen.";
 
         container.append(empty);
 
         return;
+
     }
 
     for (const item of excludedBrowsers) {
 
         const entry = document.createElement("div");
+
         entry.className = "device-entry";
 
         const name = document.createElement("div");
+
         name.className = "device-name";
+
         name.textContent = item.label;
 
         const details = document.createElement("div");
+
         details.className = "device-details";
 
         details.textContent =
 
             `${item.device} · ` +
+
             `${item.browser} · ` +
+
             `${item.operatingSystem} · ` +
+
             `${formatTimestamp(item.excludedAt)}`;
 
         const remove = document.createElement("button");
 
         remove.type = "button";
+
         remove.className = "remove-button";
+
         remove.textContent = "AUSSCHLUSS AUFHEBEN";
 
         remove.addEventListener("click", async () => {
@@ -1788,12 +2241,17 @@ function renderDevices() {
                 !isAdmin() ||
 
                 !confirm(
+
                     "Diesen Browser wieder für " +
+
                     "zukünftige Besuche freigeben?"
+
                 )
 
             ) {
+
                 return;
+
             }
 
             remove.disabled = true;
@@ -1801,6 +2259,7 @@ function renderDevices() {
             try {
 
                 await window.RMBStatistics
+
                     .removeBrowserExclusion(item.id);
 
                 await loadStatistics();
@@ -1818,13 +2277,19 @@ function renderDevices() {
             } finally {
 
                 remove.disabled = false;
+
             }
+
         });
 
         entry.append(
+
             name,
+
             details,
+
             remove
+
         );
 
         if (item.id === currentId) {
@@ -1834,13 +2299,17 @@ function renderDevices() {
             marker.className = "current-device";
 
             marker.textContent =
+
                 "● Dieser Browser ist ausgeschlossen.";
 
             entry.append(marker);
+
         }
 
         container.append(entry);
+
     }
+
 }
 
 
@@ -1851,18 +2320,26 @@ function renderDevices() {
 function renderDashboard() {
 
     if (!isAdmin() || !loaded) {
+
         return;
+
     }
 
     renderCounters();
+
     renderDevices();
+
     renderSelectedPeriod();
+
 }
+
 
 function renderSelectedPeriod() {
 
     if (!isAdmin() || !loaded) {
+
         return;
+
     }
 
     const range = getSelectedRange();
@@ -1870,20 +2347,25 @@ function renderSelectedPeriod() {
     if (!range) {
 
         $("periodDescription").textContent =
+
             "Bitte einen gültigen Zeitraum auswählen.";
 
         $("visitorChart").replaceChildren();
+
         $("pageStatistics").replaceChildren();
 
         $("periodVisitors").textContent = "—";
+
         $("periodViews").textContent = "—";
 
         return;
+
     }
 
     const records = views.filter(
 
         item => item.day >= range.start &&
+
                 item.day <= range.end
 
     );
@@ -1891,16 +2373,21 @@ function renderSelectedPeriod() {
     $("periodDescription").textContent =
 
         `${formatDate(range.start)} – ` +
+
         `${formatDate(range.end)}`;
 
     $("periodVisitors").textContent =
+
         uniqueVisitors(records);
 
     $("periodViews").textContent =
+
         records.length;
 
     renderChart(records, range);
+
     renderPageStatistics(records);
+
 }
 
 
@@ -1933,6 +2420,7 @@ function showError(
         case "permission-denied":
 
             explanation =
+
                 "Der Zugriff auf die Daten wurde verweigert.";
 
             break;
@@ -1940,6 +2428,7 @@ function showError(
         case "unavailable":
 
             explanation =
+
                 "Die Datenbank ist momentan nicht erreichbar.";
 
             break;
@@ -1947,6 +2436,7 @@ function showError(
         case "resource-exhausted":
 
             explanation =
+
                 "Das verfügbare Firebase-Kontingent ist erschöpft.";
 
             break;
@@ -1954,6 +2444,7 @@ function showError(
         case "auth/network-request-failed":
 
             explanation =
+
                 "Die Verbindung zur Anmeldung ist fehlgeschlagen.";
 
             break;
@@ -1961,6 +2452,7 @@ function showError(
         case "auth/operation-not-allowed":
 
             explanation =
+
                 "Die erforderliche Anmeldemethode ist nicht aktiviert.";
 
             break;
@@ -1968,6 +2460,7 @@ function showError(
         case "auth/too-many-requests":
 
             explanation =
+
                 "Es wurden zu viele Anfragen gestellt.";
 
             break;
@@ -1975,6 +2468,7 @@ function showError(
         case "auth/user-disabled":
 
             explanation =
+
                 "Dieses Benutzerkonto wurde deaktiviert.";
 
             break;
@@ -1982,6 +2476,7 @@ function showError(
         case "auth/invalid-credential":
 
             explanation =
+
                 "Die Anmeldedaten sind ungültig.";
 
             break;
@@ -1989,6 +2484,7 @@ function showError(
         case "appCheck/recaptcha-error":
 
             explanation =
+
                 "Die Sicherheitsprüfung konnte nicht abgeschlossen werden.";
 
             break;
@@ -1996,6 +2492,7 @@ function showError(
         case "appCheck/fetch-network-error":
 
             explanation =
+
                 "Die Verbindung zur Sicherheitsprüfung ist fehlgeschlagen.";
 
             break;
@@ -2003,13 +2500,17 @@ function showError(
         default:
 
             explanation =
+
                 "Ein technischer Fehler ist aufgetreten.";
 
             break;
+
     }
 
     $("statusMessage").textContent =
+
         `${message} ${explanation}`;
+
 }
 
 
@@ -2020,15 +2521,22 @@ function showError(
 $("refreshButton").addEventListener("click", () => {
 
     loadStatistics().catch(error => {
+
         showError(error);
+
     });
+
 });
+
 
 $("backButton").addEventListener("click", () => {
 
     window.location.href =
+
         "contact.html#guestbook";
+
 });
+
 
 $("logoutButton").addEventListener("click", async () => {
 
@@ -2037,20 +2545,28 @@ $("logoutButton").addEventListener("click", async () => {
         await firebaseAuth.signOut(auth);
 
         window.location.href =
+
             "contact.html#guestbook";
 
     } catch (error) {
 
         showError(
+
             error,
+
             "Die Abmeldung ist fehlgeschlagen."
+
         );
+
     }
+
 });
+
 
 $("periodSelect").addEventListener("change", () => {
 
     const custom =
+
         $("periodSelect").value === "custom";
 
     $("customRange").hidden = !custom;
@@ -2058,21 +2574,28 @@ $("periodSelect").addEventListener("change", () => {
     if (custom) {
 
         $("startDate").value =
+
             shiftDay(dateKey(), -6);
 
         $("endDate").value = dateKey();
 
         $("startDate").max = dateKey();
+
         $("endDate").max = dateKey();
+
     }
 
     renderSelectedPeriod();
+
 });
+
 
 $("applyRange").addEventListener("click", () => {
 
     renderSelectedPeriod();
+
 });
+
 
 $("excludeDeviceForm").addEventListener(
 
@@ -2083,13 +2606,17 @@ $("excludeDeviceForm").addEventListener(
         event.preventDefault();
 
         if (!isAdmin()) {
+
             return;
+
         }
 
         const label = $("deviceLabel").value.trim();
 
         if (!label) {
+
             return;
+
         }
 
         $("excludeDeviceButton").disabled = true;
@@ -2097,6 +2624,7 @@ $("excludeDeviceForm").addEventListener(
         try {
 
             await window.RMBStatistics
+
                 .excludeCurrentBrowser(label);
 
             $("deviceLabel").value = "";
@@ -2114,8 +2642,11 @@ $("excludeDeviceForm").addEventListener(
             );
 
             $("excludeDeviceButton").disabled = false;
+
         }
+
     }
+
 );
 
 
@@ -2129,15 +2660,21 @@ setInterval(() => {
     if (
 
         isAdmin() &&
+
         !document.hidden &&
+
         loaded &&
+
         !loading
 
     ) {
 
         loadStatistics().catch(error => {
+
             showError(error);
+
         });
+
     }
 
 }, 300000);
