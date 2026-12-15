@@ -146,23 +146,25 @@ input {
 
 
 /* =====================================================
-   VIER ZÄHLERANZEIGEN
+   KOMPAKTE ZÄHLERANZEIGEN
    ===================================================== */
 
 .counter-grid {
     position: relative;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 30px;
-    margin: 35px auto 45px;
+    width: 100%;
+    max-width: 580px;
+    gap: 20px;
+    margin: 25px auto 30px;
 }
 
 .counter {
     position: relative;
     min-width: 0;
-    padding: 6px;
-    border: 1px solid var(--silver);
-    border-radius: 5px;
+    padding: 4px;
+    border: 1px solid #8494a8;
+    border-radius: 4px;
     background: var(--display);
 }
 
@@ -170,15 +172,15 @@ input {
     position: relative;
     background: var(--background);
     border: 1px solid #384759;
-    border-radius: 3px;
+    border-radius: 2px;
     text-align: center;
-    padding: 25px 8px;
+    padding: 13px 6px 12px;
 }
 
 .corner {
     position: absolute;
-    width: 15px;
-    height: 15px;
+    width: 10px;
+    height: 10px;
     border-color: var(--light);
     border-style: solid;
     border-width: 0;
@@ -215,26 +217,27 @@ input {
 
 .counter-label {
     color: #b9c5d4;
-    font-size: clamp(8px, 1.5vw, 13px);
-    letter-spacing: 1.5px;
-    margin-bottom: 18px;
+    font-size: clamp(8px, 1.4vw, 10px);
+    letter-spacing: .8px;
+    margin-bottom: 9px;
 }
 
 .counter-value {
     font-family: monospace;
-    font-size: clamp(20px, 5.5vw, 58px);
+    font-size: clamp(20px, 4vw, 32px);
     font-weight: normal;
     font-variant-numeric: tabular-nums;
     letter-spacing: .08em;
     color: var(--text);
     overflow-wrap: anywhere;
-    line-height: 1.3;
+    line-height: 1.2;
 }
 
 .counter-date {
     color: var(--muted);
-    font-size: clamp(8px, 1.4vw, 11px);
-    margin-top: 15px;
+    font-size: clamp(7px, 1.2vw, 9px);
+    margin-top: 8px;
+    line-height: 1.5;
 }
 
 
@@ -244,8 +247,8 @@ input {
 
 .central-diamond {
     position: absolute;
-    width: 27px;
-    height: 27px;
+    width: 19px;
+    height: 19px;
     left: 50%;
     top: 50%;
     transform: translate(-50%, -50%);
@@ -506,20 +509,26 @@ footer {
 @media (max-width: 600px) {
 
     .counter-grid {
-        gap: 24px;
+        max-width: 420px;
+        gap: 18px;
+        margin: 20px auto 25px;
     }
 
     .counter-inner {
-        padding: 20px 4px;
+        padding: 11px 4px;
     }
 
     .counter-label {
-        letter-spacing: .4px;
+        letter-spacing: .3px;
+    }
+
+    .counter-value {
+        font-size: clamp(20px, 5vw, 28px);
     }
 
     .central-diamond {
-        width: 21px;
-        height: 21px;
+        width: 17px;
+        height: 17px;
     }
 
     .panel {
@@ -611,22 +620,19 @@ footer {
 
     <div class="toolbar">
 
-        <button id="refreshButton"
-                type="button">
+        <button id="refreshButton" type="button">
 
             AKTUALISIEREN
 
         </button>
 
-        <button id="backButton"
-                type="button">
+        <button id="backButton" type="button">
 
             ZURÜCK ZUM GÄSTEBUCH
 
         </button>
 
-        <button id="logoutButton"
-                type="button">
+        <button id="logoutButton" type="button">
 
             ABMELDEN
 
@@ -636,7 +642,7 @@ footer {
 
 
     <!-- ==============================================
-         VIER ZÄHLER
+         VIER KOMPAKTE ZÄHLER
          ============================================== -->
 
     <section class="counter-grid">
@@ -874,16 +880,13 @@ footer {
 
             <label for="startDate">Von</label>
 
-            <input id="startDate"
-                   type="date">
+            <input id="startDate" type="date">
 
             <label for="endDate">Bis</label>
 
-            <input id="endDate"
-                   type="date">
+            <input id="endDate" type="date">
 
-            <button id="applyRange"
-                    type="button">
+            <button id="applyRange" type="button">
 
                 ANWENDEN
 
@@ -905,11 +908,7 @@ footer {
 
                 </span>
 
-                <strong id="periodVisitors">
-
-                    —
-
-                </strong>
+                <strong id="periodVisitors">—</strong>
 
             </div>
 
@@ -921,11 +920,7 @@ footer {
 
                 </span>
 
-                <strong id="periodViews">
-
-                    —
-
-                </strong>
+                <strong id="periodViews">—</strong>
 
             </div>
 
@@ -1018,7 +1013,7 @@ footer {
 
 <footer>
 
-    R.M.B. · Independent Electronic Music
+    R.M.B. · Unabhängige elektronische Musik
 
 </footer>
 
@@ -1111,6 +1106,7 @@ function dateKey(date = new Date()) {
         parts.find(part => part.type === type).value;
 
     return `${get("year")}-${get("month")}-${get("day")}`;
+
 }
 
 
@@ -1123,6 +1119,7 @@ function shiftDay(key, amount) {
     );
 
     return date.toISOString().slice(0, 10);
+
 }
 
 
@@ -1142,6 +1139,7 @@ function formatDate(key, options = {}) {
         new Date(`${key}T12:00:00Z`)
 
     );
+
 }
 
 
@@ -1162,6 +1160,7 @@ function formatTimestamp(timestamp) {
         }
 
     );
+
 }
 
 
@@ -1269,6 +1268,7 @@ async function start() {
         ]);
 
         firebaseAuth = authModule;
+
         firebaseFirestore = firestoreModule;
 
         await import("./visitor-counter.js");
@@ -1421,6 +1421,7 @@ function loadStatistics(
         const {
 
             collection,
+
             getDocsFromServer
 
         } = firebaseFirestore;
@@ -1456,6 +1457,7 @@ function loadStatistics(
         if (
 
             !isAdmin() ||
+
             generation !== authGeneration
 
         ) {
@@ -1527,7 +1529,9 @@ function loadStatistics(
                 "de-DE",
 
                 {
+
                     timeZone: TIME_ZONE
+
                 }
 
             ) +
@@ -1659,8 +1663,11 @@ function getSelectedRange() {
     if (
 
         !start ||
+
         !end ||
+
         start > end ||
+
         end > today
 
     ) {
@@ -2216,7 +2223,7 @@ function renderSelectedPeriod() {
 
 
 /* =====================================================
-   FEHLERMELDUNGEN
+   AUSSCHLIESSLICH DEUTSCHE FEHLERMELDUNGEN
    ===================================================== */
 
 function showError(
@@ -2229,7 +2236,7 @@ function showError(
 
     console.error(
 
-        "R.M.B. Besucherstatistik:",
+        "R.M.B. Besucherstatistik – Technischer Fehler:",
 
         error
 
@@ -2273,19 +2280,67 @@ function showError(
 
             break;
 
+        case "auth/operation-not-allowed":
+
+            explanation =
+
+                "Die erforderliche Anmeldemethode ist nicht aktiviert.";
+
+            break;
+
+        case "auth/too-many-requests":
+
+            explanation =
+
+                "Es wurden zu viele Anfragen gestellt.";
+
+            break;
+
+        case "auth/user-disabled":
+
+            explanation =
+
+                "Dieses Benutzerkonto wurde deaktiviert.";
+
+            break;
+
+        case "auth/invalid-credential":
+
+            explanation =
+
+                "Die Anmeldedaten sind ungültig.";
+
+            break;
+
+        case "appCheck/recaptcha-error":
+
+            explanation =
+
+                "Die Sicherheitsprüfung konnte nicht abgeschlossen werden.";
+
+            break;
+
+        case "appCheck/fetch-network-error":
+
+            explanation =
+
+                "Die Verbindung zur Sicherheitsprüfung ist fehlgeschlagen.";
+
+            break;
+
         default:
 
             explanation =
 
-                error?.message || "Unbekannter Fehler.";
+                "Ein technischer Fehler ist aufgetreten.";
+
+            break;
 
     }
 
     $("statusMessage").textContent =
 
-        `${message} ${explanation}` +
-
-        (errorCode ? ` (${errorCode})` : "");
+        `${message} ${explanation}`;
 
 }
 
