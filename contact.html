@@ -4,7 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Contact R.M.B. and find official music streaming and social media links.">
+  <meta name="description" content="Contact R.M.B., find official music streaming and social media links, and visit the R.M.B. Guestbook.">
+
   <title>Contact & Social Media | R.M.B.</title>
 
   <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet">
@@ -19,7 +20,12 @@
       font-family: 'Michroma', sans-serif;
     }
 
+    [hidden] {
+      display: none !important;
+    }
+
     /* BANNER */
+
     .banner {
       width: 100%;
       background: #fff;
@@ -32,6 +38,7 @@
     }
 
     /* NAVIGATION */
+
     nav {
       display: flex;
       justify-content: center;
@@ -41,14 +48,22 @@
       background: #262b35;
       padding: 22px 12px;
       border-bottom: 1px solid #48515f;
+      position: relative;
+      z-index: 20;
     }
 
-    nav a {
+    nav a,
+    .contact-toggle {
       color: #cbd2dd;
       text-decoration: none;
       font-size: 13px;
       font-weight: bold;
       letter-spacing: 1px;
+      font-family: 'Michroma', sans-serif;
+
+      transition:
+        color .2s ease,
+        text-shadow .2s ease;
     }
 
     nav a:hover,
@@ -57,8 +72,126 @@
     }
 
     /* AKTIVE SEITE - SILBERWEISSER LICHTSCHEIN */
-    nav a.active {
+
+    nav a.active,
+    .contact-toggle.active {
       color: #ffffff;
+
+      text-shadow:
+        0 0 5px rgba(255,255,255,0.95),
+        0 0 10px rgba(220,235,255,0.80),
+        0 0 18px rgba(190,215,245,0.55);
+    }
+
+    /* ====================================
+       CONTACT UNTERMENUE
+    ==================================== */
+
+    .contact-menu {
+      position: relative;
+    }
+
+    .contact-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+
+      padding: 0;
+
+      background: none;
+      border: none;
+
+      cursor: pointer;
+    }
+
+    .menu-chevron {
+      display: inline-block;
+
+      width: 6px;
+      height: 6px;
+
+      border-right: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+
+      transform: rotate(45deg);
+      margin-top: -3px;
+
+      transition: transform .2s ease;
+    }
+
+    .contact-menu.open .menu-chevron {
+      transform: rotate(225deg);
+      margin-top: 3px;
+    }
+
+    .contact-submenu {
+      position: absolute;
+
+      top: calc(100% + 15px);
+      right: 0;
+
+      width: 210px;
+
+      padding: 8px;
+
+      background: #262b35;
+
+      border: 1px solid #48515f;
+      border-radius: 7px;
+
+      box-shadow:
+        0 8px 25px rgba(0,0,0,.45);
+
+      z-index: 50;
+    }
+
+    .contact-submenu a {
+      display: block;
+
+      padding: 16px 12px;
+
+      color: #cbd2dd;
+
+      text-align: center;
+      white-space: nowrap;
+
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1px;
+
+      border-radius: 4px;
+
+      transition:
+        color .2s ease,
+        background .2s ease,
+        text-shadow .2s ease;
+    }
+
+    .contact-submenu a + a {
+      border-top: 1px solid #48515f;
+      border-radius: 0 0 4px 4px;
+    }
+
+    /* UNTERMENUE - MOUSEOVER LICHTSCHEIN */
+
+    .contact-submenu a:hover,
+    .contact-submenu a:focus-visible {
+      color: #ffffff;
+      background: #344255;
+
+      text-shadow:
+        0 0 5px rgba(255,255,255,0.95),
+        0 0 10px rgba(220,235,255,0.80),
+        0 0 18px rgba(190,215,245,0.55);
+    }
+
+    /* AKTIVER UNTERMENUEPUNKT */
+
+    .contact-submenu a.active {
+      color: #ffffff;
+      background: #303b49;
+
       text-shadow:
         0 0 5px rgba(255,255,255,0.95),
         0 0 10px rgba(220,235,255,0.80),
@@ -66,6 +199,7 @@
     }
 
     /* SEITENINHALT */
+
     main {
       width: min(100%, 950px);
       margin: 0 auto;
@@ -88,6 +222,7 @@
       font-size: 12px;
       color: #b9c5d4;
       margin: 0;
+      line-height: 2;
     }
 
     .section {
@@ -101,6 +236,7 @@
     }
 
     /* KONTAKT-KACHELN */
+
     .tile {
       display: flex;
       align-items: center;
@@ -149,6 +285,7 @@
     }
 
     /* SOCIAL MEDIA */
+
     .social-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -156,6 +293,7 @@
     }
 
     /* MUSIKPLATTFORMEN */
+
     .platform-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -169,6 +307,7 @@
     }
 
     /* DISTROKID HYPERFOLLOW */
+
     .hyperfollow {
       background: #344255;
       border-color: #788ba3;
@@ -186,7 +325,282 @@
       color: #d2deeb;
     }
 
+    /* ====================================
+       R.M.B. GUESTBOOK
+    ==================================== */
+
+    .guestbook-container {
+      padding: 28px;
+
+      background: #1c2530;
+
+      border: 1px solid #364252;
+      border-radius: 9px;
+    }
+
+    .guestbook-description {
+      color: #b9c5d4;
+
+      font-size: 11px;
+      line-height: 2.2;
+
+      margin: 0 0 26px;
+    }
+
+    .guestbook-form {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .guestbook-form label {
+      font-size: 11px;
+      line-height: 1.9;
+      color: #f2f4f8;
+    }
+
+    .guestbook-form input,
+    .guestbook-form textarea {
+      width: 100%;
+
+      padding: 15px;
+
+      background: #121820;
+      color: #f2f4f8;
+
+      border: 1px solid #48576a;
+      border-radius: 6px;
+
+      font-family: 'Michroma', sans-serif;
+      font-size: 12px;
+      line-height: 1.9;
+
+      transition:
+        border-color .2s ease,
+        box-shadow .2s ease;
+    }
+
+    .guestbook-form input::placeholder,
+    .guestbook-form textarea::placeholder {
+      color: #8998aa;
+    }
+
+    .guestbook-form input:focus,
+    .guestbook-form textarea:focus {
+      outline: none;
+
+      border-color: #75ffad;
+
+      box-shadow:
+        0 0 9px rgba(75,255,140,.18);
+    }
+
+    .guestbook-form textarea {
+      min-height: 155px;
+      resize: vertical;
+    }
+
+    /* ZEICHENZAEHLER */
+
+    .character-count {
+      margin-top: -5px;
+
+      text-align: right;
+
+      font-size: 9px;
+      color: #aebfd2;
+    }
+
+    /* GRUENER ABSENDE-BUTTON */
+
+    .guestbook-submit {
+      width: 100%;
+
+      padding: 17px 12px;
+
+      background: rgba(12,35,25,.78);
+      color: #75ffad;
+
+      border: 1px solid #75ffad;
+      border-radius: 6px;
+
+      font-family: 'Michroma', sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 1px;
+
+      cursor: pointer;
+
+      box-shadow:
+        0 0 9px rgba(95,255,155,.18);
+
+      transition:
+        background .2s ease,
+        box-shadow .2s ease,
+        color .2s ease;
+    }
+
+    .guestbook-submit:hover {
+      background: rgba(25,95,55,.9);
+      color: #ffffff;
+
+      box-shadow:
+        0 0 15px rgba(95,255,155,.45);
+    }
+
+    .guestbook-submit:active {
+      background: #20583b;
+    }
+
+    .guestbook-note {
+      color: #aebfd2;
+      text-align: center;
+
+      font-size: 10px;
+      line-height: 2;
+
+      margin: 3px 0 0;
+    }
+
+    .guestbook-status {
+      padding: 14px;
+
+      background: #172e24;
+
+      border: 1px solid #386a50;
+      border-radius: 6px;
+
+      color: #a2edbc;
+
+      font-size: 10px;
+      line-height: 2;
+    }
+
+    /* ====================================
+       GAESTEBUCHEINTRAEGE
+    ==================================== */
+
+    .guestbook-entries {
+      margin-top: 35px;
+    }
+
+    .guestbook-empty {
+      padding: 24px;
+
+      background: #1c2530;
+
+      border: 1px solid #364252;
+      border-radius: 8px;
+
+      text-align: center;
+
+      font-size: 11px;
+      line-height: 2;
+      color: #aebfd2;
+    }
+
+    /* VORBEREITETE GESTALTUNG FUER KOMMENTARE */
+
+    .guestbook-entry {
+      margin-bottom: 14px;
+      padding: 20px;
+
+      background: #1c2530;
+
+      border: 1px solid #364252;
+      border-radius: 8px;
+    }
+
+    .entry-header {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+
+      margin-bottom: 17px;
+    }
+
+    .entry-avatar {
+      flex: 0 0 42px;
+
+      width: 42px;
+      height: 42px;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border: 1px solid #48576a;
+      border-radius: 50%;
+
+      background: #344255;
+      color: #d2deeb;
+
+      font-family: Arial, sans-serif;
+      font-size: 18px;
+    }
+
+    .entry-name {
+      font-size: 12px;
+      color: #f2f4f8;
+
+      overflow-wrap: anywhere;
+    }
+
+    .entry-date {
+      display: block;
+      margin-top: 5px;
+
+      color: #aebfd2;
+      font-size: 9px;
+      line-height: 1.8;
+    }
+
+    .entry-comment {
+      margin: 0;
+
+      color: #d2deeb;
+
+      font-size: 12px;
+      line-height: 2;
+
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    /* ANTWORT VON R.M.B. */
+
+    .artist-reply {
+      margin-top: 20px;
+      padding: 14px 18px;
+
+      background: #17251f;
+
+      border-left: 2px solid #75ffad;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .artist-name {
+      color: #75ffad;
+      font-size: 11px;
+    }
+
+    .artist-badge {
+      color: #aebfd2;
+      font-size: 9px;
+      margin-left: 8px;
+    }
+
+    .artist-reply p {
+      margin: 12px 0 0;
+
+      color: #d2deeb;
+
+      font-size: 11px;
+      line-height: 2;
+    }
+
     /* FUSSZEILE */
+
     footer {
       margin-top: 25px;
       padding: 25px 14px;
@@ -197,20 +611,33 @@
       line-height: 1.9;
     }
 
-    a:focus-visible {
+    a:focus-visible,
+    button:focus-visible {
       outline: 2px solid #d4e4ff;
       outline-offset: 3px;
     }
 
     /* SMARTPHONE */
+
     @media (max-width: 650px) {
       nav {
         gap: 15px;
         padding: 18px 10px;
       }
 
-      nav a {
+      nav a,
+      .contact-toggle {
         font-size: 10px;
+      }
+
+      .contact-submenu {
+        width: 175px;
+        right: 0;
+      }
+
+      .contact-submenu a {
+        font-size: 10px;
+        padding: 14px 9px;
       }
 
       main {
@@ -233,10 +660,34 @@
       .tile-sub {
         font-size: 9px;
       }
+
+      .guestbook-container {
+        padding: 18px;
+      }
+
+      .guestbook-form input,
+      .guestbook-form textarea {
+        font-size: 16px;
+      }
+
+      .guestbook-entry {
+        padding: 16px;
+      }
+
+      .guestbook-submit {
+        font-size: 10px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .tile {
+      .tile,
+      nav a,
+      .contact-toggle,
+      .menu-chevron,
+      .contact-submenu a,
+      .guestbook-submit,
+      .guestbook-form input,
+      .guestbook-form textarea {
         transition: none;
       }
     }
@@ -246,162 +697,670 @@
 <body>
 
   <!-- R.M.B. DIAMANT-BANNER -->
+
   <header class="banner">
     <a href="index.html" aria-label="R.M.B. Startseite">
       <img src="rmb-banner.png" alt="R.M.B. Diamond Logo">
     </a>
   </header>
 
-  <!-- MENÜ MITTIG -->
+  <!-- HAUPTMENUE -->
+
   <nav aria-label="Main navigation">
+
     <a href="index.html">HOME</a>
+
     <a href="music.html">MUSIC</a>
+
     <a href="upcoming.html">UPCOMING</a>
+
     <a href="about.html">ABOUT</a>
-    <a class="active" aria-current="page" href="contact.html">CONTACT</a>
+
+    <!-- CONTACT MIT UNTERMENUE -->
+
+    <div class="contact-menu" id="contactMenu">
+
+      <button
+        class="contact-toggle active"
+        id="contactToggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="contactSubmenu"
+      >
+        CONTACT
+        <span class="menu-chevron" aria-hidden="true"></span>
+      </button>
+
+      <div
+        class="contact-submenu"
+        id="contactSubmenu"
+        hidden
+      >
+
+        <a
+          href="#social-media"
+          id="socialMediaLink"
+          class="active"
+          aria-current="location"
+        >
+          SOCIAL MEDIA
+        </a>
+
+        <a
+          href="#guestbook"
+          id="guestbookLink"
+        >
+          GUESTBOOK
+        </a>
+
+      </div>
+
+    </div>
+
   </nav>
 
   <main>
 
-    <!-- ÜBERSCHRIFT -->
-    <div class="heading">
-      <h1>CONTACT &amp; SOCIAL MEDIA</h1>
-      <p>Connect with R.M.B.</p>
-    </div>
+    <!-- ====================================
+         BEREICH SOCIAL MEDIA
+    ==================================== -->
 
-    <!-- E-MAIL -->
-    <section class="section" aria-labelledby="touch">
-      <h2 id="touch">Get in Touch</h2>
+    <div id="socialMediaPanel">
 
-      <a class="tile" href="mailto:R1XLMB@aol.com">
-        <span class="symbol" aria-hidden="true">✉</span>
+      <!-- ÜBERSCHRIFT -->
 
-        <span class="tile-content">
-          <span class="tile-title">E-Mail</span>
-          <span class="tile-sub">R1XLMB@aol.com</span>
-        </span>
+      <div class="heading">
+        <h1>CONTACT &amp; SOCIAL MEDIA</h1>
+        <p>Connect with R.M.B.</p>
+      </div>
 
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-    </section>
+      <!-- E-MAIL -->
 
-    <!-- SOCIAL MEDIA -->
-    <section class="section" aria-labelledby="social">
-      <h2 id="social">Follow R.M.B.</h2>
+      <section class="section" aria-labelledby="touch">
 
-      <div class="social-grid">
+        <h2 id="touch">Get in Touch</h2>
 
-        <!-- TIKTOK -->
-        <a class="tile"
-           href="https://www.tiktok.com/@r.m.b2240"
+        <a class="tile" href="mailto:R1XLMB@aol.com">
+
+          <span class="symbol" aria-hidden="true">✉</span>
+
+          <span class="tile-content">
+            <span class="tile-title">E-Mail</span>
+            <span class="tile-sub">R1XLMB@aol.com</span>
+          </span>
+
+          <span class="arrow" aria-hidden="true">↗</span>
+
+        </a>
+
+      </section>
+
+      <!-- SOCIAL MEDIA -->
+
+      <section class="section" aria-labelledby="social">
+
+        <h2 id="social">Follow R.M.B.</h2>
+
+        <div class="social-grid">
+
+          <!-- TIKTOK -->
+
+          <a class="tile"
+             href="https://www.tiktok.com/@r.m.b2240"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            <span class="symbol" aria-hidden="true">♫</span>
+            <span class="tile-title">TikTok</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+
+          </a>
+
+          <!-- INSTAGRAM -->
+
+          <a class="tile"
+             href="https://www.instagram.com/ronny.m.b/"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            <span class="symbol" aria-hidden="true">◎</span>
+            <span class="tile-title">Instagram</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+
+          </a>
+
+          <!-- FACEBOOK -->
+
+          <a class="tile"
+             href="https://www.facebook.com/R.M.B.FFM"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            <span class="symbol" aria-hidden="true">f</span>
+            <span class="tile-title">Facebook</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+
+          </a>
+
+          <!-- YOUTUBE -->
+
+          <a class="tile"
+             href="https://www.youtube.com/@r1xlmb"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            <span class="symbol" aria-hidden="true">▶</span>
+            <span class="tile-title">YouTube</span>
+            <span class="arrow" aria-hidden="true">↗</span>
+
+          </a>
+
+        </div>
+
+      </section>
+
+      <!-- MUSIKPLATTFORMEN -->
+
+      <section class="section" aria-labelledby="listen">
+
+        <h2 id="listen">Listen to R.M.B.</h2>
+
+        <div class="platform-grid">
+
+          <!-- SPOTIFY -->
+
+          <a class="tile"
+             href="https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            <span class="tile-title">Spotify ↗</span>
+
+          </a>
+
+          <!-- AMAZON MUSIC -->
+
+          <a class="tile"
+             href="https://music.amazon.de/artists/B0GTWVM9XX/r-m-b"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            <span class="tile-title">Amazon Music ↗</span>
+
+          </a>
+
+          <!-- APPLE MUSIC -->
+
+          <a class="tile"
+             href="https://music.apple.com/de/artist/r-m-b/1886133179"
+             target="_blank"
+             rel="noopener noreferrer">
+
+            <span class="tile-title">Apple Music ↗</span>
+
+          </a>
+
+        </div>
+
+        <!-- DISTROKID HYPERFOLLOW -->
+
+        <a class="tile hyperfollow"
+           href="https://hyperfollow.com/rmb13"
            target="_blank"
            rel="noopener noreferrer">
 
           <span class="symbol" aria-hidden="true">♫</span>
-          <span class="tile-title">TikTok</span>
+
+          <span class="tile-content">
+
+            <span class="tile-title">
+              R.M.B. – HyperFollow
+            </span>
+
+            <span class="tile-sub">
+              All music links in one place
+            </span>
+
+          </span>
+
           <span class="arrow" aria-hidden="true">↗</span>
+
         </a>
 
-        <!-- INSTAGRAM -->
-        <a class="tile"
-           href="https://www.instagram.com/ronny.m.b/"
-           target="_blank"
-           rel="noopener noreferrer">
+      </section>
 
-          <span class="symbol" aria-hidden="true">◎</span>
-          <span class="tile-title">Instagram</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
+    </div>
 
-        <!-- FACEBOOK -->
-        <a class="tile"
-           href="https://www.facebook.com/R.M.B.FFM"
-           target="_blank"
-           rel="noopener noreferrer">
+    <!-- ====================================
+         BEREICH R.M.B. GUESTBOOK
+    ==================================== -->
 
-          <span class="symbol" aria-hidden="true">f</span>
-          <span class="tile-title">Facebook</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
+    <div id="guestbookPanel" hidden>
 
-        <!-- YOUTUBE -->
-        <a class="tile"
-           href="https://www.youtube.com/@r1xlmb"
-           target="_blank"
-           rel="noopener noreferrer">
+      <!-- GAESTEBUCH UEBERSCHRIFT -->
 
-          <span class="symbol" aria-hidden="true">▶</span>
-          <span class="tile-title">YouTube</span>
-          <span class="arrow" aria-hidden="true">↗</span>
-        </a>
+      <div class="heading">
 
-      </div>
-    </section>
+        <h1>R.M.B. GUESTBOOK</h1>
 
-    <!-- MUSIKPLATTFORMEN -->
-    <section class="section" aria-labelledby="listen">
-      <h2 id="listen">Listen to R.M.B.</h2>
-
-      <div class="platform-grid">
-
-        <!-- SPOTIFY -->
-        <a class="tile"
-           href="https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV"
-           target="_blank"
-           rel="noopener noreferrer">
-
-          <span class="tile-title">Spotify ↗</span>
-        </a>
-
-        <!-- AMAZON MUSIC -->
-        <a class="tile"
-           href="https://music.amazon.de/artists/B0GTWVM9XX/r-m-b"
-           target="_blank"
-           rel="noopener noreferrer">
-
-          <span class="tile-title">Amazon Music ↗</span>
-        </a>
-
-        <!-- APPLE MUSIC -->
-        <a class="tile"
-           href="https://music.apple.com/de/artist/r-m-b/1886133179"
-           target="_blank"
-           rel="noopener noreferrer">
-
-          <span class="tile-title">Apple Music ↗</span>
-        </a>
+        <p>
+          Your thoughts. Your ideas. Your feedback.
+        </p>
 
       </div>
 
-      <!-- DISTROKID HYPERFOLLOW -->
-      <a class="tile hyperfollow"
-         href="https://hyperfollow.com/rmb13"
-         target="_blank"
-         rel="noopener noreferrer">
+      <!-- KOMMENTARFORMULAR -->
 
-        <span class="symbol" aria-hidden="true">♫</span>
+      <section
+        class="guestbook-container"
+        aria-labelledby="guestbookHeading"
+        lang="de"
+      >
 
-        <span class="tile-content">
-          <span class="tile-title">
-            R.M.B. – HyperFollow
-          </span>
+        <h2 id="guestbookHeading">
+          Hinterlasse einen Kommentar
+        </h2>
 
-          <span class="tile-sub">
-            All music links in one place
-          </span>
-        </span>
+        <p class="guestbook-description">
+          Ob Feedback, Musikwünsche, Vorschläge oder
+          einfach ein paar persönliche Worte –
+          hier ist Platz dafür.
+        </p>
 
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
+        <form
+          class="guestbook-form"
+          id="guestbookForm"
+        >
 
-    </section>
+          <label for="guestName">
+            Name, Künstlername oder Pseudonym
+          </label>
+
+          <input
+            id="guestName"
+            name="guestName"
+            type="text"
+            placeholder="Dein Name"
+            maxlength="60"
+            required
+          >
+
+          <label for="guestComment">
+            Dein Kommentar
+          </label>
+
+          <textarea
+            id="guestComment"
+            name="guestComment"
+            placeholder="Was möchtest du R.M.B. mitteilen?"
+            maxlength="1000"
+            required
+          ></textarea>
+
+          <div
+            class="character-count"
+            id="characterCount"
+          >
+            0 / 1000
+          </div>
+
+          <button
+            class="guestbook-submit"
+            type="submit"
+          >
+            KOMMENTAR ABSENDEN
+          </button>
+
+          <p class="guestbook-note">
+            Testbetrieb – öffentliche Einträge
+            sind noch nicht verfügbar.
+          </p>
+
+          <div
+            class="guestbook-status"
+            id="guestbookStatus"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></div>
+
+        </form>
+
+      </section>
+
+      <!-- GAESTEBUCHEINTRAEGE -->
+
+      <section
+        class="guestbook-entries"
+        aria-labelledby="entriesHeading"
+        lang="de"
+      >
+
+        <h2 id="entriesHeading">
+          Gästebucheinträge
+        </h2>
+
+        <div id="guestbookEntries">
+
+          <div
+            class="guestbook-empty"
+            id="guestbookEmpty"
+          >
+            Es sind noch keine öffentlichen
+            Gästebucheinträge vorhanden.
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
 
   </main>
 
   <!-- FUSSZEILE -->
+
   <footer>
     R.M.B. · Independent Electronic Music
   </footer>
+
+  <!-- ====================================
+       CONTACT UNTERMENUE STEUERUNG
+  ==================================== -->
+
+  <script>
+
+    (function () {
+
+      "use strict";
+
+      const contactMenu =
+        document.getElementById("contactMenu");
+
+      const contactToggle =
+        document.getElementById("contactToggle");
+
+      const contactSubmenu =
+        document.getElementById("contactSubmenu");
+
+      const socialMediaLink =
+        document.getElementById("socialMediaLink");
+
+      const guestbookLink =
+        document.getElementById("guestbookLink");
+
+      const socialMediaPanel =
+        document.getElementById("socialMediaPanel");
+
+      const guestbookPanel =
+        document.getElementById("guestbookPanel");
+
+      /* UNTERMENUE OEFFNEN */
+
+      function openMenu() {
+
+        contactMenu.classList.add("open");
+
+        contactSubmenu.hidden = false;
+
+        contactToggle.setAttribute(
+          "aria-expanded",
+          "true"
+        );
+      }
+
+      /* UNTERMENUE SCHLIESSEN */
+
+      function closeMenu() {
+
+        contactMenu.classList.remove("open");
+
+        contactSubmenu.hidden = true;
+
+        contactToggle.setAttribute(
+          "aria-expanded",
+          "false"
+        );
+      }
+
+      /* ZWISCHEN DEN BEREICHEN UMSCHALTEN */
+
+      function showPanel(panel) {
+
+        const showGuestbook =
+          panel === "guestbook";
+
+        socialMediaPanel.hidden =
+          showGuestbook;
+
+        guestbookPanel.hidden =
+          !showGuestbook;
+
+        socialMediaLink.classList.toggle(
+          "active",
+          !showGuestbook
+        );
+
+        guestbookLink.classList.toggle(
+          "active",
+          showGuestbook
+        );
+
+        if (showGuestbook) {
+
+          guestbookLink.setAttribute(
+            "aria-current",
+            "location"
+          );
+
+          socialMediaLink.removeAttribute(
+            "aria-current"
+          );
+
+          document.title =
+            "Guestbook | R.M.B.";
+
+        } else {
+
+          socialMediaLink.setAttribute(
+            "aria-current",
+            "location"
+          );
+
+          guestbookLink.removeAttribute(
+            "aria-current"
+          );
+
+          document.title =
+            "Contact & Social Media | R.M.B.";
+        }
+      }
+
+      /* DIREKTLINKS UNTERSTUETZEN */
+
+      function updateFromHash() {
+
+        if (
+          window.location.hash === "#guestbook"
+        ) {
+
+          showPanel("guestbook");
+
+        } else {
+
+          showPanel("social-media");
+        }
+      }
+
+      /* CONTACT ANKLICKEN */
+
+      contactToggle.addEventListener(
+        "click",
+        function () {
+
+          if (
+            contactMenu.classList.contains("open")
+          ) {
+
+            closeMenu();
+
+          } else {
+
+            openMenu();
+          }
+        }
+      );
+
+      /* SOCIAL MEDIA AUSWAEHLEN */
+
+      socialMediaLink.addEventListener(
+        "click",
+        function () {
+
+          showPanel("social-media");
+
+          closeMenu();
+
+          contactToggle.focus();
+        }
+      );
+
+      /* GUESTBOOK AUSWAEHLEN */
+
+      guestbookLink.addEventListener(
+        "click",
+        function () {
+
+          showPanel("guestbook");
+
+          closeMenu();
+
+          contactToggle.focus();
+        }
+      );
+
+      /* KLICK AUSSERHALB DES MENUES */
+
+      document.addEventListener(
+        "click",
+        function (event) {
+
+          if (
+            !contactMenu.contains(event.target)
+          ) {
+
+            closeMenu();
+          }
+        }
+      );
+
+      /* ESCAPE-TASTE */
+
+      document.addEventListener(
+        "keydown",
+        function (event) {
+
+          if (
+            event.key === "Escape" &&
+            contactMenu.classList.contains("open")
+          ) {
+
+            closeMenu();
+
+            contactToggle.focus();
+          }
+        }
+      );
+
+      /* BROWSER ZURUECK UND VORWAERTS */
+
+      window.addEventListener(
+        "hashchange",
+        updateFromHash
+      );
+
+      /* STANDARDANSICHT */
+
+      updateFromHash();
+
+      /* ====================================
+         GAESTEBUCH TESTBETRIEB
+      ==================================== */
+
+      const guestbookForm =
+        document.getElementById("guestbookForm");
+
+      const guestName =
+        document.getElementById("guestName");
+
+      const guestComment =
+        document.getElementById("guestComment");
+
+      const characterCount =
+        document.getElementById("characterCount");
+
+      const guestbookStatus =
+        document.getElementById("guestbookStatus");
+
+      /* ZEICHENZAEHLER */
+
+      guestComment.addEventListener(
+        "input",
+        function () {
+
+          characterCount.textContent =
+            guestComment.value.length +
+            " / 1000";
+        }
+      );
+
+      /* KOMMENTAR TESTEN */
+
+      guestbookForm.addEventListener(
+        "submit",
+        function (event) {
+
+          event.preventDefault();
+
+          const name =
+            guestName.value.trim();
+
+          const comment =
+            guestComment.value.trim();
+
+          if (!name || !comment) {
+
+            guestbookStatus.textContent =
+              "Bitte gib einen Namen und einen Kommentar ein.";
+
+            guestbookStatus.hidden = false;
+
+            return;
+          }
+
+          /*
+            SPAETERE SERVER-ANBINDUNG:
+
+            Kommentare werden nach Einrichtung
+            des Servers an eine geschuetzte
+            Schnittstelle uebermittelt.
+
+            Bis dahin erfolgt keine Speicherung
+            und keine oeffentliche Veroeffentlichung.
+          */
+
+          guestbookStatus.textContent =
+            "Das Formular funktioniert. " +
+            "Das Gästebuch befindet sich noch im Testbetrieb. " +
+            "Dein Kommentar wurde nicht gespeichert oder veröffentlicht.";
+
+          guestbookStatus.hidden = false;
+        }
+      );
+
+    })();
+
+  </script>
 
 </body>
 </html>
