@@ -1,3965 +1,1757 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Contact R.M.B., find official music streaming and social media links, and visit the R.M.B. Guestbook.">
-
 <title>Contact & Social Media | R.M.B.</title>
-
 <link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet">
 
 <style>
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: #121820;
-  color: #f2f4f8;
-  font-family: 'Michroma', sans-serif;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-/* BANNER */
-
-.banner {
-  width: 100%;
-  background: #ffffff;
-}
-
-.banner img {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* HAUPTNAVIGATION */
-
-nav {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 28px;
-  background: #262b35;
-  padding: 22px 12px;
-  border-bottom: 1px solid #48515f;
-  position: relative;
-  z-index: 20;
-}
-
-nav a,
-.contact-toggle {
-  color: #cbd2dd;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  font-family: 'Michroma', sans-serif;
-  transition: color .2s ease, text-shadow .2s ease;
-}
-
-nav a:hover,
-nav a:focus-visible {
-  color: #ffffff;
-}
-
-nav a.active,
-.contact-toggle.active {
-  color: #ffffff;
-  text-shadow:
-    0 0 5px rgba(255,255,255,.95),
-    0 0 10px rgba(220,235,255,.80),
-    0 0 18px rgba(190,215,245,.55);
-}
-
-/* CONTACT UNTERMENUE */
-
-.contact-menu {
-  position: relative;
-}
-
-.contact-toggle {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 0;
-  background: none;
-  border: none;
-  cursor: pointer;
-}
-
-.menu-chevron {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-right: 1px solid currentColor;
-  border-bottom: 1px solid currentColor;
-  transform: rotate(45deg);
-  margin-top: -3px;
-  transition: transform .2s ease;
-}
-
-.contact-menu.open .menu-chevron {
-  transform: rotate(225deg);
-  margin-top: 3px;
-}
-
-.contact-submenu {
-  position: absolute;
-  top: calc(100% + 15px);
-  right: 0;
-  width: 210px;
-  padding: 8px;
-  background: #262b35;
-  border: 1px solid #48515f;
-  border-radius: 7px;
-  box-shadow: 0 8px 25px rgba(0,0,0,.45);
-  z-index: 50;
-}
-
-.contact-submenu a {
-  display: block;
-  padding: 16px 12px;
-  color: #cbd2dd;
-  text-align: center;
-  white-space: nowrap;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  border-radius: 4px;
-}
-
-.contact-submenu a + a {
-  border-top: 1px solid #48515f;
-}
-
-.contact-submenu a:hover,
-.contact-submenu a:focus-visible,
-.contact-submenu a.active {
-  color: #ffffff;
-  background: #344255;
-  text-shadow:
-    0 0 5px rgba(255,255,255,.95),
-    0 0 10px rgba(220,235,255,.80),
-    0 0 18px rgba(190,215,245,.55);
-}
-
-/* SEITENINHALT */
-
-main {
-  width: min(100%, 950px);
-  margin: 0 auto;
-  padding: 42px 22px 56px;
-}
-
-.heading {
-  text-align: center;
-  margin-bottom: 32px;
-}
-
-h1 {
-  font-size: clamp(19px, 3.5vw, 31px);
-  line-height: 1.6;
-  letter-spacing: 1px;
-  margin: 0 0 10px;
-}
-
-.heading p {
-  font-size: 12px;
-  color: #b9c5d4;
-  margin: 0;
-  line-height: 2;
-}
-
-.section {
-  margin-top: 33px;
-}
-
-h2 {
-  font-size: 15px;
-  margin: 0 0 15px;
-  line-height: 1.6;
-}
-
-/* SOCIAL MEDIA */
-
-.tile {
-  display: flex;
-  align-items: center;
-  gap: 17px;
-  min-height: 76px;
-  padding: 20px;
-  border-radius: 9px;
-  background: #252e3b;
-  border: 1px solid #354150;
-  text-decoration: none;
-  color: #f2f4f8;
-  transition: background .2s, transform .2s;
-}
-
-.tile:hover,
-.tile:focus-visible {
-  background: #344255;
-  transform: translateY(-2px);
-}
-
-.symbol {
-  flex: 0 0 36px;
-  width: 36px;
-  text-align: center;
-  font-size: 25px;
-  font-family: Arial, sans-serif;
-  color: #d2deeb;
-}
-
-.tile-content {
-  min-width: 0;
-}
-
-.tile-title {
-  display: block;
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-.tile-sub {
-  display: block;
-  color: #b9c5d4;
-  font-size: 10px;
-  line-height: 1.8;
-  overflow-wrap: anywhere;
-}
-
-.social-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.platform-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.platform-grid .tile {
-  justify-content: center;
-  text-align: center;
-  min-height: 70px;
-}
-
-.hyperfollow {
-  background: #344255;
-  border-color: #788ba3;
-  margin-top: 14px;
-}
-
-.hyperfollow:hover,
-.hyperfollow:focus-visible {
-  background: #435670;
-}
-
-.arrow {
-  margin-left: auto;
-  font-size: 20px;
-  color: #d2deeb;
-}
-
-/* SPRACHUMSCHALTUNG */
-
-.language-switch {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 22px;
-}
-
-.language-button {
-  padding: 7px 9px;
-  background: transparent;
-  border: none;
-  color: #8998aa;
-  font-family: 'Michroma', sans-serif;
-  font-size: 11px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.language-button:hover,
-.language-button:focus-visible,
-.language-button.active {
-  color: #ffffff;
-  text-shadow:
-    0 0 5px rgba(255,255,255,.95),
-    0 0 10px rgba(220,235,255,.80),
-    0 0 18px rgba(190,215,245,.55);
-}
-
-.language-divider {
-  color: #48515f;
-  font-size: 12px;
-}
-
-/* GAESTEBUCH */
-
-.guestbook-container {
-  padding: 28px;
-  background: #1c2530;
-  border: 1px solid #364252;
-  border-radius: 9px;
-}
-
-.guestbook-description {
-  color: #b9c5d4;
-  font-size: 11px;
-  line-height: 2.2;
-  margin: 0 0 26px;
-}
-
-.guestbook-form,
-.admin-form {
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
-}
-
-.guestbook-form label,
-.admin-form label {
-  font-size: 11px;
-  line-height: 1.9;
-  color: #f2f4f8;
-}
-
-.guestbook-form input,
-.guestbook-form textarea,
-.admin-form input,
-.reply-input,
-.translation-select {
-  width: 100%;
-  padding: 15px;
-  background: #121820;
-  color: #f2f4f8;
-  border: 1px solid #48576a;
-  border-radius: 6px;
-  font-family: 'Michroma', sans-serif;
-  font-size: 12px;
-  line-height: 1.9;
-}
-
-.guestbook-form input::placeholder,
-.guestbook-form textarea::placeholder {
-  color: #8998aa;
-}
-
-.guestbook-form input:focus,
-.guestbook-form textarea:focus,
-.admin-form input:focus,
-.reply-input:focus,
-.translation-select:focus {
-  outline: none;
-  border-color: #75ffad;
-  box-shadow: 0 0 9px rgba(75,255,140,.18);
-}
-
-.guestbook-form textarea,
-.reply-input {
-  min-height: 125px;
-  resize: vertical;
-}
-
-.character-count {
-  margin-top: -5px;
-  text-align: right;
-  font-size: 9px;
-  color: #aebfd2;
-}
-
-.character-count.limit {
-  color: #ffcc75;
-}
-
-.guestbook-submit {
-  width: 100%;
-  padding: 17px 12px;
-  background: rgba(12,35,25,.78);
-  color: #75ffad;
-  border: 1px solid #75ffad;
-  border-radius: 6px;
-  font-family: 'Michroma', sans-serif;
-  font-size: 11px;
-  font-weight: bold;
-  letter-spacing: 1px;
-  cursor: pointer;
-  box-shadow: 0 0 9px rgba(95,255,155,.18);
-}
-
-.guestbook-submit:hover:not(:disabled) {
-  background: rgba(25,95,55,.9);
-  color: #ffffff;
-  box-shadow: 0 0 15px rgba(95,255,155,.45);
-}
-
-button:disabled {
-  opacity: .5;
-  cursor: default;
-}
-
-.guestbook-note {
-  color: #aebfd2;
-  text-align: center;
-  font-size: 10px;
-  line-height: 2;
-  margin: 3px 0 0;
-}
-
-.guestbook-note a {
-  color: #9db5d4;
-}
-
-.guestbook-status {
-  padding: 14px;
-  background: #172e24;
-  border: 1px solid #386a50;
-  border-radius: 6px;
-  color: #a2edbc;
-  font-size: 10px;
-  line-height: 2;
-}
-
-.guestbook-status.error {
-  background: #30251d;
-  border-color: #785638;
-  color: #ffcc75;
-}
-
-.honeypot {
-  position: absolute;
-  left: -10000px;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-
-/* GAESTEBUCHEINTRAEGE */
-
-.guestbook-entries {
-  margin-top: 35px;
-}
-
-.entries-count {
-  color: #aebfd2;
-  font-size: 10px;
-  line-height: 1.8;
-  margin-bottom: 17px;
-}
-
-.guestbook-empty {
-  padding: 24px;
-  background: #1c2530;
-  border: 1px solid #364252;
-  border-radius: 8px;
-  text-align: center;
-  font-size: 11px;
-  line-height: 2;
-  color: #aebfd2;
-}
-
-.guestbook-entry {
-  margin-bottom: 14px;
-  padding: 20px;
-  background: #1c2530;
-  border: 1px solid #364252;
-  border-radius: 8px;
-}
-
-.entry-header {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  margin-bottom: 17px;
-}
-
-.entry-avatar {
-  flex: 0 0 42px;
-  width: 42px;
-  height: 42px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid #48576a;
-  border-radius: 50%;
-  background: #344255;
-  color: #d2deeb;
-  font-family: Arial, sans-serif;
-  font-size: 18px;
-}
-
-.entry-name {
-  font-size: 12px;
-  color: #f2f4f8;
-  overflow-wrap: anywhere;
-}
-
-.entry-date {
-  display: block;
-  margin-top: 5px;
-  color: #aebfd2;
-  font-size: 9px;
-  line-height: 1.8;
-}
-
-.entry-comment {
-  margin: 0;
-  color: #d2deeb;
-  font-size: 12px;
-  line-height: 2;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-/* UEBERSETZUNG */
-
-.translate-button {
-  display: inline-block;
-  margin-top: 12px;
-  padding: 4px 0;
-  background: transparent;
-  border: none;
-  color: #9db5d4;
-  font-family: 'Michroma', sans-serif;
-  font-size: 9px;
-  cursor: pointer;
-  text-align: left;
-}
-
-.translate-button:hover {
-  color: #ffffff;
-  text-shadow: 0 0 5px rgba(255,255,255,.8);
-}
-
-.translated-comment {
-  margin-top: 12px;
-  padding: 12px;
-  background: #17212c;
-  border-left: 2px solid #788ba3;
-  border-radius: 0 5px 5px 0;
-  font-size: 11px;
-  line-height: 2;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.translation-note {
-  display: block;
-  color: #aebfd2;
-  font-size: 9px;
-  margin-bottom: 8px;
-}
-
-.translation-select {
-  margin-top: 12px;
-  padding: 8px;
-  font-size: 10px;
-}
-
-/* ANTWORT VON R.M.B. */
-
-.artist-reply {
-  margin-top: 20px;
-  padding: 14px 18px;
-  background: #17251f;
-  border-left: 2px solid #75ffad;
-  border-radius: 0 6px 6px 0;
-}
-
-.artist-name {
-  color: #75ffad;
-  font-size: 11px;
-}
-
-.artist-badge {
-  color: #aebfd2;
-  font-size: 9px;
-  margin-left: 8px;
-}
-
-.artist-reply p {
-  margin: 12px 0 0;
-  color: #d2deeb;
-  font-size: 11px;
-  line-height: 2;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-/* ADMINISTRATION */
-
-.admin-area {
-  margin-top: 35px;
-  padding-top: 20px;
-  border-top: 1px solid #364252;
-}
-
-.admin-access {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.admin-link {
-  background: none;
-  border: none;
-  color: #8998aa;
-  font-family: 'Michroma', sans-serif;
-  font-size: 9px;
-  cursor: pointer;
-  padding: 10px;
-}
-
-.admin-link:hover {
-  color: #ffffff;
-  text-shadow: 0 0 6px #ffffff;
-}
-
-.admin-panel {
-  margin-top: 15px;
-  padding: 22px;
-  background: #1c2530;
-  border: 1px solid #48576a;
-  border-radius: 8px;
-}
-
-.admin-indicator {
-  color: #75ffad;
-  font-size: 10px;
-  line-height: 2;
-  margin-bottom: 14px;
-}
-
-.admin-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin-top: 18px;
-  padding-top: 14px;
-  border-top: 1px solid #364252;
-}
-
-.admin-button {
-  padding: 9px 11px;
-  border: 1px solid #48576a;
-  border-radius: 5px;
-  background: #252e3b;
-  color: #cbd2dd;
-  font-family: 'Michroma', sans-serif;
-  font-size: 9px;
-  cursor: pointer;
-}
-
-.admin-button:hover:not(:disabled) {
-  background: #344255;
-  color: #ffffff;
-}
-
-.admin-button.green {
-  color: #75ffad;
-  border-color: #386a50;
-}
-
-.admin-button.red {
-  color: #ff9393;
-  border-color: #785050;
-}
-
-.admin-button.red:hover:not(:disabled) {
-  background: #47272b;
-}
-
-.reply-editor {
-  margin-top: 16px;
-}
-
-.reply-editor .character-count {
-  margin-top: 7px;
-}
-
-.reply-editor .admin-actions {
-  border-top: none;
-  padding-top: 0;
-}
-
-.blocked-list {
-  margin-top: 20px;
-}
-
-.blocked-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 12px;
-  margin-top: 8px;
-  border: 1px solid #48576a;
-  border-radius: 5px;
-  font-size: 9px;
-  overflow-wrap: anywhere;
-}
-
-.blocked-label {
-  color: #ff9393;
-  font-size: 9px;
-  line-height: 2;
-  margin-top: 8px;
-}
-
-.admin-message {
-  color: #aebfd2;
-  font-size: 10px;
-  line-height: 2;
-  margin: 12px 0;
-  overflow-wrap: anywhere;
-}
-
-/* SEITENNAVIGATION */
-
-.pagination-container {
-  margin-top: 30px;
-  padding: 23px 10px;
-  border-top: 1px solid #48515f;
-  border-bottom: 1px solid #364252;
-}
-
-.pagination {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.page-button {
-  min-width: 38px;
-  height: 38px;
-  padding: 0 8px;
-  background: #1c2530;
-  border: 1px solid #48515f;
-  border-radius: 5px;
-  color: #cbd2dd;
-  font-family: 'Michroma', sans-serif;
-  font-size: 11px;
-  cursor: pointer;
-}
-
-.page-button:hover:not(:disabled),
-.page-button:focus-visible,
-.page-button.active {
-  background: #344255;
-  color: #ffffff;
-  text-shadow:
-    0 0 5px rgba(255,255,255,.95),
-    0 0 10px rgba(220,235,255,.80);
-}
-
-.page-button.active {
-  border-color: #d4e4ff;
-  box-shadow: 0 0 7px rgba(200,225,255,.3);
-}
-
-.page-button:disabled {
-  opacity: .3;
-}
-
-.page-arrow {
-  font-family: Arial, sans-serif;
-  font-size: 23px;
-  line-height: 1;
-}
-
-.page-information {
-  text-align: center;
-  color: #aebfd2;
-  font-size: 10px;
-  line-height: 1.8;
-  margin: 18px 0 0;
-}
-
-.goto-form {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 20px;
-}
-
-.goto-form label {
-  color: #cbd2dd;
-  font-size: 10px;
-}
-
-.goto-input {
-  width: 85px;
-  height: 38px;
-  padding: 5px 8px;
-  background: #121820;
-  color: #ffffff;
-  border: 1px solid #48515f;
-  border-radius: 5px;
-  text-align: center;
-  font-family: 'Michroma', sans-serif;
-  font-size: 12px;
-}
-
-.goto-input:focus {
-  outline: none;
-  border-color: #d4e4ff;
-  box-shadow: 0 0 7px rgba(200,225,255,.3);
-}
-
-.goto-button {
-  height: 38px;
-  padding: 0 14px;
-  background: #252e3b;
-  color: #cbd2dd;
-  border: 1px solid #48515f;
-  border-radius: 5px;
-  font-family: 'Michroma', sans-serif;
-  font-size: 10px;
-  cursor: pointer;
-}
-
-.goto-button:hover {
-  color: #ffffff;
-  background: #344255;
-}
-
-.goto-error {
-  margin: 12px 0 0;
-  text-align: center;
-  color: #ffcc75;
-  font-size: 10px;
-  line-height: 1.9;
-}
-
-/* FUSSZEILE */
-
-footer {
-  margin-top: 25px;
-  padding: 25px 14px;
-  text-align: center;
-  background: #252a34;
-  color: #b9c2cf;
-  font-size: 11px;
-  line-height: 1.9;
-}
-
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid #d4e4ff;
-  outline-offset: 3px;
-}
-
-/* MOBILE DARSTELLUNG */
-
-@media (max-width: 650px) {
-
-  nav {
-    gap: 15px;
-    padding: 18px 10px;
-  }
-
-  nav a,
-  .contact-toggle {
-    font-size: 10px;
-  }
-
-  .contact-submenu {
-    width: 175px;
-  }
-
-  .contact-submenu a {
-    font-size: 10px;
-    padding: 14px 9px;
-  }
-
-  main {
-    padding: 28px 14px 42px;
-  }
-
-  .social-grid,
-  .platform-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .tile {
-    padding: 17px;
-  }
-
-  .tile-title {
-    font-size: 11px;
-  }
-
-  .tile-sub {
-    font-size: 9px;
-  }
-
-  .guestbook-container {
-    padding: 18px;
-  }
-
-  .guestbook-form input,
-  .guestbook-form textarea,
-  .admin-form input,
-  .reply-input,
-  .translation-select {
-    font-size: 16px;
-  }
-
-  .guestbook-entry {
-    padding: 16px;
-  }
-
-  .guestbook-submit {
-    font-size: 10px;
-  }
-
-  .language-switch {
-    margin-bottom: 18px;
-  }
-
-  .pagination {
-    gap: 4px;
-  }
-
-  .page-button {
-    min-width: 27px;
-    height: 34px;
-    padding: 0 5px;
-    font-size: 9px;
-  }
-
-  .page-arrow {
-    font-size: 18px;
-  }
-
-  .goto-input {
-    font-size: 16px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    transition: none !important;
-  }
-}
-
+*{box-sizing:border-box}
+body{margin:0;background:#121820;color:#f2f4f8;font-family:'Michroma',sans-serif}
+[hidden]{display:none!important}
+.banner{width:100%;background:#fff}
+.banner img{display:block;width:100%;height:auto}
+nav{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:28px;background:#262b35;padding:22px 12px;border-bottom:1px solid #48515f;position:relative;z-index:20}
+nav a,.contact-toggle{color:#cbd2dd;text-decoration:none;font-size:13px;font-weight:bold;letter-spacing:1px;font-family:inherit;transition:color .2s,text-shadow .2s}
+nav a:hover,nav a:focus-visible{color:#fff}
+nav a.active,.contact-toggle.active{color:#fff;text-shadow:0 0 5px #fff,0 0 10px #dcebff,0 0 18px #bed7f5}
+.contact-menu{position:relative}
+.contact-toggle{display:flex;align-items:center;justify-content:center;gap:7px;padding:0;background:none;border:none;cursor:pointer}
+.menu-chevron{display:inline-block;width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);margin-top:-3px}
+.contact-menu.open .menu-chevron{transform:rotate(225deg);margin-top:3px}
+.contact-submenu{position:absolute;top:calc(100% + 15px);right:0;width:210px;padding:8px;background:#262b35;border:1px solid #48515f;border-radius:7px;box-shadow:0 8px 25px #0007;z-index:50}
+.contact-submenu a{display:block;padding:16px 12px;text-align:center;white-space:nowrap;font-size:11px;border-radius:4px}
+.contact-submenu a+a{border-top:1px solid #48515f}
+.contact-submenu a:hover,.contact-submenu a.active{background:#344255;color:#fff;text-shadow:0 0 8px #fff}
+main{width:min(100%,950px);margin:auto;padding:42px 22px 56px}
+.heading{text-align:center;margin-bottom:32px}
+h1{font-size:clamp(19px,3.5vw,31px);line-height:1.6;letter-spacing:1px;margin:0 0 10px}
+.heading p{font-size:12px;color:#b9c5d4;margin:0;line-height:2}
+.section{margin-top:33px}
+h2{font-size:15px;margin:0 0 15px;line-height:1.6}
+.tile{display:flex;align-items:center;gap:17px;min-height:76px;padding:20px;border-radius:9px;background:#252e3b;border:1px solid #354150;text-decoration:none;color:#f2f4f8;transition:background .2s,transform .2s}
+.tile:hover,.tile:focus-visible{background:#344255;transform:translateY(-2px)}
+.symbol{flex:0 0 36px;width:36px;text-align:center;font-size:25px;font-family:Arial,sans-serif;color:#d2deeb}
+.tile-content{min-width:0}
+.tile-title{display:block;font-size:12px;line-height:1.8}
+.tile-sub{display:block;color:#b9c5d4;font-size:10px;line-height:1.8;overflow-wrap:anywhere}
+.social-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.platform-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.platform-grid .tile{justify-content:center;text-align:center;min-height:70px}
+.hyperfollow{background:#344255;border-color:#788ba3;margin-top:14px}
+.hyperfollow:hover{background:#435670}
+.arrow{margin-left:auto;font-size:20px;color:#d2deeb}
+.language-switch{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin-bottom:22px}
+.language-button{padding:7px 9px;background:transparent;border:none;color:#8998aa;font-family:inherit;font-size:11px;font-weight:bold;cursor:pointer}
+.language-button:hover,.language-button.active{color:#fff;text-shadow:0 0 5px #fff,0 0 10px #dcebff}
+.language-divider{color:#48515f;font-size:12px}
+.guestbook-container{padding:28px;background:#1c2530;border:1px solid #364252;border-radius:9px}
+.guestbook-description{color:#b9c5d4;font-size:11px;line-height:2.2;margin:0 0 26px}
+.guestbook-form,.admin-form{display:flex;flex-direction:column;gap:13px}
+.guestbook-form label,.admin-form label{font-size:11px;line-height:1.9;color:#f2f4f8}
+.guestbook-form input,.guestbook-form textarea,.admin-form input,.reply-input,.translation-select{width:100%;padding:15px;background:#121820;color:#f2f4f8;border:1px solid #48576a;border-radius:6px;font-family:inherit;font-size:12px;line-height:1.9}
+input::placeholder,textarea::placeholder{color:#8998aa}
+input:focus,textarea:focus,select:focus{outline:none;border-color:#75ffad;box-shadow:0 0 9px #4bff8c30}
+.guestbook-form textarea,.reply-input{min-height:125px;resize:vertical}
+.character-count{margin-top:-5px;text-align:right;font-size:9px;color:#aebfd2}
+.character-count.limit{color:#ffcc75}
+.guestbook-submit{width:100%;padding:17px 12px;background:#0c2319c7;color:#75ffad;border:1px solid #75ffad;border-radius:6px;font-family:inherit;font-size:11px;font-weight:bold;letter-spacing:1px;cursor:pointer;box-shadow:0 0 9px #5fff9b30}
+.guestbook-submit:hover:not(:disabled){background:#195f37e6;color:#fff;box-shadow:0 0 15px #5fff9b73}
+button:disabled{opacity:.5;cursor:default}
+.guestbook-note{color:#aebfd2;text-align:center;font-size:10px;line-height:2;margin:3px 0 0}
+.guestbook-status{padding:14px;background:#172e24;border:1px solid #386a50;border-radius:6px;color:#a2edbc;font-size:10px;line-height:2}
+.guestbook-status.error{background:#30251d;border-color:#785638;color:#ffcc75}
+.honeypot{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.guestbook-entries{margin-top:35px}
+.entries-count{color:#aebfd2;font-size:10px;line-height:1.8;margin-bottom:17px}
+.guestbook-empty{padding:24px;background:#1c2530;border:1px solid #364252;border-radius:8px;text-align:center;font-size:11px;line-height:2;color:#aebfd2}
+.guestbook-entry{margin-bottom:14px;padding:20px;background:#1c2530;border:1px solid #364252;border-radius:8px}
+.entry-header{display:flex;align-items:center;gap:13px;margin-bottom:17px}
+.entry-avatar{flex:0 0 42px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;border:1px solid #48576a;border-radius:50%;background:#344255;color:#d2deeb;font-family:Arial,sans-serif;font-size:18px}
+.entry-name{font-size:12px;color:#f2f4f8;overflow-wrap:anywhere}
+.entry-date{display:block;margin-top:5px;color:#aebfd2;font-size:9px;line-height:1.8}
+.entry-comment{margin:0;color:#d2deeb;font-size:12px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
+.translate-button{display:inline-block;margin-top:12px;padding:4px 0;background:transparent;border:none;color:#9db5d4;font-family:inherit;font-size:9px;cursor:pointer;text-align:left}
+.translate-button:hover{color:#fff;text-shadow:0 0 5px #fff}
+.translated-comment{margin-top:12px;padding:12px;background:#17212c;border-left:2px solid #788ba3;border-radius:0 5px 5px 0;font-size:11px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
+.translation-note{display:block;color:#aebfd2;font-size:9px;margin-bottom:8px}
+.translation-select{margin-top:12px;padding:8px;font-size:10px}
+.artist-reply{margin-top:20px;padding:14px 18px;background:#17251f;border-left:2px solid #75ffad;border-radius:0 6px 6px 0}
+.artist-name{color:#75ffad;font-size:11px}
+.artist-badge{color:#aebfd2;font-size:9px;margin-left:8px}
+.artist-reply p{margin:12px 0 0;color:#d2deeb;font-size:11px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
+.admin-area{max-width:906px;margin:18px auto 0}
+.admin-access{display:flex;justify-content:center}
+.admin-link{background:#1c2530;border:1px solid #788ba3;border-radius:5px;color:#b9c5d4;font-family:inherit;font-size:9px;cursor:pointer;padding:9px 18px}
+.admin-link:hover,.admin-link:focus-visible,.admin-link:active{color:#fff;border-color:#d4e4ff;box-shadow:0 0 10px #d4e4ff70;text-shadow:0 0 6px #fff}
+.admin-panel{margin-top:15px;padding:22px;background:#1c2530;border:1px solid #48576a;border-radius:8px;text-align:left}
+.admin-indicator{color:#75ffad;font-size:10px;line-height:2;margin-bottom:14px}
+.admin-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid #364252}
+.admin-button{padding:9px 11px;border:1px solid #48576a;border-radius:5px;background:#252e3b;color:#cbd2dd;font-family:inherit;font-size:9px;cursor:pointer}
+.admin-button:hover:not(:disabled){background:#344255;color:#fff}
+.admin-button.green{color:#75ffad;border-color:#386a50}
+.admin-button.red{color:#ff9393;border-color:#785050}
+.admin-button.red:hover:not(:disabled){background:#47272b}
+.reply-editor{margin-top:16px}
+.reply-editor .character-count{margin-top:7px}
+.reply-editor .admin-actions{border-top:none;padding-top:0}
+.blocked-list{margin-top:20px}
+.blocked-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px;margin-top:8px;border:1px solid #48576a;border-radius:5px;font-size:9px;overflow-wrap:anywhere}
+.blocked-label{color:#ff9393;font-size:9px;line-height:2;margin-top:8px}
+.admin-message{color:#aebfd2;font-size:10px;line-height:2;margin:12px 0;overflow-wrap:anywhere}
+.pagination-container{margin-top:30px;padding:23px 10px;border-top:1px solid #48515f;border-bottom:1px solid #364252}
+.pagination{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:6px}
+.page-button{min-width:38px;height:38px;padding:0 8px;background:#1c2530;border:1px solid #48515f;border-radius:5px;color:#cbd2dd;font-family:inherit;font-size:11px;cursor:pointer}
+.page-button:hover:not(:disabled),.page-button.active{background:#344255;color:#fff;text-shadow:0 0 5px #fff}
+.page-button.active{border-color:#d4e4ff;box-shadow:0 0 7px #c8e1ff50}
+.page-button:disabled{opacity:.3}
+.page-arrow{font-family:Arial,sans-serif;font-size:23px;line-height:1}
+.page-information{text-align:center;color:#aebfd2;font-size:10px;line-height:1.8;margin:18px 0 0}
+.goto-form{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;margin-top:20px}
+.goto-form label{color:#cbd2dd;font-size:10px}
+.goto-input{width:85px;height:38px;padding:5px 8px;background:#121820;color:#fff;border:1px solid #48515f;border-radius:5px;text-align:center;font-family:inherit;font-size:12px}
+.goto-button{height:38px;padding:0 14px;background:#252e3b;color:#cbd2dd;border:1px solid #48515f;border-radius:5px;font-family:inherit;font-size:10px;cursor:pointer}
+.goto-error{margin:12px 0 0;text-align:center;color:#ffcc75;font-size:10px;line-height:1.9}
+
+/* FUSSZEILE UND DATENSCHUTZ */
+
+footer{margin-top:25px;padding:25px 14px;text-align:center;background:#252a34;color:#b9c2cf;font-size:11px;line-height:1.9}
+.privacy-footer{font-size:10px;line-height:2.2}
+.privacy-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:5px 12px;margin-top:8px}
+.privacy-links a{color:#9db5d4;text-decoration:none}
+.privacy-links a:hover{color:#fff;text-shadow:0 0 6px #fff}
+.footer-divider{max-width:906px;margin:22px auto;border:0;border-top:1px solid #48515f}
+.privacy-dialog{width:min(680px,calc(100% - 28px));max-height:85vh;max-height:85dvh;padding:28px;background:#1c2530;color:#d2deeb;border:1px solid #788ba3;border-radius:9px;box-shadow:0 0 35px #000a;overflow:auto;font-family:inherit}
+.privacy-dialog::backdrop{background:rgba(0,0,0,.78)}
+.privacy-dialog h2{padding-right:30px;color:#fff;font-size:15px}
+.privacy-dialog h3{font-size:12px;margin-top:24px;color:#fff}
+.privacy-dialog p{font-size:11px;line-height:2.2}
+.privacy-dialog a{color:#9db5d4;overflow-wrap:anywhere}
+.dialog-x{position:absolute;top:12px;right:14px;background:none;border:none;color:#cbd2dd;font-family:Arial,sans-serif;font-size:26px;cursor:pointer}
+.dialog-close{display:block;margin:25px auto 0;padding:12px 20px;background:#252e3b;color:#cbd2dd;border:1px solid #788ba3;border-radius:5px;font-family:inherit;font-size:10px;cursor:pointer}
+.dialog-x:hover,.dialog-close:hover{color:#fff;text-shadow:0 0 6px #fff}
+a:focus-visible,button:focus-visible{outline:2px solid #d4e4ff;outline-offset:3px}
+@media(max-width:650px){
+nav{gap:15px;padding:18px 10px}
+nav a,.contact-toggle{font-size:10px}
+.contact-submenu{width:175px}
+.contact-submenu a{font-size:10px;padding:14px 9px}
+main{padding:28px 14px 42px}
+.social-grid,.platform-grid{grid-template-columns:1fr}
+.tile{padding:17px}
+.tile-title{font-size:11px}
+.tile-sub{font-size:9px}
+.guestbook-container{padding:18px}
+.guestbook-form input,.guestbook-form textarea,.admin-form input,.reply-input,.translation-select,.goto-input{font-size:16px}
+.guestbook-entry{padding:16px}
+.guestbook-submit{font-size:10px}
+.language-switch{margin-bottom:18px}
+.pagination{gap:4px}
+.page-button{min-width:27px;height:34px;padding:0 5px;font-size:9px}
+.page-arrow{font-size:18px}
+.privacy-dialog{padding:22px 18px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style>
 </head>
-
 <body>
 
 <header class="banner">
-  <a href="index.html" aria-label="R.M.B. Startseite">
-    <img src="rmb-banner.png" alt="R.M.B. Diamond Logo">
-  </a>
+<a href="index.html" aria-label="R.M.B. Startseite">
+<img src="rmb-banner.png" alt="R.M.B. Diamond Logo">
+</a>
 </header>
 
 <nav aria-label="Main navigation">
-
-  <a href="index.html">HOME</a>
-  <a href="music.html">MUSIC</a>
-  <a href="upcoming.html">UPCOMING</a>
-  <a href="about.html">ABOUT</a>
-
-  <div class="contact-menu" id="contactMenu">
-
-    <button
-      class="contact-toggle active"
-      id="contactToggle"
-      type="button"
-      aria-expanded="false"
-      aria-controls="contactSubmenu">
-      CONTACT
-      <span class="menu-chevron" aria-hidden="true"></span>
-    </button>
-
-    <div class="contact-submenu" id="contactSubmenu" hidden>
-
-      <a href="#social-media" id="socialMediaLink"
-         class="active" aria-current="location">
-        SOCIAL MEDIA
-      </a>
-
-      <a href="#guestbook" id="guestbookLink">
-        GUESTBOOK
-      </a>
-
-    </div>
-
-  </div>
-
+<a href="index.html">HOME</a>
+<a href="music.html">MUSIC</a>
+<a href="upcoming.html">UPCOMING</a>
+<a href="about.html">ABOUT</a>
+<div class="contact-menu" id="contactMenu">
+<button class="contact-toggle active" id="contactToggle" type="button" aria-expanded="false" aria-controls="contactSubmenu">
+CONTACT <span class="menu-chevron" aria-hidden="true"></span>
+</button>
+<div class="contact-submenu" id="contactSubmenu" hidden>
+<a href="#social-media" id="socialMediaLink" class="active" aria-current="location">SOCIAL MEDIA</a>
+<a href="#guestbook" id="guestbookLink">GUESTBOOK</a>
+</div>
+</div>
 </nav>
 
 <main>
 
-<!-- SOCIAL MEDIA -->
-
 <div id="socialMediaPanel">
-
-  <div class="heading">
-    <h1>CONTACT &amp; SOCIAL MEDIA</h1>
-    <p>Connect with R.M.B.</p>
-  </div>
-
-  <section class="section" aria-labelledby="touch">
-
-    <h2 id="touch">Get in Touch</h2>
-
-    <a class="tile" href="mailto:R1XLMB@aol.com">
-      <span class="symbol" aria-hidden="true">✉</span>
-      <span class="tile-content">
-        <span class="tile-title">E-Mail</span>
-        <span class="tile-sub">R1XLMB@aol.com</span>
-      </span>
-      <span class="arrow" aria-hidden="true">↗</span>
-    </a>
-
-  </section>
-
-  <section class="section" aria-labelledby="social">
-
-    <h2 id="social">Follow R.M.B.</h2>
-
-    <div class="social-grid">
-
-      <a class="tile"
-         href="https://www.tiktok.com/@r.m.b2240"
-         target="_blank" rel="noopener noreferrer">
-        <span class="symbol" aria-hidden="true">♫</span>
-        <span class="tile-title">TikTok</span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-
-      <a class="tile"
-         href="https://www.instagram.com/ronny.m.b/"
-         target="_blank" rel="noopener noreferrer">
-        <span class="symbol" aria-hidden="true">◎</span>
-        <span class="tile-title">Instagram</span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-
-      <a class="tile"
-         href="https://www.facebook.com/R.M.B.FFM"
-         target="_blank" rel="noopener noreferrer">
-        <span class="symbol" aria-hidden="true">f</span>
-        <span class="tile-title">Facebook</span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-
-      <a class="tile"
-         href="https://www.youtube.com/@r1xlmb"
-         target="_blank" rel="noopener noreferrer">
-        <span class="symbol" aria-hidden="true">▶</span>
-        <span class="tile-title">YouTube</span>
-        <span class="arrow" aria-hidden="true">↗</span>
-      </a>
-
-    </div>
-
-  </section>
-
-  <section class="section" aria-labelledby="listen">
-
-    <h2 id="listen">Listen to R.M.B.</h2>
-
-    <div class="platform-grid">
-
-      <a class="tile"
-         href="https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV"
-         target="_blank" rel="noopener noreferrer">
-        <span class="tile-title">Spotify ↗</span>
-      </a>
-
-      <a class="tile"
-         href="https://music.amazon.de/artists/B0GTWVM9XX/r-m-b"
-         target="_blank" rel="noopener noreferrer">
-        <span class="tile-title">Amazon Music ↗</span>
-      </a>
-
-      <a class="tile"
-         href="https://music.apple.com/de/artist/r-m-b/1886133179"
-         target="_blank" rel="noopener noreferrer">
-        <span class="tile-title">Apple Music ↗</span>
-      </a>
-
-    </div>
-
-    <a class="tile hyperfollow"
-       href="https://hyperfollow.com/rmb13"
-       target="_blank" rel="noopener noreferrer">
-
-      <span class="symbol" aria-hidden="true">♫</span>
-
-      <span class="tile-content">
-        <span class="tile-title">R.M.B. – HyperFollow</span>
-        <span class="tile-sub">All music links in one place</span>
-      </span>
-
-      <span class="arrow" aria-hidden="true">↗</span>
-
-    </a>
-
-  </section>
-
+<div class="heading">
+<h1>CONTACT &amp; SOCIAL MEDIA</h1>
+<p>Connect with R.M.B.</p>
 </div>
 
-<!-- R.M.B. GUESTBOOK -->
+<section class="section" aria-labelledby="touch">
+<h2 id="touch">Get in Touch</h2>
+<a class="tile" href="mailto:R1XLMB@aol.com">
+<span class="symbol" aria-hidden="true">✉</span>
+<span class="tile-content">
+<span class="tile-title">E-Mail</span>
+<span class="tile-sub">R1XLMB@aol.com</span>
+</span>
+<span class="arrow" aria-hidden="true">↗</span>
+</a>
+</section>
+
+<section class="section" aria-labelledby="social">
+<h2 id="social">Follow R.M.B.</h2>
+<div class="social-grid">
+<a class="tile" href="https://www.tiktok.com/@r.m.b2240" target="_blank" rel="noopener noreferrer">
+<span class="symbol" aria-hidden="true">♫</span><span class="tile-title">TikTok</span><span class="arrow">↗</span>
+</a>
+<a class="tile" href="https://www.instagram.com/ronny.m.b/" target="_blank" rel="noopener noreferrer">
+<span class="symbol" aria-hidden="true">◎</span><span class="tile-title">Instagram</span><span class="arrow">↗</span>
+</a>
+<a class="tile" href="https://www.facebook.com/R.M.B.FFM" target="_blank" rel="noopener noreferrer">
+<span class="symbol" aria-hidden="true">f</span><span class="tile-title">Facebook</span><span class="arrow">↗</span>
+</a>
+<a class="tile" href="https://www.youtube.com/@r1xlmb" target="_blank" rel="noopener noreferrer">
+<span class="symbol" aria-hidden="true">▶</span><span class="tile-title">YouTube</span><span class="arrow">↗</span>
+</a>
+</div>
+</section>
+
+<section class="section" aria-labelledby="listen">
+<h2 id="listen">Listen to R.M.B.</h2>
+<div class="platform-grid">
+<a class="tile" href="https://open.spotify.com/artist/6dj271I9iX2SNRuQ5QL2iV" target="_blank" rel="noopener noreferrer"><span class="tile-title">Spotify ↗</span></a>
+<a class="tile" href="https://music.amazon.de/artists/B0GTWVM9XX/r-m-b" target="_blank" rel="noopener noreferrer"><span class="tile-title">Amazon Music ↗</span></a>
+<a class="tile" href="https://music.apple.com/de/artist/r-m-b/1886133179" target="_blank" rel="noopener noreferrer"><span class="tile-title">Apple Music ↗</span></a>
+</div>
+<a class="tile hyperfollow" href="https://hyperfollow.com/rmb13" target="_blank" rel="noopener noreferrer">
+<span class="symbol">♫</span>
+<span class="tile-content"><span class="tile-title">R.M.B. – HyperFollow</span><span class="tile-sub">All music links in one place</span></span>
+<span class="arrow">↗</span>
+</a>
+</section>
+</div>
 
 <div id="guestbookPanel" lang="de" hidden>
 
-  <div class="language-switch" aria-label="Language selection">
-
-    <button class="language-button active"
-            id="languageDE" type="button"
-            aria-label="Deutsch"
-            aria-pressed="true">DE</button>
-
-    <span class="language-divider" aria-hidden="true">|</span>
-
-    <button class="language-button"
-            id="languageEN" type="button"
-            aria-label="English"
-            aria-pressed="false">EN</button>
-
-  </div>
-
-  <div class="heading">
-    <h1>R.M.B. GUESTBOOK</h1>
-    <p data-i18n="subtitle">
-      Deine Gedanken. Deine Ideen. Deine Rückmeldungen.
-    </p>
-  </div>
-
-  <section class="guestbook-container"
-           aria-labelledby="guestbookHeading">
-
-    <h2 id="guestbookHeading" data-i18n="heading">
-      Hinterlasse einen Kommentar
-    </h2>
-
-    <p class="guestbook-description" data-i18n="description">
-      Ob Feedback, Musikwünsche, Vorschläge oder einfach ein paar persönliche Worte – hier ist Platz dafür.
-    </p>
-
-    <form class="guestbook-form" id="guestbookForm">
-
-      <label for="guestName" data-i18n="nameLabel">
-        Name, Künstlername oder Pseudonym
-      </label>
-
-      <input id="guestName"
-             name="guestName"
-             type="text"
-             placeholder="Dein Name"
-             data-i18n-placeholder="namePlaceholder"
-             maxlength="60"
-             required>
-
-      <label for="guestComment" data-i18n="commentLabel">
-        Dein Kommentar
-      </label>
-
-      <textarea id="guestComment"
-                name="guestComment"
-                placeholder="Was möchtest du R.M.B. mitteilen?"
-                data-i18n-placeholder="commentPlaceholder"
-                maxlength="250"
-                required></textarea>
-
-      <div class="character-count" id="characterCount">
-        0 / 250
-      </div>
-
-      <div class="honeypot" aria-hidden="true">
-        <label for="guestWebsite">Website</label>
-        <input id="guestWebsite"
-               type="text"
-               tabindex="-1"
-               autocomplete="off">
-      </div>
-
-      <p class="guestbook-note" data-i18n="publicNotice">
-        Dein Name und Kommentar werden öffentlich angezeigt.
-        Bitte gib keine vertraulichen oder sensiblen persönlichen Daten preis.
-      </p>
-
-      <button class="guestbook-submit"
-              id="submitButton"
-              type="submit"
-              data-i18n="submit"
-              disabled>
-        KOMMENTAR ABSENDEN
-      </button>
-
-      <p class="guestbook-note" data-i18n="registration">
-        Keine Registrierung erforderlich.
-      </p>
-
-      <p class="guestbook-note" data-i18n="postingLimit">
-        Maximal drei Kommentare pro Benutzerkennung innerhalb eines 24-Stunden-Zeitfensters.
-      </p>
-
-      <p class="guestbook-note" data-i18n="identifierNotice">
-        Zur Spam-Abwehr wird eine pseudonyme Benutzerkennung gespeichert und mit deinem öffentlichen Eintrag verknüpft.
-      </p>
-
-      <p class="guestbook-note">
-
-        <span data-i18n="protectionNotice">
-          Google reCAPTCHA wird zur Spam-Abwehr eingesetzt.
-        </span>
-
-        <a href="https://policies.google.com/privacy"
-           target="_blank" rel="noopener noreferrer"
-           data-i18n="privacy">Datenschutz</a>
-
-        ·
-
-        <a href="https://policies.google.com/terms"
-           target="_blank" rel="noopener noreferrer"
-           data-i18n="terms">Nutzungsbedingungen</a>
-
-      </p>
-
-      <p class="guestbook-note">
-        <span data-i18n="translationPrivacy">
-          Für Übersetzungen durch den Betreiber kann der Kommentartext an MyMemory übertragen werden.
-        </span>
-        <a href="https://mymemory.translated.net/"
-           target="_blank"
-           rel="noopener noreferrer">MyMemory</a>
-      </p>
-
-      <div class="guestbook-status"
-           id="guestbookStatus"
-           role="status"
-           aria-live="polite"
-           hidden></div>
-
-    </form>
-
-  </section>
-
-  <!-- GAESTEBUCHEINTRAEGE -->
-
-  <section class="guestbook-entries"
-           aria-labelledby="entriesHeading">
-
-    <h2 id="entriesHeading" data-i18n="entriesHeading">
-      Gästebucheinträge
-    </h2>
-
-    <div class="entries-count" id="entriesCount"></div>
-
-    <div id="guestbookEntries">
-      <div class="guestbook-empty" data-i18n="loading">
-        Gästebucheinträge werden geladen …
-      </div>
-    </div>
-
-    <div class="pagination-container"
-         id="paginationContainer" hidden>
-
-      <div class="pagination" id="pagination"></div>
-
-      <p class="page-information" id="pageInformation"></p>
-
-      <form class="goto-form" id="gotoForm" novalidate hidden>
-
-        <label for="gotoPage" data-i18n="gotoLabel">
-          Gehe zu Seite:
-        </label>
-
-        <input class="goto-input"
-               id="gotoPage"
-               type="number"
-               inputmode="numeric"
-               min="1"
-               step="1"
-               required>
-
-        <button class="goto-button" type="submit">GO</button>
-
-      </form>
-
-      <p class="goto-error" id="gotoError"
-         role="status" hidden></p>
-
-    </div>
-
-  </section>
-
-  <!-- ADMINISTRATION -->
-
-  <section class="admin-area">
-
-    <div class="admin-access">
-
-      <button class="admin-link"
-              id="adminToggle"
-              type="button"
-              aria-expanded="false"
-              aria-controls="adminPanel">
-        ADMIN
-      </button>
-
-    </div>
-
-    <div class="admin-panel" id="adminPanel" hidden>
-
-      <div id="adminLogin">
-
-        <h2 data-i18n="adminLoginHeading">
-          Administrator-Anmeldung
-        </h2>
-
-        <form class="admin-form" id="adminLoginForm">
-
-          <label for="adminEmail" data-i18n="email">
-            E-Mail-Adresse
-          </label>
-
-          <input id="adminEmail"
-                 type="email"
-                 autocomplete="username"
-                 required>
-
-          <label for="adminPassword" data-i18n="password">
-            Passwort
-          </label>
-
-          <input id="adminPassword"
-                 type="password"
-                 autocomplete="current-password"
-                 required>
-
-          <button class="guestbook-submit"
-                  id="adminLoginButton"
-                  type="submit"
-                  data-i18n="login">
-            ANMELDEN
-          </button>
-
-        </form>
-
-      </div>
-
-      <div id="adminDashboard" hidden>
-
-        <div class="admin-indicator"
-             data-i18n="adminActive">
-          ● R.M.B. ADMINISTRATOR AKTIV
-        </div>
-
-        <div class="admin-actions">
-
-          <button class="admin-button"
-                  id="blockedToggle"
-                  type="button"
-                  data-i18n="blockedUsers">
-            Gesperrte Benutzer
-          </button>
-
-          <button class="admin-button red"
-                  id="logoutButton"
-                  type="button"
-                  data-i18n="logout">
-            Abmelden
-          </button>
-
-        </div>
-
-        <div class="blocked-list"
-             id="blockedList" hidden></div>
-
-      </div>
-
-      <p class="admin-message"
-         id="adminMessage"
-         role="status"
-         aria-live="polite"
-         hidden></p>
-
-    </div>
-
-  </section>
-
+<div class="language-switch" aria-label="Language selection">
+<button class="language-button active" id="languageDE" type="button" aria-label="Deutsch" aria-pressed="true">DE</button>
+<span class="language-divider">|</span>
+<button class="language-button" id="languageEN" type="button" aria-label="English" aria-pressed="false">EN</button>
 </div>
 
+<div class="heading">
+<h1>R.M.B. GUESTBOOK</h1>
+<p data-i18n="subtitle">Deine Gedanken. Deine Ideen. Deine Rückmeldungen.</p>
+</div>
+
+<section class="guestbook-container" aria-labelledby="guestbookHeading">
+<h2 id="guestbookHeading" data-i18n="heading">Hinterlasse einen Kommentar</h2>
+<p class="guestbook-description" data-i18n="description">Ob Feedback, Musikwünsche, Vorschläge oder einfach ein paar persönliche Worte – hier ist Platz dafür.</p>
+
+<form class="guestbook-form" id="guestbookForm">
+<label for="guestName" data-i18n="nameLabel">Name, Künstlername oder Pseudonym</label>
+<input id="guestName" name="guestName" type="text" placeholder="Dein Name" data-i18n-placeholder="namePlaceholder" maxlength="60" required>
+
+<label for="guestComment" data-i18n="commentLabel">Dein Kommentar</label>
+<textarea id="guestComment" name="guestComment" placeholder="Was möchtest du R.M.B. mitteilen?" data-i18n-placeholder="commentPlaceholder" maxlength="250" required></textarea>
+<div class="character-count" id="characterCount">0 / 250</div>
+
+<div class="honeypot" aria-hidden="true">
+<label for="guestWebsite">Website</label>
+<input id="guestWebsite" type="text" tabindex="-1" autocomplete="off">
+</div>
+
+<p class="guestbook-note" data-i18n="publicNotice">Dein Name und Kommentar werden öffentlich angezeigt. Bitte gib keine vertraulichen oder sensiblen persönlichen Daten preis.</p>
+
+<button class="guestbook-submit" id="submitButton" type="submit" data-i18n="submit" disabled>KOMMENTAR ABSENDEN</button>
+
+<p class="guestbook-note" data-i18n="registration">Keine Registrierung erforderlich.</p>
+
+<div class="guestbook-status" id="guestbookStatus" role="status" aria-live="polite" hidden></div>
+</form>
+</section>
+
+<section class="guestbook-entries" aria-labelledby="entriesHeading">
+<h2 id="entriesHeading" data-i18n="entriesHeading">Gästebucheinträge</h2>
+<div class="entries-count" id="entriesCount"></div>
+<div id="guestbookEntries">
+<div class="guestbook-empty" data-i18n="loading">Gästebucheinträge werden geladen …</div>
+</div>
+
+<div class="pagination-container" id="paginationContainer" hidden>
+<div class="pagination" id="pagination"></div>
+<p class="page-information" id="pageInformation"></p>
+<form class="goto-form" id="gotoForm" novalidate hidden>
+<label for="gotoPage" data-i18n="gotoLabel">Gehe zu Seite:</label>
+<input class="goto-input" id="gotoPage" type="number" inputmode="numeric" min="1" step="1" required>
+<button class="goto-button" type="submit">GO</button>
+</form>
+<p class="goto-error" id="gotoError" role="status" hidden></p>
+</div>
+</section>
+
+</div>
 </main>
 
+<!-- FUSSZEILE -->
+
 <footer>
-  R.M.B. · Independent Electronic Music
+
+<div id="guestbookPrivacyFooter" class="privacy-footer" lang="de" hidden>
+<div data-i18n="protectionNotice">Geschützt durch Google reCAPTCHA.</div>
+
+<div class="privacy-links">
+<a href="https://policies.google.com/privacy" data-dialog="googlePrivacy" data-i18n="privacy">Datenschutz (Google)</a>
+<span aria-hidden="true">·</span>
+<a href="https://policies.google.com/terms" data-dialog="googleTerms" data-i18n="terms">Nutzungsbedingungen</a>
+<span aria-hidden="true">·</span>
+<a href="#guestbook" data-dialog="guestbookPrivacy" data-i18n="guestbookPrivacy">Datenschutz zum Gästebuch</a>
+</div>
+
+<hr class="footer-divider">
+</div>
+
+<div>R.M.B. · Independent Electronic Music</div>
+
+<section class="admin-area" id="guestbookAdminFooter" lang="de" hidden>
+
+<div class="admin-access">
+<button class="admin-link" id="adminToggle" type="button" aria-expanded="false" aria-controls="adminPanel">ADMIN</button>
+</div>
+
+<div class="admin-panel" id="adminPanel" hidden>
+
+<div id="adminLogin">
+<h2 data-i18n="adminLoginHeading">Administrator-Anmeldung</h2>
+<form class="admin-form" id="adminLoginForm">
+<label for="adminEmail" data-i18n="email">E-Mail-Adresse</label>
+<input id="adminEmail" type="email" autocomplete="username" required>
+<label for="adminPassword" data-i18n="password">Passwort</label>
+<input id="adminPassword" type="password" autocomplete="current-password" required>
+<button class="guestbook-submit" id="adminLoginButton" type="submit" data-i18n="login">ANMELDEN</button>
+</form>
+</div>
+
+<div id="adminDashboard" hidden>
+<div class="admin-indicator" data-i18n="adminActive">● R.M.B. ADMINISTRATOR AKTIV</div>
+<div class="admin-actions">
+<button class="admin-button" id="blockedToggle" type="button" data-i18n="blockedUsers">Gesperrte Benutzer</button>
+<button class="admin-button red" id="logoutButton" type="button" data-i18n="logout">Abmelden</button>
+</div>
+<div class="blocked-list" id="blockedList" hidden></div>
+</div>
+
+<p class="admin-message" id="adminMessage" role="status" aria-live="polite" hidden></p>
+</div>
+</section>
+
 </footer>
 
+<!-- DATENSCHUTZFENSTER -->
+
+<dialog class="privacy-dialog" id="privacyDialog" aria-labelledby="privacyDialogTitle">
+<button class="dialog-x" id="dialogX" type="button" aria-label="Schließen">×</button>
+<h2 id="privacyDialogTitle"></h2>
+<div id="privacyDialogContent"></div>
+<button class="dialog-close" id="dialogClose" type="button" data-i18n="close">SCHLIESSEN</button>
+</dialog>
+
 <script>
-
-(function () {
-
+(function(){
 "use strict";
 
-/* GRUNDEINSTELLUNGEN */
+const ADMIN_UID="z3NvAch8b4fQzgucRtBfk2I4o912";
+const MAX_NAME_LENGTH=60;
+const MAX_COMMENT_LENGTH=250;
+const MAX_REPLY_LENGTH=250;
+const COMMENTS_PER_PAGE=10;
+const VISIBLE_PAGE_NUMBERS=5;
+const PAGE_JUMP=10;
+const SUBMIT_COOLDOWN=60000;
+const MAX_POSTS=3;
+const LIMIT_WINDOW=24*60*60*1000;
+const TRANSLATION_API="https://api.mymemory.translated.net/get";
 
-const ADMIN_UID = "z3NvAch8b4fQzgucRtBfk2I4o912";
-
-const MAX_NAME_LENGTH = 60;
-const MAX_COMMENT_LENGTH = 250;
-const MAX_REPLY_LENGTH = 250;
-const COMMENTS_PER_PAGE = 10;
-const VISIBLE_PAGE_NUMBERS = 5;
-const PAGE_JUMP = 10;
-
-const SUBMIT_COOLDOWN = 60000;
-const MAX_POSTS = 3;
-const LIMIT_WINDOW = 24 * 60 * 60 * 1000;
-
-const TRANSLATION_API =
-  "https://api.mymemory.translated.net/get";
-
-/* FIREBASE */
-
-const firebaseConfig = {
-  apiKey: "AIzaSyAHmgPoWDOcYsdYSB-2znBGJ4T2Y_YQIxg",
-  authDomain: "rmb-guestbook.firebaseapp.com",
-  projectId: "rmb-guestbook",
-  storageBucket: "rmb-guestbook.firebasestorage.app",
-  messagingSenderId: "538747763731",
-  appId: "1:538747763731:web:3acb6b34ac67ed775ed3e6"
+const firebaseConfig={
+apiKey:"AIzaSyAHmgPoWDOcYsdYSB-2znBGJ4T2Y_YQIxg",
+authDomain:"rmb-guestbook.firebaseapp.com",
+projectId:"rmb-guestbook",
+storageBucket:"rmb-guestbook.firebasestorage.app",
+messagingSenderId:"538747763731",
+appId:"1:538747763731:web:3acb6b34ac67ed775ed3e6"
 };
 
-const RECAPTCHA_SITE_KEY =
-  "6LcJXkguAAAABiXM6tf_pVyQNUeloUH3B4srMKq";
+const RECAPTCHA_SITE_KEY="6LcJXkguAAAABiXM6tf_pVyQNUeloUH3B4srMKq";
+const SDK_BASE="https://www.gstatic.com/firebasejs/13.5.1/";
 
-const SDK_BASE =
-  "https://www.gstatic.com/firebasejs/13.5.1/";
+let currentLanguage="de";
+let currentPage=1;
+let totalEntries=0;
+let allEntries=[];
+let entriesState="loading";
+let statusKey=null;
+let adminStatusKey=null;
+let firebasePromise=null;
+let firebaseServices=null;
+let adminActive=false;
+let submitting=false;
+let authBusy=false;
+let loadRequestId=0;
+let blockedUsers=new Map();
+const translationCache=new Map();
 
-/* VARIABLEN */
+const $=id=>document.getElementById(id);
+const contactMenu=$("contactMenu");
+const contactToggle=$("contactToggle");
+const contactSubmenu=$("contactSubmenu");
+const socialMediaLink=$("socialMediaLink");
+const guestbookLink=$("guestbookLink");
+const socialMediaPanel=$("socialMediaPanel");
+const guestbookPanel=$("guestbookPanel");
+const guestbookForm=$("guestbookForm");
+const guestName=$("guestName");
+const guestComment=$("guestComment");
+const guestWebsite=$("guestWebsite");
+const characterCount=$("characterCount");
+const guestbookStatus=$("guestbookStatus");
+const guestbookEntries=$("guestbookEntries");
+const submitButton=$("submitButton");
+const entriesCount=$("entriesCount");
+const paginationContainer=$("paginationContainer");
+const pagination=$("pagination");
+const pageInformation=$("pageInformation");
+const gotoForm=$("gotoForm");
+const gotoPage=$("gotoPage");
+const gotoError=$("gotoError");
+const languageDE=$("languageDE");
+const languageEN=$("languageEN");
+const adminPanel=$("adminPanel");
+const adminToggle=$("adminToggle");
+const adminLogin=$("adminLogin");
+const adminDashboard=$("adminDashboard");
+const adminLoginForm=$("adminLoginForm");
+const adminLoginButton=$("adminLoginButton");
+const adminMessage=$("adminMessage");
+const blockedList=$("blockedList");
+const privacyDialog=$("privacyDialog");
 
-let currentLanguage = "de";
-let currentPage = 1;
-let totalEntries = 0;
-let allEntries = [];
-
-let entriesState = "loading";
-let statusKey = null;
-let adminStatusKey = null;
-
-let firebasePromise = null;
-let firebaseServices = null;
-
-let adminActive = false;
-let submitting = false;
-let authBusy = false;
-let loadRequestId = 0;
-
-let blockedUsers = new Map();
-
-const translationCache = new Map();
-
-const $ = id => document.getElementById(id);
-
-const contactMenu = $("contactMenu");
-const contactToggle = $("contactToggle");
-const contactSubmenu = $("contactSubmenu");
-
-const socialMediaLink = $("socialMediaLink");
-const guestbookLink = $("guestbookLink");
-
-const socialMediaPanel = $("socialMediaPanel");
-const guestbookPanel = $("guestbookPanel");
-
-const guestbookForm = $("guestbookForm");
-const guestName = $("guestName");
-const guestComment = $("guestComment");
-const guestWebsite = $("guestWebsite");
-const characterCount = $("characterCount");
-const guestbookStatus = $("guestbookStatus");
-const guestbookEntries = $("guestbookEntries");
-const submitButton = $("submitButton");
-const entriesCount = $("entriesCount");
-
-const paginationContainer = $("paginationContainer");
-const pagination = $("pagination");
-const pageInformation = $("pageInformation");
-const gotoForm = $("gotoForm");
-const gotoPage = $("gotoPage");
-const gotoError = $("gotoError");
-
-const languageDE = $("languageDE");
-const languageEN = $("languageEN");
-
-const adminPanel = $("adminPanel");
-const adminToggle = $("adminToggle");
-const adminLogin = $("adminLogin");
-const adminDashboard = $("adminDashboard");
-const adminLoginForm = $("adminLoginForm");
-const adminLoginButton = $("adminLoginButton");
-const adminMessage = $("adminMessage");
-const blockedList = $("blockedList");
-
-/* DEUTSCH UND ENGLISCH */
-
-const translations = {
-
-de: {
-
-  subtitle: "Deine Gedanken. Deine Ideen. Deine Rückmeldungen.",
-  heading: "Hinterlasse einen Kommentar",
-
-  description: "Ob Feedback, Musikwünsche, Vorschläge oder einfach ein paar persönliche Worte – hier ist Platz dafür.",
-
-  nameLabel: "Name, Künstlername oder Pseudonym",
-  namePlaceholder: "Dein Name",
-  commentLabel: "Dein Kommentar",
-  commentPlaceholder: "Was möchtest du R.M.B. mitteilen?",
-
-  submit: "KOMMENTAR ABSENDEN",
-  submitting: "WIRD GESENDET …",
-
-  registration: "Keine Registrierung erforderlich.",
-
-  publicNotice: "Dein Name und Kommentar werden öffentlich angezeigt. Bitte gib keine vertraulichen oder sensiblen persönlichen Daten preis.",
-
-  postingLimit: "Maximal drei Kommentare pro Benutzerkennung innerhalb eines 24-Stunden-Zeitfensters.",
-
-  identifierNotice: "Zur Spam-Abwehr wird eine pseudonyme Benutzerkennung gespeichert und mit deinem öffentlichen Eintrag verknüpft.",
-
-  protectionNotice: "Google reCAPTCHA wird zur Spam-Abwehr eingesetzt.",
-
-  translationPrivacy: "Für Übersetzungen durch den Betreiber kann der Kommentartext an MyMemory übertragen werden.",
-
-  privacy: "Datenschutz",
-  terms: "Nutzungsbedingungen",
-
-  entriesHeading: "Gästebucheinträge",
-
-  empty: "Es sind noch keine Gästebucheinträge vorhanden. Hinterlasse gerne den ersten Kommentar.",
-
-  translate: "Übersetzen",
-  showOriginal: "Original anzeigen",
-  translated: "Maschinelle Übersetzung",
-  translating: "Wird übersetzt …",
-  translationError: "Die Übersetzung konnte nicht geladen werden.",
-  translationQuota: "Das kostenlose Übersetzungskontingent ist möglicherweise ausgeschöpft.",
-  sourceLanguage: "Originalsprache auswählen",
-  sameLanguage: "Der Kommentar ist bereits in der gewählten Sprache.",
-  translationConfirm: "Kommentartext zur Übersetzung an MyMemory senden?",
-
-  artist: "Künstler",
-
-  required: "Bitte gib einen Namen und einen Kommentar ein.",
-  nameTooLong: "Dein Name darf maximal 60 Zeichen enthalten.",
-  tooLong: "Dein Kommentar darf maximal 250 Zeichen enthalten.",
-
-  submitSuccess: "Vielen Dank! Dein Kommentar wurde gespeichert und veröffentlicht.",
-
-  submitError: "Dein Kommentar konnte nicht gespeichert werden. Bitte versuche es später erneut.",
-
-  loadError: "Die Gästebucheinträge sind momentan nicht verfügbar.",
-  connectionError: "Die Verbindung zum Gästebuch konnte nicht hergestellt werden.",
-  loading: "Gästebucheinträge werden geladen …",
-
-  cooldown: "Bitte warte mindestens 60 Sekunden zwischen zwei Kommentaren.",
-
-  duplicate: "Dieser Kommentar entspricht deinem zuletzt veröffentlichten Eintrag.",
-
-  dailyLimit: "Du hast bereits drei Kommentare innerhalb deines 24-Stunden-Zeitfensters veröffentlicht. Bitte versuche es später erneut.",
-
-  blocked: "Für diese Benutzerkennung sind keine weiteren Gästebucheinträge möglich.",
-
-  count: "{total} Gästebucheinträge insgesamt",
-  countSingle: "1 Gästebucheintrag insgesamt",
-  page: "Seite {page} von {total}",
-  gotoLabel: "Gehe zu Seite:",
-  invalidPage: "Bitte gib eine Seitenzahl zwischen 1 und {total} ein.",
-  previous: "Eine Seite zurück",
-  next: "Eine Seite vor",
-  jumpBack: "10 Seiten zurück",
-  jumpForward: "10 Seiten vor",
-  selectPage: "Seite {page} öffnen",
-
-  adminLoginHeading: "Administrator-Anmeldung",
-  email: "E-Mail-Adresse",
-  password: "Passwort",
-  login: "ANMELDEN",
-  loggingIn: "ANMELDUNG …",
-  logout: "Abmelden",
-  adminActive: "● R.M.B. ADMINISTRATOR AKTIV",
-  loginSuccess: "Du bist angemeldet.",
-  loginError: "Anmeldung fehlgeschlagen. Bitte überprüfe deine Zugangsdaten.",
-  accessDenied: "Dieses Konto besitzt keine Administratorrechte.",
-  logoutSuccess: "Du wurdest abgemeldet.",
-
-  reply: "Antworten",
-  editReply: "Antwort bearbeiten",
-  deleteReply: "Antwort löschen",
-  replyPlaceholder: "Deine Antwort als R.M.B.",
-  saveReply: "Antwort speichern",
-  cancel: "Abbrechen",
-  replySaved: "Deine Antwort wurde gespeichert.",
-  replyDeleted: "Deine Antwort wurde gelöscht.",
-  confirmDeleteReply: "Deine Antwort wirklich löschen?",
-
-  delete: "Löschen",
-  confirmDelete: "Diesen Kommentar einschließlich einer vorhandenen Antwort endgültig löschen?",
-  deleted: "Der Kommentar wurde gelöscht.",
-
-  block: "Benutzer sperren",
-  unblock: "Entsperren",
-  blockedUsers: "Gesperrte Benutzer",
-  blockedLabel: "● Benutzerkennung gesperrt",
-  confirmBlock: "Diese Benutzerkennung für weitere Kommentare sperren?",
-  blockSuccess: "Die Benutzerkennung wurde gesperrt.",
-  unblockSuccess: "Die Benutzerkennung wurde entsperrt.",
-  noBlockedUsers: "Es sind keine Benutzerkennungen gesperrt.",
-  legacyEntry: "Älterer Eintrag ohne Benutzerkennung.",
-  adminError: "Die Aktion konnte nicht ausgeführt werden.",
-  adminRequired: "Bitte melde dich erneut als Administrator an."
-
+const translations={
+de:{
+subtitle:"Deine Gedanken. Deine Ideen. Deine Rückmeldungen.",
+heading:"Hinterlasse einen Kommentar",
+description:"Ob Feedback, Musikwünsche, Vorschläge oder einfach ein paar persönliche Worte – hier ist Platz dafür.",
+nameLabel:"Name, Künstlername oder Pseudonym",
+namePlaceholder:"Dein Name",
+commentLabel:"Dein Kommentar",
+commentPlaceholder:"Was möchtest du R.M.B. mitteilen?",
+submit:"KOMMENTAR ABSENDEN",
+submitting:"WIRD GESENDET …",
+registration:"Keine Registrierung erforderlich.",
+publicNotice:"Dein Name und Kommentar werden öffentlich angezeigt. Bitte gib keine vertraulichen oder sensiblen persönlichen Daten preis.",
+postingLimit:"Maximal drei Kommentare pro Benutzerkennung innerhalb eines 24-Stunden-Zeitfensters.",
+identifierNotice:"Zur Spam-Abwehr wird eine pseudonyme Benutzerkennung gespeichert und mit deinem öffentlichen Eintrag verknüpft.",
+protectionNotice:"Geschützt durch Google reCAPTCHA.",
+translationPrivacy:"Für Übersetzungen durch den Betreiber kann der Kommentartext an MyMemory übertragen werden.",
+privacy:"Datenschutz (Google)",
+terms:"Nutzungsbedingungen",
+guestbookPrivacy:"Datenschutz zum Gästebuch",
+close:"SCHLIESSEN",
+entriesHeading:"Gästebucheinträge",
+empty:"Es sind noch keine Gästebucheinträge vorhanden. Hinterlasse gerne den ersten Kommentar.",
+translate:"Übersetzen",
+showOriginal:"Original anzeigen",
+translated:"Maschinelle Übersetzung",
+translating:"Wird übersetzt …",
+translationError:"Die Übersetzung konnte nicht geladen werden.",
+translationQuota:"Das kostenlose Übersetzungskontingent ist möglicherweise ausgeschöpft.",
+sourceLanguage:"Originalsprache auswählen",
+sameLanguage:"Der Kommentar ist bereits in der gewählten Sprache.",
+translationConfirm:"Kommentartext zur Übersetzung an MyMemory senden?",
+artist:"Künstler",
+required:"Bitte gib einen Namen und einen Kommentar ein.",
+nameTooLong:"Dein Name darf maximal 60 Zeichen enthalten.",
+tooLong:"Dein Kommentar darf maximal 250 Zeichen enthalten.",
+submitSuccess:"Vielen Dank! Dein Kommentar wurde gespeichert und veröffentlicht.",
+submitError:"Dein Kommentar konnte nicht gespeichert werden. Bitte versuche es später erneut.",
+loadError:"Die Gästebucheinträge sind momentan nicht verfügbar.",
+connectionError:"Die Verbindung zum Gästebuch konnte nicht hergestellt werden.",
+loading:"Gästebucheinträge werden geladen …",
+cooldown:"Bitte warte mindestens 60 Sekunden zwischen zwei Kommentaren.",
+duplicate:"Dieser Kommentar entspricht deinem zuletzt veröffentlichten Eintrag.",
+dailyLimit:"Du hast bereits drei Kommentare innerhalb deines 24-Stunden-Zeitfensters veröffentlicht. Bitte versuche es später erneut.",
+blocked:"Für diese Benutzerkennung sind keine weiteren Gästebucheinträge möglich.",
+count:"{total} Gästebucheinträge insgesamt",
+countSingle:"1 Gästebucheintrag insgesamt",
+page:"Seite {page} von {total}",
+gotoLabel:"Gehe zu Seite:",
+invalidPage:"Bitte gib eine Seitenzahl zwischen 1 und {total} ein.",
+previous:"Eine Seite zurück",
+next:"Eine Seite vor",
+jumpBack:"10 Seiten zurück",
+jumpForward:"10 Seiten vor",
+selectPage:"Seite {page} öffnen",
+adminLoginHeading:"Administrator-Anmeldung",
+email:"E-Mail-Adresse",
+password:"Passwort",
+login:"ANMELDEN",
+loggingIn:"ANMELDUNG …",
+logout:"Abmelden",
+adminActive:"● R.M.B. ADMINISTRATOR AKTIV",
+loginSuccess:"Du bist angemeldet.",
+loginError:"Anmeldung fehlgeschlagen. Bitte überprüfe deine Zugangsdaten.",
+accessDenied:"Dieses Konto besitzt keine Administratorrechte.",
+logoutSuccess:"Du wurdest abgemeldet.",
+reply:"Antworten",
+editReply:"Antwort bearbeiten",
+deleteReply:"Antwort löschen",
+replyPlaceholder:"Deine Antwort als R.M.B.",
+saveReply:"Antwort speichern",
+cancel:"Abbrechen",
+replySaved:"Deine Antwort wurde gespeichert.",
+replyDeleted:"Deine Antwort wurde gelöscht.",
+confirmDeleteReply:"Deine Antwort wirklich löschen?",
+delete:"Löschen",
+confirmDelete:"Diesen Kommentar einschließlich einer vorhandenen Antwort endgültig löschen?",
+deleted:"Der Kommentar wurde gelöscht.",
+block:"Benutzer sperren",
+unblock:"Entsperren",
+blockedUsers:"Gesperrte Benutzer",
+blockedLabel:"● Benutzerkennung gesperrt",
+confirmBlock:"Diese Benutzerkennung für weitere Kommentare sperren?",
+blockSuccess:"Die Benutzerkennung wurde gesperrt.",
+unblockSuccess:"Die Benutzerkennung wurde entsperrt.",
+noBlockedUsers:"Es sind keine Benutzerkennungen gesperrt.",
+legacyEntry:"Älterer Eintrag ohne Benutzerkennung.",
+adminError:"Die Aktion konnte nicht ausgeführt werden.",
+adminRequired:"Bitte melde dich erneut als Administrator an."
 },
-
-en: {
-
-  subtitle: "Your thoughts. Your ideas. Your feedback.",
-  heading: "Leave a comment",
-
-  description: "Feedback, music requests, suggestions or just a few personal words – this is the place for them.",
-
-  nameLabel: "Name, artist name or pseudonym",
-  namePlaceholder: "Your name",
-  commentLabel: "Your comment",
-  commentPlaceholder: "What would you like to tell R.M.B.?",
-
-  submit: "SUBMIT COMMENT",
-  submitting: "SUBMITTING …",
-
-  registration: "No registration required.",
-
-  publicNotice: "Your name and comment will be publicly visible. Please do not disclose confidential or sensitive personal information.",
-
-  postingLimit: "A maximum of three comments per user identifier within a 24-hour window.",
-
-  identifierNotice: "For spam prevention, a pseudonymous user identifier is stored and linked to your public entry.",
-
-  protectionNotice: "Google reCAPTCHA is used for spam prevention.",
-
-  translationPrivacy: "For translations requested by the operator, comment text may be sent to MyMemory.",
-
-  privacy: "Privacy",
-  terms: "Terms of Service",
-
-  entriesHeading: "Guestbook entries",
-
-  empty: "There are no guestbook entries yet. Feel free to leave the first comment.",
-
-  translate: "Translate",
-  showOriginal: "Show original",
-  translated: "Machine translation",
-  translating: "Translating …",
-  translationError: "The translation could not be loaded.",
-  translationQuota: "The free translation quota may have been exhausted.",
-  sourceLanguage: "Select original language",
-  sameLanguage: "The comment is already in the selected language.",
-  translationConfirm: "Send the comment text to MyMemory for translation?",
-
-  artist: "Artist",
-
-  required: "Please enter your name and a comment.",
-  nameTooLong: "Your name must not exceed 60 characters.",
-  tooLong: "Your comment must not exceed 250 characters.",
-
-  submitSuccess: "Thank you! Your comment has been saved and published.",
-
-  submitError: "Your comment could not be saved. Please try again later.",
-
-  loadError: "Guestbook entries are currently unavailable.",
-  connectionError: "The guestbook connection could not be established.",
-  loading: "Loading guestbook entries …",
-
-  cooldown: "Please wait at least 60 seconds between comments.",
-
-  duplicate: "This comment is identical to your last published entry.",
-
-  dailyLimit: "You have already posted three comments within your 24-hour window. Please try again later.",
-
-  blocked: "This user identifier cannot publish further guestbook entries.",
-
-  count: "{total} guestbook entries in total",
-  countSingle: "1 guestbook entry in total",
-  page: "Page {page} of {total}",
-  gotoLabel: "Go to page:",
-  invalidPage: "Please enter a page number between 1 and {total}.",
-  previous: "Previous page",
-  next: "Next page",
-  jumpBack: "Go back 10 pages",
-  jumpForward: "Go forward 10 pages",
-  selectPage: "Open page {page}",
-
-  adminLoginHeading: "Administrator login",
-  email: "Email address",
-  password: "Password",
-  login: "LOG IN",
-  loggingIn: "LOGGING IN …",
-  logout: "Log out",
-  adminActive: "● R.M.B. ADMINISTRATOR ACTIVE",
-  loginSuccess: "You are logged in.",
-  loginError: "Login failed. Please check your credentials.",
-  accessDenied: "This account does not have administrator privileges.",
-  logoutSuccess: "You have been logged out.",
-
-  reply: "Reply",
-  editReply: "Edit reply",
-  deleteReply: "Delete reply",
-  replyPlaceholder: "Your reply as R.M.B.",
-  saveReply: "Save reply",
-  cancel: "Cancel",
-  replySaved: "Your reply has been saved.",
-  replyDeleted: "Your reply has been deleted.",
-  confirmDeleteReply: "Really delete your reply?",
-
-  delete: "Delete",
-  confirmDelete: "Permanently delete this comment and any existing reply?",
-  deleted: "The comment has been deleted.",
-
-  block: "Block user",
-  unblock: "Unblock",
-  blockedUsers: "Blocked users",
-  blockedLabel: "● User identifier blocked",
-  confirmBlock: "Block this user identifier from posting further comments?",
-  blockSuccess: "The user identifier has been blocked.",
-  unblockSuccess: "The user identifier has been unblocked.",
-  noBlockedUsers: "No user identifiers are blocked.",
-  legacyEntry: "Older entry without a user identifier.",
-  adminError: "The action could not be completed.",
-  adminRequired: "Please log in as administrator again."
-
+en:{
+subtitle:"Your thoughts. Your ideas. Your feedback.",
+heading:"Leave a comment",
+description:"Feedback, music requests, suggestions or just a few personal words – this is the place for them.",
+nameLabel:"Name, artist name or pseudonym",
+namePlaceholder:"Your name",
+commentLabel:"Your comment",
+commentPlaceholder:"What would you like to tell R.M.B.?",
+submit:"SUBMIT COMMENT",
+submitting:"SUBMITTING …",
+registration:"No registration required.",
+publicNotice:"Your name and comment will be publicly visible. Please do not disclose confidential or sensitive personal information.",
+postingLimit:"A maximum of three comments per user identifier within a 24-hour window.",
+identifierNotice:"For spam prevention, a pseudonymous user identifier is stored and linked to your public entry.",
+protectionNotice:"Protected by Google reCAPTCHA.",
+translationPrivacy:"For translations requested by the operator, comment text may be sent to MyMemory.",
+privacy:"Privacy (Google)",
+terms:"Terms of Service",
+guestbookPrivacy:"Guestbook Privacy",
+close:"CLOSE",
+entriesHeading:"Guestbook entries",
+empty:"There are no guestbook entries yet. Feel free to leave the first comment.",
+translate:"Translate",
+showOriginal:"Show original",
+translated:"Machine translation",
+translating:"Translating …",
+translationError:"The translation could not be loaded.",
+translationQuota:"The free translation quota may have been exhausted.",
+sourceLanguage:"Select original language",
+sameLanguage:"The comment is already in the selected language.",
+translationConfirm:"Send the comment text to MyMemory for translation?",
+artist:"Artist",
+required:"Please enter your name and a comment.",
+nameTooLong:"Your name must not exceed 60 characters.",
+tooLong:"Your comment must not exceed 250 characters.",
+submitSuccess:"Thank you! Your comment has been saved and published.",
+submitError:"Your comment could not be saved. Please try again later.",
+loadError:"Guestbook entries are currently unavailable.",
+connectionError:"The guestbook connection could not be established.",
+loading:"Loading guestbook entries …",
+cooldown:"Please wait at least 60 seconds between comments.",
+duplicate:"This comment is identical to your last published entry.",
+dailyLimit:"You have already posted three comments within your 24-hour window. Please try again later.",
+blocked:"This user identifier cannot publish further guestbook entries.",
+count:"{total} guestbook entries in total",
+countSingle:"1 guestbook entry in total",
+page:"Page {page} of {total}",
+gotoLabel:"Go to page:",
+invalidPage:"Please enter a page number between 1 and {total}.",
+previous:"Previous page",
+next:"Next page",
+jumpBack:"Go back 10 pages",
+jumpForward:"Go forward 10 pages",
+selectPage:"Open page {page}",
+adminLoginHeading:"Administrator login",
+email:"Email address",
+password:"Password",
+login:"LOG IN",
+loggingIn:"LOGGING IN …",
+logout:"Log out",
+adminActive:"● R.M.B. ADMINISTRATOR ACTIVE",
+loginSuccess:"You are logged in.",
+loginError:"Login failed. Please check your credentials.",
+accessDenied:"This account does not have administrator privileges.",
+logoutSuccess:"You have been logged out.",
+reply:"Reply",
+editReply:"Edit reply",
+deleteReply:"Delete reply",
+replyPlaceholder:"Your reply as R.M.B.",
+saveReply:"Save reply",
+cancel:"Cancel",
+replySaved:"Your reply has been saved.",
+replyDeleted:"Your reply has been deleted.",
+confirmDeleteReply:"Really delete your reply?",
+delete:"Delete",
+confirmDelete:"Permanently delete this comment and any existing reply?",
+deleted:"The comment has been deleted.",
+block:"Block user",
+unblock:"Unblock",
+blockedUsers:"Blocked users",
+blockedLabel:"● User identifier blocked",
+confirmBlock:"Block this user identifier from posting further comments?",
+blockSuccess:"The user identifier has been blocked.",
+unblockSuccess:"The user identifier has been unblocked.",
+noBlockedUsers:"No user identifiers are blocked.",
+legacyEntry:"Older entry without a user identifier.",
+adminError:"The action could not be completed.",
+adminRequired:"Please log in as administrator again."
 }
-
 };
 
-function text(key, values = {}) {
-
-  let result = translations[currentLanguage][key] || key;
-
-  Object.keys(values).forEach(name => {
-    result = result.replace(
-      "{" + name + "}",
-      String(values[name])
-    );
-  });
-
-  return result;
+function text(key,values={}){
+let result=translations[currentLanguage][key]||key;
+Object.keys(values).forEach(name=>{
+result=result.replace("{"+name+"}",String(values[name]));
+});
+return result;
 }
 
-function element(tag, className, content) {
-
-  const node = document.createElement(tag);
-
-  if (className) {
-    node.className = className;
-  }
-
-  if (content !== undefined) {
-    node.textContent = content;
-  }
-
-  return node;
+function element(tag,className,content){
+const node=document.createElement(tag);
+if(className)node.className=className;
+if(content!==undefined)node.textContent=content;
+return node;
 }
+
+/* DATENSCHUTZFENSTER */
+
+let activeDialog=null;
+let dialogTrigger=null;
+
+function addPrivacyLink(label,url){
+const p=element("p");
+const a=element("a","",label);
+a.href=url;
+a.target="_blank";
+a.rel="noopener noreferrer";
+p.appendChild(a);
+$("privacyDialogContent").appendChild(p);
+}
+
+function renderPrivacyDialog(){
+const content=$("privacyDialogContent");
+const de=currentLanguage==="de";
+content.replaceChildren();
+
+function paragraph(value){
+content.appendChild(element("p","",value));
+}
+
+function heading(value){
+content.appendChild(element("h3","",value));
+}
+
+if(activeDialog==="googlePrivacy"){
+$("privacyDialogTitle").textContent=text("privacy");
+paragraph(de
+?"Dieses Gästebuch verwendet Google reCAPTCHA Enterprise zur Erkennung von Spam und automatisierten Zugriffen. Dabei können technische Informationen durch Google verarbeitet werden."
+:"This guestbook uses Google reCAPTCHA Enterprise to detect spam and automated access. Technical information may be processed by Google.");
+addPrivacyLink(de?"Vollständige Datenschutzerklärung von Google öffnen ↗":"Open Google's full Privacy Policy ↗","https://policies.google.com/privacy?hl="+currentLanguage);
+}
+
+if(activeDialog==="googleTerms"){
+$("privacyDialogTitle").textContent=text("terms");
+paragraph(de
+?"Für die eingesetzten Google-Dienste gelten die entsprechenden Nutzungsbedingungen von Google."
+:"The applicable Google Terms of Service govern the Google services used here.");
+addPrivacyLink(de?"Offizielle Nutzungsbedingungen öffnen ↗":"Open official Terms of Service ↗","https://policies.google.com/terms?hl="+currentLanguage);
+}
+
+if(activeDialog==="guestbookPrivacy"){
+$("privacyDialogTitle").textContent=text("guestbookPrivacy");
+
+heading(de?"Öffentliche Gästebucheinträge":"Public guestbook entries");
+paragraph(text("publicNotice"));
+paragraph(de
+?"Der angegebene Name, der Kommentar und der Zeitpunkt der Veröffentlichung werden gespeichert. Eine Antwort des Betreibers kann dem Eintrag hinzugefügt werden."
+:"The supplied name, comment and publication time are stored. A reply from the operator may be added to the entry.");
+
+heading(de?"Firebase und Benutzerkennung":"Firebase and user identifier");
+paragraph(de
+?"Das Gästebuch verwendet Firebase Authentication und Cloud Firestore von Google. Eine anonyme Anmeldung ermöglicht das Schreiben von Kommentaren ohne persönliche Registrierung."
+:"The guestbook uses Google Firebase Authentication and Cloud Firestore. Anonymous authentication allows comments to be submitted without personal registration.");
+paragraph(text("identifierNotice"));
+paragraph(de
+?"Die Benutzerkennung wird im Eintragsdokument gespeichert. Soweit dieses Dokument öffentlich lesbar ist, kann auch die Kennung technisch abgerufen werden."
+:"The identifier is stored in the entry document. Where that document is publicly readable, the identifier can also be retrieved technically.");
+
+heading(de?"Spam-Schutz":"Spam prevention");
+paragraph(text("postingLimit"));
+paragraph(de
+?"Zwischen zwei Kommentaren müssen mindestens 60 Sekunden liegen. Wiederholte identische Kommentare können abgewiesen und Benutzerkennungen bei Missbrauch gesperrt werden."
+:"At least 60 seconds must pass between comments. Identical repeated comments may be rejected and user identifiers may be blocked in cases of abuse.");
+paragraph(text("protectionNotice"));
+addPrivacyLink("Google Privacy Policy","https://policies.google.com/privacy?hl="+currentLanguage);
+addPrivacyLink("Firebase Privacy and Security","https://firebase.google.com/support/privacy");
+
+heading(de?"Übersetzung von Kommentaren":"Comment translation");
+paragraph(text("translationPrivacy"));
+addPrivacyLink("MyMemory","https://mymemory.translated.net/");
+
+heading(de?"Kontakt und Löschanfragen":"Contact and deletion requests");
+paragraph(de
+?"Bei Fragen zur Verarbeitung deiner Daten oder zur Löschung eines Gästebucheintrags kannst du dich an den Betreiber wenden."
+:"For questions about data processing or requests to delete a guestbook entry, please contact the operator.");
+addPrivacyLink("R1XLMB@aol.com","mailto:R1XLMB@aol.com");
+}
+privacyDialog.lang=currentLanguage;
+$("dialogX").setAttribute("aria-label",de?"Schließen":"Close");
+$("dialogClose").textContent=text("close");
+}
+
+document.querySelectorAll("[data-dialog]").forEach(link=>{
+link.addEventListener("click",event=>{
+event.preventDefault();
+dialogTrigger=link;
+activeDialog=link.dataset.dialog;
+renderPrivacyDialog();
+privacyDialog.showModal();
+$("dialogX").focus();
+});
+});
+
+$("dialogX").addEventListener("click",()=>privacyDialog.close());
+$("dialogClose").addEventListener("click",()=>privacyDialog.close());
+
+privacyDialog.addEventListener("click",event=>{
+if(event.target!==privacyDialog)return;
+const r=privacyDialog.getBoundingClientRect();
+if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom){
+privacyDialog.close();
+}
+});
+
+privacyDialog.addEventListener("close",()=>{
+activeDialog=null;
+if(dialogTrigger&&!$("guestbookPrivacyFooter").hidden)dialogTrigger.focus();
+dialogTrigger=null;
+});
 
 /* CONTACT UNTERMENUE */
 
-function openMenu() {
-
-  contactMenu.classList.add("open");
-  contactSubmenu.hidden = false;
-  contactToggle.setAttribute("aria-expanded", "true");
+function openMenu(){
+contactMenu.classList.add("open");
+contactSubmenu.hidden=false;
+contactToggle.setAttribute("aria-expanded","true");
 }
 
-function closeMenu() {
-
-  contactMenu.classList.remove("open");
-  contactSubmenu.hidden = true;
-  contactToggle.setAttribute("aria-expanded", "false");
+function closeMenu(){
+contactMenu.classList.remove("open");
+contactSubmenu.hidden=true;
+contactToggle.setAttribute("aria-expanded","false");
 }
 
-function showPanel(panel) {
+function showPanel(panel){
+const showGuestbook=panel==="guestbook";
+socialMediaPanel.hidden=showGuestbook;
+guestbookPanel.hidden=!showGuestbook;
+$("guestbookPrivacyFooter").hidden=!showGuestbook;
+$("guestbookAdminFooter").hidden=!showGuestbook;
+socialMediaLink.classList.toggle("active",!showGuestbook);
+guestbookLink.classList.toggle("active",showGuestbook);
 
-  const showGuestbook = panel === "guestbook";
-
-  socialMediaPanel.hidden = showGuestbook;
-  guestbookPanel.hidden = !showGuestbook;
-
-  socialMediaLink.classList.toggle("active", !showGuestbook);
-  guestbookLink.classList.toggle("active", showGuestbook);
-
-  if (showGuestbook) {
-
-    guestbookLink.setAttribute("aria-current", "location");
-    socialMediaLink.removeAttribute("aria-current");
-
-    document.title = "Guestbook | R.M.B.";
-
-    loadEntries(currentPage);
-
-  } else {
-
-    socialMediaLink.setAttribute("aria-current", "location");
-    guestbookLink.removeAttribute("aria-current");
-
-    document.title = "Contact & Social Media | R.M.B.";
-  }
+if(showGuestbook){
+guestbookLink.setAttribute("aria-current","location");
+socialMediaLink.removeAttribute("aria-current");
+document.title="Guestbook | R.M.B.";
+loadEntries(currentPage);
+}else{
+if(privacyDialog.open)privacyDialog.close();
+socialMediaLink.setAttribute("aria-current","location");
+guestbookLink.removeAttribute("aria-current");
+document.title="Contact & Social Media | R.M.B.";
+}
 }
 
-function updateFromHash() {
-
-  showPanel(
-    location.hash === "#guestbook"
-      ? "guestbook"
-      : "social-media"
-  );
+function updateFromHash(){
+showPanel(location.hash==="#guestbook"?"guestbook":"social-media");
 }
 
-contactToggle.addEventListener("click", () => {
-
-  if (contactMenu.classList.contains("open")) {
-    closeMenu();
-  } else {
-    openMenu();
-  }
+contactToggle.addEventListener("click",()=>{
+contactMenu.classList.contains("open")?closeMenu():openMenu();
 });
 
-socialMediaLink.addEventListener("click", event => {
-
-  event.preventDefault();
-
-  if (location.hash !== "#social-media") {
-    history.pushState(null, "", "#social-media");
-  }
-
-  showPanel("social-media");
-  closeMenu();
-  contactToggle.focus();
+socialMediaLink.addEventListener("click",event=>{
+event.preventDefault();
+if(location.hash!=="#social-media")history.pushState(null,"","#social-media");
+showPanel("social-media");
+closeMenu();
+contactToggle.focus();
 });
 
-guestbookLink.addEventListener("click", event => {
-
-  event.preventDefault();
-
-  if (location.hash !== "#guestbook") {
-    history.pushState(null, "", "#guestbook");
-  }
-
-  showPanel("guestbook");
-  closeMenu();
-  contactToggle.focus();
+guestbookLink.addEventListener("click",event=>{
+event.preventDefault();
+if(location.hash!=="#guestbook")history.pushState(null,"","#guestbook");
+showPanel("guestbook");
+closeMenu();
+contactToggle.focus();
 });
 
-document.addEventListener("click", event => {
-
-  if (!contactMenu.contains(event.target)) {
-    closeMenu();
-  }
+document.addEventListener("click",event=>{
+if(!contactMenu.contains(event.target))closeMenu();
 });
 
-document.addEventListener("keydown", event => {
-
-  if (
-    event.key === "Escape" &&
-    contactMenu.classList.contains("open")
-  ) {
-    closeMenu();
-    contactToggle.focus();
-  }
+document.addEventListener("keydown",event=>{
+if(event.key==="Escape"&&contactMenu.classList.contains("open")){
+closeMenu();
+contactToggle.focus();
+}
 });
 
-window.addEventListener("hashchange", updateFromHash);
-window.addEventListener("popstate", updateFromHash);
+window.addEventListener("hashchange",updateFromHash);
+window.addEventListener("popstate",updateFromHash);
 
 /* FIREBASE INITIALISIERUNG */
 
-async function initializeFirebase() {
+async function initializeFirebase(){
+if(firebasePromise)return firebasePromise;
 
-  if (firebasePromise) {
-    return firebasePromise;
-  }
+firebasePromise=(async()=>{
+const [appModule,appCheckModule,authModule,firestoreModule]=await Promise.all([
+import(SDK_BASE+"firebase-app.js"),
+import(SDK_BASE+"firebase-app-check.js"),
+import(SDK_BASE+"firebase-auth.js"),
+import(SDK_BASE+"firebase-firestore.js")
+]);
 
-  firebasePromise = (async () => {
+const app=appModule.getApps().length?appModule.getApp():appModule.initializeApp(firebaseConfig);
 
-    const [
-      appModule,
-      appCheckModule,
-      authModule,
-      firestoreModule
-    ] = await Promise.all([
+const appCheck=appCheckModule.initializeAppCheck(app,{
+provider:new appCheckModule.ReCaptchaEnterpriseProvider(RECAPTCHA_SITE_KEY),
+isTokenAutoRefreshEnabled:true
+});
 
-      import(SDK_BASE + "firebase-app.js"),
-      import(SDK_BASE + "firebase-app-check.js"),
-      import(SDK_BASE + "firebase-auth.js"),
-      import(SDK_BASE + "firebase-firestore.js")
+const auth=authModule.getAuth(app);
+const db=firestoreModule.getFirestore(app);
 
-    ]);
+firebaseServices={
+app,appCheck,auth,db,authModule,firestoreModule,
+guestbookCollection:firestoreModule.collection(db,"guestbook"),
+blockedCollection:firestoreModule.collection(db,"guestbookBlocked")
+};
 
-    const app = appModule.getApps().length
-      ? appModule.getApp()
-      : appModule.initializeApp(firebaseConfig);
+await auth.authStateReady();
 
-    const appCheck = appCheckModule.initializeAppCheck(
-      app,
-      {
-        provider: new appCheckModule.ReCaptchaEnterpriseProvider(
-          RECAPTCHA_SITE_KEY
-        ),
-        isTokenAutoRefreshEnabled: true
-      }
-    );
+authModule.onAuthStateChanged(auth,user=>{
+const wasAdmin=adminActive;
+adminActive=Boolean(user&&user.uid===ADMIN_UID);
 
-    const auth = authModule.getAuth(app);
-    const db = firestoreModule.getFirestore(app);
-
-    firebaseServices = {
-
-      app,
-      appCheck,
-      auth,
-      db,
-      authModule,
-      firestoreModule,
-
-      guestbookCollection:
-        firestoreModule.collection(db, "guestbook"),
-
-      blockedCollection:
-        firestoreModule.collection(db, "guestbookBlocked")
-
-    };
-
-    await auth.authStateReady();
-
-    authModule.onAuthStateChanged(auth, user => {
-
-      const wasAdmin = adminActive;
-
-      adminActive = Boolean(
-        user && user.uid === ADMIN_UID
-      );
-
-      if (!adminActive) {
-        blockedUsers.clear();
-        blockedList.hidden = true;
-        blockedList.replaceChildren();
-        translationCache.clear();
-      }
-
-      updateAdminInterface();
-
-      if (adminActive) {
-
-        loadBlockedUsers().then(() => {
-          renderEntries();
-        }).catch(console.error);
-
-      } else if (wasAdmin) {
-
-        renderEntries();
-      }
-
-    });
-
-    adminActive = Boolean(
-      auth.currentUser &&
-      auth.currentUser.uid === ADMIN_UID
-    );
-
-    updateAdminInterface();
-
-    return firebaseServices;
-
-  })();
-
-  try {
-
-    return await firebasePromise;
-
-  } catch (error) {
-
-    console.error("Firebase initialization:", error);
-
-    throw error;
-  }
+if(!adminActive){
+blockedUsers.clear();
+blockedList.hidden=true;
+blockedList.replaceChildren();
+translationCache.clear();
 }
 
-/* ANONYME ANMELDUNG */
+updateAdminInterface();
 
-async function ensureAnonymousLogin(services) {
+if(adminActive){
+loadBlockedUsers().then(()=>renderEntries()).catch(console.error);
+}else if(wasAdmin){
+renderEntries();
+}
+});
 
-  await services.auth.authStateReady();
+adminActive=Boolean(auth.currentUser&&auth.currentUser.uid===ADMIN_UID);
+updateAdminInterface();
+return firebaseServices;
+})();
 
-  if (services.auth.currentUser) {
-    return services.auth.currentUser;
-  }
-
-  const credential =
-    await services.authModule.signInAnonymously(
-      services.auth
-    );
-
-  return credential.user;
+try{
+return await firebasePromise;
+}catch(error){
+console.error("Firebase initialization:",error);
+throw error;
+}
 }
 
-function isAdmin() {
-
-  return Boolean(
-    adminActive &&
-    firebaseServices &&
-    firebaseServices.auth.currentUser &&
-    firebaseServices.auth.currentUser.uid === ADMIN_UID
-  );
+async function ensureAnonymousLogin(services){
+await services.auth.authStateReady();
+if(services.auth.currentUser)return services.auth.currentUser;
+const credential=await services.authModule.signInAnonymously(services.auth);
+return credential.user;
 }
 
-function requireAdmin() {
+function isAdmin(){
+return Boolean(adminActive&&firebaseServices&&firebaseServices.auth.currentUser&&firebaseServices.auth.currentUser.uid===ADMIN_UID);
+}
 
-  if (!isAdmin()) {
-    throw new Error("adminRequired");
-  }
-
-  return firebaseServices;
+function requireAdmin(){
+if(!isAdmin())throw new Error("adminRequired");
+return firebaseServices;
 }
 
 /* SPRACHUMSCHALTUNG */
 
-function setLanguage(language) {
+function setLanguage(language){
+if(!translations[language])language="de";
+currentLanguage=language;
+guestbookPanel.lang=language;
+$("guestbookPrivacyFooter").lang=language;
+$("guestbookAdminFooter").lang=language;
+privacyDialog.lang=language;
 
-  if (!translations[language]) {
-    language = "de";
-  }
-
-  currentLanguage = language;
-  guestbookPanel.lang = language;
-
-  guestbookPanel.querySelectorAll("[data-i18n]")
-    .forEach(node => {
-      node.textContent = text(node.dataset.i18n);
-    });
-
-  guestbookPanel.querySelectorAll("[data-i18n-placeholder]")
-    .forEach(node => {
-      node.placeholder = text(node.dataset.i18nPlaceholder);
-    });
-
-  languageDE.classList.toggle("active", language === "de");
-  languageEN.classList.toggle("active", language === "en");
-
-  languageDE.setAttribute(
-    "aria-pressed", String(language === "de")
-  );
-
-  languageEN.setAttribute(
-    "aria-pressed", String(language === "en")
-  );
-
-  submitButton.textContent =
-    text(submitting ? "submitting" : "submit");
-
-  adminLoginButton.textContent =
-    text(authBusy ? "loggingIn" : "login");
-
-  if (statusKey) {
-    guestbookStatus.textContent = text(statusKey);
-  }
-
-  if (adminStatusKey) {
-    adminMessage.textContent = text(adminStatusKey);
-  }
-
-  gotoError.hidden = true;
-
-  try {
-    localStorage.setItem("rmbGuestbookLanguage", language);
-  } catch (error) {}
-
-  renderEntries();
-  renderPagination();
-  renderBlockedList();
-}
-
-languageDE.addEventListener("click", () => {
-  setLanguage("de");
+document.querySelectorAll("[data-i18n]").forEach(node=>{
+node.textContent=text(node.dataset.i18n);
 });
 
-languageEN.addEventListener("click", () => {
-  setLanguage("en");
+document.querySelectorAll("[data-i18n-placeholder]").forEach(node=>{
+node.placeholder=text(node.dataset.i18nPlaceholder);
 });
 
-try {
+languageDE.classList.toggle("active",language==="de");
+languageEN.classList.toggle("active",language==="en");
+languageDE.setAttribute("aria-pressed",String(language==="de"));
+languageEN.setAttribute("aria-pressed",String(language==="en"));
+submitButton.textContent=text(submitting?"submitting":"submit");
+adminLoginButton.textContent=text(authBusy?"loggingIn":"login");
 
-  const savedLanguage =
-    localStorage.getItem("rmbGuestbookLanguage");
+if(statusKey)guestbookStatus.textContent=text(statusKey);
+if(adminStatusKey)adminMessage.textContent=text(adminStatusKey);
+if(activeDialog)renderPrivacyDialog();
 
-  currentLanguage = ["de", "en"].includes(savedLanguage)
-    ? savedLanguage
-    : navigator.language.toLowerCase().startsWith("de")
-      ? "de"
-      : "en";
+gotoError.hidden=true;
+try{localStorage.setItem("rmbGuestbookLanguage",language)}catch(error){}
 
-} catch (error) {
-
-  currentLanguage = "de";
+renderEntries();
+renderPagination();
+renderBlockedList();
 }
 
-/* ZEICHENZAEHLER */
+languageDE.addEventListener("click",()=>setLanguage("de"));
+languageEN.addEventListener("click",()=>setLanguage("en"));
 
-function updateCharacterCount() {
-
-  const length = guestComment.value.length;
-
-  characterCount.textContent =
-    length + " / " + MAX_COMMENT_LENGTH;
-
-  characterCount.classList.toggle(
-    "limit",
-    length >= MAX_COMMENT_LENGTH
-  );
+try{
+const savedLanguage=localStorage.getItem("rmbGuestbookLanguage");
+currentLanguage=["de","en"].includes(savedLanguage)?savedLanguage:navigator.language.toLowerCase().startsWith("de")?"de":"en";
+}catch(error){
+currentLanguage="de";
 }
 
-guestComment.addEventListener(
-  "input", updateCharacterCount
-);
+/* ZEICHENZAEHLER UND STATUS */
 
+function updateCharacterCount(){
+const length=guestComment.value.length;
+characterCount.textContent=length+" / "+MAX_COMMENT_LENGTH;
+characterCount.classList.toggle("limit",length>=MAX_COMMENT_LENGTH);
+}
+
+guestComment.addEventListener("input",updateCharacterCount);
 updateCharacterCount();
 
-/* STATUSMELDUNGEN */
-
-function showStatus(key, isError = false) {
-
-  statusKey = key;
-
-  guestbookStatus.textContent = text(key);
-
-  guestbookStatus.classList.toggle(
-    "error", isError
-  );
-
-  guestbookStatus.hidden = false;
+function showStatus(key,isError=false){
+statusKey=key;
+guestbookStatus.textContent=text(key);
+guestbookStatus.classList.toggle("error",isError);
+guestbookStatus.hidden=false;
 }
 
-function showAdminMessage(key) {
-
-  adminStatusKey = key;
-
-  adminMessage.textContent = text(key);
-  adminMessage.hidden = false;
+function showAdminMessage(key){
+adminStatusKey=key;
+adminMessage.textContent=text(key);
+adminMessage.hidden=false;
 }
 
-/* SPAM-SCHUTZ UND KOMMENTARE SPEICHERN */
+/* KOMMENTARE SPEICHERN */
 
-function normalizeComment(value) {
-
-  return value
-    .normalize("NFKC")
-    .trim()
-    .replace(/\s+/g, " ")
-    .toLowerCase();
+function normalizeComment(value){
+return value.normalize("NFKC").trim().replace(/\s+/g," ").toLowerCase();
 }
 
-guestbookForm.addEventListener("submit", async event => {
+guestbookForm.addEventListener("submit",async event=>{
+event.preventDefault();
+if(submitting||authBusy)return;
 
-  event.preventDefault();
+const name=guestName.value.trim();
+const comment=guestComment.value.trim();
 
-  if (submitting || authBusy) {
-    return;
-  }
+if(!name||!comment){showStatus("required",true);return}
+if(name.length>MAX_NAME_LENGTH){showStatus("nameTooLong",true);return}
+if(comment.length>MAX_COMMENT_LENGTH){showStatus("tooLong",true);return}
+if(guestWebsite.value.trim()){showStatus("submitError",true);return}
 
-  const name = guestName.value.trim();
-  const comment = guestComment.value.trim();
+submitting=true;
+submitButton.disabled=true;
+submitButton.textContent=text("submitting");
+guestbookStatus.hidden=true;
 
-  if (!name || !comment) {
-    showStatus("required", true);
-    return;
-  }
+try{
+const services=await initializeFirebase();
+const user=await ensureAnonymousLogin(services);
+const f=services.firestoreModule;
+const entryRef=f.doc(services.guestbookCollection);
+const limitRef=f.doc(services.db,"guestbookLimits",user.uid);
+const blockedRef=f.doc(services.db,"guestbookBlocked",user.uid);
 
-  if (name.length > MAX_NAME_LENGTH) {
-    showStatus("nameTooLong", true);
-    return;
-  }
+await f.runTransaction(services.db,async transaction=>{
+const blockedSnapshot=await transaction.get(blockedRef);
+const limitSnapshot=await transaction.get(limitRef);
 
-  if (comment.length > MAX_COMMENT_LENGTH) {
-    showStatus("tooLong", true);
-    return;
-  }
+if(blockedSnapshot.exists())throw new Error("blocked");
 
-  if (guestWebsite.value.trim()) {
-    showStatus("submitError", true);
-    return;
-  }
+const now=Date.now();
+let count=1;
+let windowStart=f.serverTimestamp();
 
-  submitting = true;
+if(limitSnapshot.exists()){
+const previous=limitSnapshot.data();
+const lastPost=previous.lastPost.toMillis();
+const previousWindow=previous.windowStart.toMillis();
 
-  submitButton.disabled = true;
-  submitButton.textContent = text("submitting");
+if(normalizeComment(comment)===normalizeComment(previous.lastComment)){
+throw new Error("duplicate");
+}
 
-  guestbookStatus.hidden = true;
+if(now-lastPost<SUBMIT_COOLDOWN)throw new Error("cooldown");
 
-  try {
+if(now-previousWindow<LIMIT_WINDOW){
+if(previous.count>=MAX_POSTS)throw new Error("dailyLimit");
+count=previous.count+1;
+windowStart=previous.windowStart;
+}
+}
 
-    const services = await initializeFirebase();
+transaction.set(entryRef,{
+name:name,
+comment:comment,
+createdAt:f.serverTimestamp(),
+authorUid:user.uid
+});
 
-    const user = await ensureAnonymousLogin(services);
+transaction.set(limitRef,{
+lastPost:f.serverTimestamp(),
+windowStart:windowStart,
+count:count,
+lastComment:comment,
+entryId:entryRef.id
+});
+});
 
-    const f = services.firestoreModule;
+guestbookForm.reset();
+updateCharacterCount();
+showStatus("submitSuccess");
+await loadEntries(1);
 
-    const entryRef = f.doc(
-      services.guestbookCollection
-    );
-
-    const limitRef = f.doc(
-      services.db,
-      "guestbookLimits",
-      user.uid
-    );
-
-    const blockedRef = f.doc(
-      services.db,
-      "guestbookBlocked",
-      user.uid
-    );
-
-    /*
-      KOMMENTAR UND LIMIT WERDEN
-      IN EINER TRANSAKTION GESPEICHERT.
-
-      DIE FIRESTORE-REGELN PRUEFEN
-      BEIDE SCHREIBVORGAENGE.
-    */
-
-    await f.runTransaction(
-      services.db,
-      async transaction => {
-
-        const blockedSnapshot =
-          await transaction.get(blockedRef);
-
-        const limitSnapshot =
-          await transaction.get(limitRef);
-
-        if (blockedSnapshot.exists()) {
-          throw new Error("blocked");
-        }
-
-        const now = Date.now();
-
-        let count = 1;
-        let windowStart = f.serverTimestamp();
-
-        if (limitSnapshot.exists()) {
-
-          const previous = limitSnapshot.data();
-
-          const lastPost =
-            previous.lastPost.toMillis();
-
-          const previousWindow =
-            previous.windowStart.toMillis();
-
-          if (
-            normalizeComment(comment) ===
-            normalizeComment(previous.lastComment)
-          ) {
-            throw new Error("duplicate");
-          }
-
-          if (now - lastPost < SUBMIT_COOLDOWN) {
-            throw new Error("cooldown");
-          }
-
-          if (now - previousWindow < LIMIT_WINDOW) {
-
-            if (previous.count >= MAX_POSTS) {
-              throw new Error("dailyLimit");
-            }
-
-            count = previous.count + 1;
-            windowStart = previous.windowStart;
-          }
-        }
-
-        transaction.set(entryRef, {
-
-          name: name,
-          comment: comment,
-          createdAt: f.serverTimestamp(),
-          authorUid: user.uid
-
-        });
-
-        transaction.set(limitRef, {
-
-          lastPost: f.serverTimestamp(),
-          windowStart: windowStart,
-          count: count,
-          lastComment: comment,
-          entryId: entryRef.id
-
-        });
-
-      }
-    );
-
-    guestbookForm.reset();
-
-    updateCharacterCount();
-
-    showStatus("submitSuccess");
-
-    await loadEntries(1);
-
-  } catch (error) {
-
-    console.error("Guestbook submit:", error);
-
-    const knownErrors = [
-      "blocked",
-      "duplicate",
-      "cooldown",
-      "dailyLimit"
-    ];
-
-    showStatus(
-      knownErrors.includes(error.message)
-        ? error.message
-        : "submitError",
-      true
-    );
-
-  } finally {
-
-    submitting = false;
-
-    submitButton.disabled =
-      !firebaseServices || authBusy;
-
-    submitButton.textContent = text("submit");
-  }
-
+}catch(error){
+console.error("Guestbook submit:",error);
+const knownErrors=["blocked","duplicate","cooldown","dailyLimit"];
+showStatus(knownErrors.includes(error.message)?error.message:"submitError",true);
+}finally{
+submitting=false;
+submitButton.disabled=!firebaseServices||authBusy;
+submitButton.textContent=text("submit");
+}
 });
 
 /* GAESTEBUCHEINTRAEGE LADEN */
 
-async function loadEntries(page = 1) {
+async function loadEntries(page=1){
+const requestId=++loadRequestId;
+entriesState="loading";
+renderEntries();
+renderPagination();
 
-  const requestId = ++loadRequestId;
+try{
+const services=await initializeFirebase();
+const f=services.firestoreModule;
+const entriesQuery=f.query(services.guestbookCollection,f.orderBy("createdAt","desc"));
+const snapshot=await f.getDocsFromServer(entriesQuery);
 
-  entriesState = "loading";
+if(requestId!==loadRequestId)return;
 
-  renderEntries();
-  renderPagination();
+allEntries=snapshot.docs.map(document=>{
+const data=document.data();
+return{
+id:document.id,
+name:String(data.name||""),
+comment:String(data.comment||""),
+authorUid:typeof data.authorUid==="string"?data.authorUid:"",
+createdAt:data.createdAt?.toDate?data.createdAt.toDate():null,
+reply:typeof data.reply==="string"?data.reply:""
+};
+});
 
-  try {
+totalEntries=allEntries.length;
+currentPage=Math.max(1,Math.min(page,getTotalPages()));
+entriesState="ready";
+submitButton.disabled=submitting||authBusy;
+renderEntries();
+renderPagination();
 
-    const services = await initializeFirebase();
+}catch(error){
+if(requestId!==loadRequestId)return;
+console.error("Guestbook load:",error);
+entriesState="error";
+allEntries=[];
+totalEntries=0;
+renderEntries();
+renderPagination();
 
-    const f = services.firestoreModule;
-
-    const entriesQuery = f.query(
-      services.guestbookCollection,
-      f.orderBy("createdAt", "desc")
-    );
-
-    const snapshot =
-      await f.getDocsFromServer(entriesQuery);
-
-    if (requestId !== loadRequestId) {
-      return;
-    }
-
-    allEntries = snapshot.docs.map(document => {
-
-      const data = document.data();
-
-      return {
-
-        id: document.id,
-
-        name: String(data.name || ""),
-
-        comment: String(data.comment || ""),
-
-        authorUid:
-          typeof data.authorUid === "string"
-            ? data.authorUid
-            : "",
-
-        createdAt:
-          data.createdAt?.toDate
-            ? data.createdAt.toDate()
-            : null,
-
-        reply:
-          typeof data.reply === "string"
-            ? data.reply
-            : ""
-
-      };
-    });
-
-    totalEntries = allEntries.length;
-
-    currentPage = Math.max(
-      1,
-      Math.min(page, getTotalPages())
-    );
-
-    entriesState = "ready";
-
-    submitButton.disabled = submitting || authBusy;
-
-    renderEntries();
-    renderPagination();
-
-  } catch (error) {
-
-    if (requestId !== loadRequestId) {
-      return;
-    }
-
-    console.error("Guestbook load:", error);
-
-    entriesState = "error";
-
-    allEntries = [];
-    totalEntries = 0;
-
-    renderEntries();
-    renderPagination();
-
-    if (!firebaseServices) {
-
-      submitButton.disabled = true;
-      showStatus("connectionError", true);
-
-    } else {
-
-      submitButton.disabled = submitting || authBusy;
-    }
-  }
+if(!firebaseServices){
+submitButton.disabled=true;
+showStatus("connectionError",true);
+}else{
+submitButton.disabled=submitting||authBusy;
+}
+}
 }
 
-function getTotalPages() {
-
-  return Math.max(
-    1,
-    Math.ceil(totalEntries / COMMENTS_PER_PAGE)
-  );
+function getTotalPages(){
+return Math.max(1,Math.ceil(totalEntries/COMMENTS_PER_PAGE));
 }
 
-function showEntriesMessage(key) {
-
-  guestbookEntries.replaceChildren(
-    element("div", "guestbook-empty", text(key))
-  );
+function showEntriesMessage(key){
+guestbookEntries.replaceChildren(element("div","guestbook-empty",text(key)));
 }
 
-/* KOMMENTARE ANZEIGEN */
+function renderEntries(){
+guestbookEntries.replaceChildren();
 
-function renderEntries() {
+if(entriesState==="loading"){
+entriesCount.textContent="";
+showEntriesMessage("loading");
+return;
+}
 
-  guestbookEntries.replaceChildren();
+if(entriesState==="error"){
+entriesCount.textContent="";
+showEntriesMessage("loadError");
+return;
+}
 
-  if (entriesState === "loading") {
+entriesCount.textContent=totalEntries===1?text("countSingle"):text("count",{total:totalEntries});
 
-    entriesCount.textContent = "";
-    showEntriesMessage("loading");
-    return;
-  }
+if(!allEntries.length){
+showEntriesMessage("empty");
+return;
+}
 
-  if (entriesState === "error") {
+const start=(currentPage-1)*COMMENTS_PER_PAGE;
+const entries=allEntries.slice(start,start+COMMENTS_PER_PAGE);
 
-    entriesCount.textContent = "";
-    showEntriesMessage("loadError");
-    return;
-  }
+entries.forEach(entry=>{
+const article=element("article","guestbook-entry");
+const header=element("div","entry-header");
+const avatar=element("div","entry-avatar",Array.from(entry.name||"?")[0].toUpperCase());
+avatar.setAttribute("aria-hidden","true");
 
-  entriesCount.textContent =
-    totalEntries === 1
-      ? text("countSingle")
-      : text("count", { total: totalEntries });
+const details=element("div");
+const name=element("div","entry-name",entry.name);
+const date=element("time","entry-date");
 
-  if (!allEntries.length) {
-    showEntriesMessage("empty");
-    return;
-  }
+if(entry.createdAt instanceof Date&&!Number.isNaN(entry.createdAt.getTime())){
+date.dateTime=entry.createdAt.toISOString();
+date.textContent=entry.createdAt.toLocaleString(currentLanguage==="de"?"de-DE":"en-GB",{dateStyle:"medium",timeStyle:"short"});
+}
 
-  const start =
-    (currentPage - 1) * COMMENTS_PER_PAGE;
+details.append(name,date);
+header.append(avatar,details);
+article.appendChild(header);
 
-  const entries = allEntries.slice(
-    start,
-    start + COMMENTS_PER_PAGE
-  );
+appendTranslatableText(article,entry.comment,"entry-comment");
 
-  entries.forEach(entry => {
+if(entry.reply){
+const reply=element("div","artist-reply");
+const artist=element("span","artist-name","R.M.B. ◆");
+const badge=element("span","artist-badge",text("artist"));
+reply.append(artist,badge);
+reply.appendChild(element("p","",entry.reply));
+article.appendChild(reply);
+}
 
-    const article =
-      element("article", "guestbook-entry");
-
-    const header =
-      element("div", "entry-header");
-
-    const avatar = element(
-      "div",
-      "entry-avatar",
-      Array.from(entry.name || "?")[0].toUpperCase()
-    );
-
-    avatar.setAttribute("aria-hidden", "true");
-
-    const details = element("div");
-
-    const name = element(
-      "div", "entry-name", entry.name
-    );
-
-    const date = element("time", "entry-date");
-
-    if (
-      entry.createdAt instanceof Date &&
-      !Number.isNaN(entry.createdAt.getTime())
-    ) {
-
-      date.dateTime =
-        entry.createdAt.toISOString();
-
-      date.textContent =
-        entry.createdAt.toLocaleString(
-          currentLanguage === "de"
-            ? "de-DE"
-            : "en-GB",
-          {
-            dateStyle: "medium",
-            timeStyle: "short"
-          }
-        );
-    }
-
-    details.append(name, date);
-
-    header.append(avatar, details);
-
-    article.appendChild(header);
-
-    appendTranslatableText(
-      article,
-      entry.comment,
-      "entry-comment"
-    );
-
-    if (entry.reply) {
-
-      const reply =
-        element("div", "artist-reply");
-
-      const artist =
-        element("span", "artist-name", "R.M.B. ◆");
-
-      const badge =
-        element("span", "artist-badge", text("artist"));
-
-      reply.append(artist, badge);
-
-      reply.appendChild(
-        element("p", "", entry.reply)
-      );
-
-      article.appendChild(reply);
-    }
-
-    if (isAdmin()) {
-
-      appendAdminActions(article, entry);
-    }
-
-    guestbookEntries.appendChild(article);
-
-  });
+if(isAdmin())appendAdminActions(article,entry);
+guestbookEntries.appendChild(article);
+});
 }
 
 /* LOKALE SPRACHERKENNUNG */
 
-const supportedLanguages = {
-
-  de: "Deutsch",
-  en: "English",
-  pl: "Polski",
-  fr: "Français",
-  es: "Español",
-  it: "Italiano",
-  pt: "Português",
-  nl: "Nederlands",
-  ru: "Русский",
-  uk: "Українська",
-  tr: "Türkçe",
-  cs: "Čeština",
-  sk: "Slovenčina",
-  ro: "Română",
-  hu: "Magyar",
-  sv: "Svenska",
-  da: "Dansk",
-  fi: "Suomi",
-  no: "Norsk",
-  el: "Ελληνικά",
-  ar: "العربية",
-  ja: "日本語",
-  ko: "한국어",
-  "zh-CN": "中文",
-  hi: "हिन्दी",
-  bg: "Български",
-  hr: "Hrvatski",
-  sr: "Srpski",
-  id: "Bahasa Indonesia"
-
+const supportedLanguages={
+de:"Deutsch",en:"English",pl:"Polski",fr:"Français",
+es:"Español",it:"Italiano",pt:"Português",nl:"Nederlands",
+ru:"Русский",uk:"Українська",tr:"Türkçe",cs:"Čeština",
+sk:"Slovenčina",ro:"Română",hu:"Magyar",sv:"Svenska",
+da:"Dansk",fi:"Suomi",no:"Norsk",el:"Ελληνικά",
+ar:"العربية",ja:"日本語",ko:"한국어","zh-CN":"中文",
+hi:"हिन्दी",bg:"Български",hr:"Hrvatski",sr:"Srpski",
+id:"Bahasa Indonesia"
 };
 
-let detectorPromise = null;
+let detectorPromise=null;
 
-function heuristicLanguage(original) {
+function heuristicLanguage(original){
+const value=original.toLowerCase();
 
-  const value = original.toLowerCase();
+if(/[\u3040-\u30ff]/u.test(value))return "ja";
+if(/[\uac00-\ud7af]/u.test(value))return "ko";
+if(/[\u4e00-\u9fff]/u.test(value))return "zh-CN";
+if(/[\u0600-\u06ff]/u.test(value))return "ar";
+if(/[\u0370-\u03ff]/u.test(value))return "el";
 
-  if (/[\u3040-\u30ff]/u.test(value)) {
-    return "ja";
-  }
+const words=value.match(/\p{L}+/gu)||[];
 
-  if (/[\uac00-\ud7af]/u.test(value)) {
-    return "ko";
-  }
+const dictionaries={
+de:["ich","und","deine","dein","danke","sehr","gefällt","wirklich","weiter","nicht","schön","für","mit","euch","eure","wünsche","willkommen","tolle"],
+en:["the","and","your","thank","thanks","great","love","really","very","this","you","with","from","keep","amazing","awesome","good"],
+pl:["jest","bardzo","dziękuję","twoja","świetna","muzyka","pozdrawiam","pięknie","lubię","oraz"],
+es:["gracias","muy","buena","música","me","gusta","mucho","saludos","para","una","excelente"],
+fr:["merci","très","musique","j'aime","avec","pour","votre","bonne","beaucoup","bonjour"],
+it:["grazie","molto","musica","bella","complimenti","saluti","sono","ottimo","della"],
+pt:["obrigado","obrigada","muito","música","gosto","você","ótimo"],
+nl:["bedankt","heel","muziek","geweldig","jouw","groeten"]
+};
 
-  if (/[\u4e00-\u9fff]/u.test(value)) {
-    return "zh-CN";
-  }
+const scores=Object.entries(dictionaries).map(([language,dictionary])=>({
+language,score:words.filter(word=>dictionary.includes(word)).length
+})).sort((a,b)=>b.score-a.score);
 
-  if (/[\u0600-\u06ff]/u.test(value)) {
-    return "ar";
-  }
-
-  if (/[\u0370-\u03ff]/u.test(value)) {
-    return "el";
-  }
-
-  const words =
-    value.match(/\p{L}+/gu) || [];
-
-  const dictionaries = {
-
-    de: [
-      "ich", "und", "deine", "dein", "danke",
-      "sehr", "gefällt", "wirklich", "weiter",
-      "nicht", "schön", "für", "mit", "euch",
-      "eure", "wünsche", "willkommen", "tolle"
-    ],
-
-    en: [
-      "the", "and", "your", "thank", "thanks",
-      "great", "love", "really", "very",
-      "this", "you", "with", "from", "keep",
-      "amazing", "awesome", "good"
-    ],
-
-    pl: [
-      "jest", "bardzo", "dziękuję", "twoja",
-      "świetna", "muzyka", "pozdrawiam",
-      "pięknie", "lubię", "oraz"
-    ],
-
-    es: [
-      "gracias", "muy", "buena", "música",
-      "me", "gusta", "mucho", "saludos",
-      "para", "una", "excelente"
-    ],
-
-    fr: [
-      "merci", "très", "musique", "j'aime",
-      "avec", "pour", "votre", "bonne",
-      "beaucoup", "bonjour"
-    ],
-
-    it: [
-      "grazie", "molto", "musica", "bella",
-      "complimenti", "saluti", "sono",
-      "ottimo", "della"
-    ],
-
-    pt: [
-      "obrigado", "obrigada", "muito",
-      "música", "gosto", "você", "ótimo"
-    ],
-
-    nl: [
-      "bedankt", "heel", "muziek",
-      "geweldig", "jouw", "groeten"
-    ]
-
-  };
-
-  const scores = Object.entries(dictionaries)
-    .map(([language, dictionary]) => {
-
-      const score = words.filter(
-        word => dictionary.includes(word)
-      ).length;
-
-      return { language, score };
-
-    })
-    .sort((a, b) => b.score - a.score);
-
-  if (
-    scores[0].score >= 2 &&
-    scores[0].score > scores[1].score
-  ) {
-    return scores[0].language;
-  }
-
-  return "";
+if(scores[0].score>=2&&scores[0].score>scores[1].score)return scores[0].language;
+return "";
 }
 
-async function detectLanguage(original) {
+async function detectLanguage(original){
+try{
+if(typeof globalThis.LanguageDetector!=="undefined"){
+if(!detectorPromise){
+detectorPromise=(async()=>{
+const availability=await globalThis.LanguageDetector.availability();
+if(availability!=="available")return null;
+return globalThis.LanguageDetector.create();
+})();
+}
 
-  /*
-    NUTZT LOKALE BROWSER-SPRACHERKENNUNG,
-    FALLS VERFUEGBAR.
+const detector=await detectorPromise;
+if(detector){
+const results=await detector.detect(original);
+const best=results[0];
 
-    KEINE ANFRAGE AN MYMEMORY.
-  */
-
-  try {
-
-    if (
-      typeof globalThis.LanguageDetector !== "undefined"
-    ) {
-
-      if (!detectorPromise) {
-
-        detectorPromise = (async () => {
-
-          const availability =
-            await globalThis.LanguageDetector.availability();
-
-          if (availability !== "available") {
-            return null;
-          }
-
-          return globalThis.LanguageDetector.create();
-
-        })();
-      }
-
-      const detector = await detectorPromise;
-
-      if (detector) {
-
-        const results =
-          await detector.detect(original);
-
-        const best = results[0];
-
-        if (best && best.confidence >= 0.8) {
-
-          let code = best.detectedLanguage;
-
-          if (code.startsWith("zh")) {
-            code = "zh-CN";
-          } else {
-            code = code.split("-")[0];
-          }
-
-          if (supportedLanguages[code]) {
-            return code;
-          }
-        }
-      }
-    }
-
-  } catch (error) {
-
-    console.debug("Local language detection:", error);
-  }
-
-  return heuristicLanguage(original);
+if(best&&best.confidence>=0.8){
+let code=best.detectedLanguage;
+code=code.startsWith("zh")?"zh-CN":code.split("-")[0];
+if(supportedLanguages[code])return code;
+}
+}
+}
+}catch(error){
+console.debug("Local language detection:",error);
+}
+return heuristicLanguage(original);
 }
 
 /* MYMEMORY UEBERSETZUNG */
 
-function decodeTranslation(value) {
-
-  /*
-    NUR HTML-ZEICHENENTITAETEN DEKODIEREN.
-    DIE AUSGABE ERFOLGT ALS TEXT.
-  */
-
-  const entities = {
-    "&amp;": "&",
-    "&quot;": "\"",
-    "&apos;": "'",
-    "&#39;": "'",
-    "&lt;": "<",
-    "&gt;": ">",
-    "&nbsp;": " "
-  };
-
-  return value.replace(
-    /&(?:amp|quot|apos|lt|gt|nbsp|#39);/g,
-    match => entities[match] || match
-  );
+function decodeTranslation(value){
+const entities={
+"&amp;":"&","&quot;":"\"","&apos;":"'","&#39;":"'",
+"&lt;":"<","&gt;":">","&nbsp;":" "
+};
+return value.replace(/&(?:amp|quot|apos|lt|gt|nbsp|#39);/g,match=>entities[match]||match);
 }
 
-async function translateComment(original, source, target) {
-
-  requireAdmin();
-
-  const cacheKey =
-    JSON.stringify([original, source, target]);
-
-  if (translationCache.has(cacheKey)) {
-
-    return translationCache.get(cacheKey);
-  }
-
-  const url = new URL(TRANSLATION_API);
-
-  url.searchParams.set("q", original);
-  url.searchParams.set("langpair", source + "|" + target);
-
-  const response = await fetch(url.toString(), {
-
-    method: "GET",
-    credentials: "omit",
-    referrerPolicy: "no-referrer",
-    cache: "no-store"
-
-  });
-
-  if (response.status === 429) {
-    throw new Error("translationQuota");
-  }
-
-  if (!response.ok) {
-    throw new Error("translationError");
-  }
-
-  const data = await response.json();
-
-  if (
-    data.quotaFinished === true ||
-    Number(data.responseStatus) === 429
-  ) {
-    throw new Error("translationQuota");
-  }
-
-  if (
-    Number(data.responseStatus) !== 200 ||
-    typeof data.responseData?.translatedText !== "string"
-  ) {
-    throw new Error("translationError");
-  }
-
-  requireAdmin();
-
-  const result = decodeTranslation(
-    data.responseData.translatedText
-  );
-
-  translationCache.set(cacheKey, result);
-
-  return result;
-}
-
-function appendTranslatableText(
-  container,
-  original,
-  className
-) {
-
-  const paragraph =
-    element("p", className, original);
-
-  container.appendChild(paragraph);
-
-  if (!isAdmin()) {
-    return;
-  }
-
-  const targetLanguage = currentLanguage;
-
-  const button = element(
-    "button",
-    "translate-button",
-    text("translate")
-  );
-
-  button.type = "button";
-  button.hidden = true;
-  button.setAttribute("aria-expanded", "false");
-
-  const translationBox =
-    element("div", "translated-comment");
-
-  translationBox.hidden = true;
-
-  const languageSelect =
-    element("select", "translation-select");
-
-  languageSelect.hidden = true;
-
-  languageSelect.setAttribute(
-    "aria-label",
-    text("sourceLanguage")
-  );
-
-  const placeholder =
-    element("option", "", text("sourceLanguage"));
-
-  placeholder.value = "";
-
-  languageSelect.appendChild(placeholder);
-
-  Object.entries(supportedLanguages)
-    .forEach(([code, label]) => {
-
-      const option = element("option", "", label);
-
-      option.value = code;
-
-      languageSelect.appendChild(option);
-    });
-
-  let sourceLanguage = "";
-  let translated = false;
-
-  container.append(
-    button,
-    languageSelect,
-    translationBox
-  );
-
-  detectLanguage(original).then(detected => {
-
-    if (
-      !isAdmin() ||
-      !container.isConnected ||
-      currentLanguage !== targetLanguage
-    ) {
-      return;
-    }
-
-    sourceLanguage = detected;
-
-    if (detected !== targetLanguage) {
-      button.hidden = false;
-    }
-
-  });
-
-  async function performTranslation() {
-
-    if (!isAdmin()) {
-      return;
-    }
-
-    if (!sourceLanguage) {
-
-      languageSelect.hidden = false;
-      languageSelect.focus();
-      return;
-    }
-
-    if (sourceLanguage === targetLanguage) {
-
-      translationBox.textContent = text("sameLanguage");
-      translationBox.hidden = false;
-      return;
-    }
-
-    const cacheKey = JSON.stringify([
-      original,
-      sourceLanguage,
-      targetLanguage
-    ]);
-
-    if (
-      !translationCache.has(cacheKey) &&
-      !window.confirm(text("translationConfirm"))
-    ) {
-      return;
-    }
-
-    button.disabled = true;
-    languageSelect.disabled = true;
-    button.textContent = text("translating");
-
-    try {
-
-      const result = await translateComment(
-        original,
-        sourceLanguage,
-        targetLanguage
-      );
-
-      if (
-        !isAdmin() ||
-        !container.isConnected ||
-        currentLanguage !== targetLanguage
-      ) {
-        return;
-      }
-
-      const note = element(
-        "span",
-        "translation-note",
-        text("translated")
-      );
-
-      const translatedText =
-        element("span", "", result);
-
-      translationBox.replaceChildren(
-        note,
-        translatedText
-      );
-
-      paragraph.hidden = true;
-      translationBox.hidden = false;
-      languageSelect.hidden = true;
-
-      button.textContent = text("showOriginal");
-      button.setAttribute("aria-expanded", "true");
-
-      translated = true;
-
-    } catch (error) {
-
-      translationBox.textContent = text(
-        error.message === "translationQuota"
-          ? "translationQuota"
-          : "translationError"
-      );
-
-      translationBox.hidden = false;
-
-      languageSelect.hidden = false;
-
-      button.textContent = text("translate");
-
-    } finally {
-
-      button.disabled = false;
-      languageSelect.disabled = false;
-    }
-  }
-
-  button.addEventListener("click", async () => {
-
-    if (translated) {
-
-      paragraph.hidden = false;
-      translationBox.hidden = true;
-
-      button.textContent = text("translate");
-      button.setAttribute("aria-expanded", "false");
-
-      translated = false;
-
-      return;
-    }
-
-    await performTranslation();
-  });
-
-  languageSelect.addEventListener("change", () => {
-
-    sourceLanguage = languageSelect.value;
-
-    if (sourceLanguage) {
-      performTranslation();
-    }
-  });
-}
-
-/* ADMINISTRATOR-ANMELDUNG */
-
-function updateAdminInterface() {
-
-  adminLogin.hidden = adminActive;
-  adminDashboard.hidden = !adminActive;
-
-  adminToggle.textContent =
-    adminActive ? "ADMIN ●" : "ADMIN";
-
-  adminToggle.style.color =
-    adminActive ? "#75ffad" : "";
-
-  if (adminActive) {
-
-    adminPanel.hidden = false;
-
-    adminToggle.setAttribute(
-      "aria-expanded", "true"
-    );
-  }
-}
-
-adminToggle.addEventListener("click", () => {
-
-  adminPanel.hidden = !adminPanel.hidden;
-
-  adminToggle.setAttribute(
-    "aria-expanded",
-    String(!adminPanel.hidden)
-  );
+async function translateComment(original,source,target){
+requireAdmin();
+const cacheKey=JSON.stringify([original,source,target]);
+if(translationCache.has(cacheKey))return translationCache.get(cacheKey);
+
+const url=new URL(TRANSLATION_API);
+url.searchParams.set("q",original);
+url.searchParams.set("langpair",source+"|"+target);
+
+const response=await fetch(url.toString(),{
+method:"GET",credentials:"omit",referrerPolicy:"no-referrer",cache:"no-store"
 });
 
-adminLoginForm.addEventListener("submit", async event => {
+if(response.status===429)throw new Error("translationQuota");
+if(!response.ok)throw new Error("translationError");
 
-  event.preventDefault();
+const data=await response.json();
 
-  if (authBusy || submitting) {
-    return;
-  }
+if(data.quotaFinished===true||Number(data.responseStatus)===429)throw new Error("translationQuota");
+if(Number(data.responseStatus)!==200||typeof data.responseData?.translatedText!=="string")throw new Error("translationError");
 
-  authBusy = true;
-
-  adminLoginButton.disabled = true;
-  submitButton.disabled = true;
-
-  adminLoginButton.textContent = text("loggingIn");
-
-  try {
-
-    const services = await initializeFirebase();
-
-    await services.authModule.setPersistence(
-      services.auth,
-      services.authModule.browserLocalPersistence
-    );
-
-    const credential =
-      await services.authModule.signInWithEmailAndPassword(
-
-        services.auth,
-
-        $("adminEmail").value.trim(),
-
-        $("adminPassword").value
-
-      );
-
-    if (credential.user.uid !== ADMIN_UID) {
-
-      await services.authModule.signOut(
-        services.auth
-      );
-
-      showAdminMessage("accessDenied");
-
-      return;
-    }
-
-    adminActive = true;
-
-    adminLoginForm.reset();
-
-    updateAdminInterface();
-
-    showAdminMessage("loginSuccess");
-
-    try {
-
-      await loadBlockedUsers();
-
-    } catch (error) {
-
-      console.error("Blocked users:", error);
-    }
-
-    await loadEntries(currentPage);
-
-  } catch (error) {
-
-    console.error("Admin login:", error.code);
-
-    showAdminMessage("loginError");
-
-  } finally {
-
-    $("adminPassword").value = "";
-
-    authBusy = false;
-
-    adminLoginButton.disabled = false;
-
-    adminLoginButton.textContent = text("login");
-
-    submitButton.disabled =
-      submitting || !firebaseServices;
-  }
-});
-
-$("logoutButton").addEventListener("click", async () => {
-
-  if (authBusy || submitting) {
-    return;
-  }
-
-  authBusy = true;
-
-  try {
-
-    const services = requireAdmin();
-
-    await services.authModule.signOut(
-      services.auth
-    );
-
-    adminActive = false;
-
-    blockedUsers.clear();
-    translationCache.clear();
-
-    blockedList.hidden = true;
-    blockedList.replaceChildren();
-
-    updateAdminInterface();
-
-    renderEntries();
-
-    showAdminMessage("logoutSuccess");
-
-  } catch (error) {
-
-    showAdminMessage("adminError");
-
-  } finally {
-
-    authBusy = false;
-  }
-});
-
-/* ADMINISTRATIVE SCHALTFLAECHEN */
-
-function createAdminButton(
-  label,
-  color,
-  handler
-) {
-
-  const button = element(
-    "button",
-    "admin-button" + (color ? " " + color : ""),
-    text(label)
-  );
-
-  button.type = "button";
-
-  button.addEventListener("click", async () => {
-
-    if (!isAdmin()) {
-      showAdminMessage("adminRequired");
-      return;
-    }
-
-    button.disabled = true;
-
-    try {
-
-      await handler();
-
-    } catch (error) {
-
-      console.error("Admin action:", error);
-
-      showAdminMessage(
-        error.message === "adminRequired"
-          ? "adminRequired"
-          : "adminError"
-      );
-
-      window.alert(
-        text(
-          error.message === "adminRequired"
-            ? "adminRequired"
-            : "adminError"
-        )
-      );
-
-    } finally {
-
-      button.disabled = false;
-    }
-
-  });
-
-  return button;
+requireAdmin();
+const result=decodeTranslation(data.responseData.translatedText);
+translationCache.set(cacheKey,result);
+return result;
 }
 
-function appendAdminActions(article, entry) {
-
-  const actions = element("div", "admin-actions");
-
-  const editor = element("div", "reply-editor");
-
-  editor.hidden = true;
-
-  actions.appendChild(
-
-    createAdminButton(
-      entry.reply ? "editReply" : "reply",
-      "green",
-      () => {
-
-        editor.hidden = !editor.hidden;
-
-        if (!editor.hidden) {
-          editor.querySelector("textarea").focus();
-        }
-      }
-    )
-
-  );
-
-  if (entry.reply) {
-
-    actions.appendChild(
-
-      createAdminButton(
-        "deleteReply",
-        "red",
-        async () => {
-
-          if (!window.confirm(
-            text("confirmDeleteReply")
-          )) {
-            return;
-          }
-
-          const services = requireAdmin();
-
-          const f = services.firestoreModule;
-
-          await f.updateDoc(
-            f.doc(
-              services.guestbookCollection,
-              entry.id
-            ),
-            {
-              reply: f.deleteField()
-            }
-          );
-
-          showAdminMessage("replyDeleted");
-
-          await loadEntries(currentPage);
-        }
-      )
-
-    );
-  }
-
-  actions.appendChild(
-
-    createAdminButton(
-      "delete",
-      "red",
-      async () => {
-
-        if (!window.confirm(text("confirmDelete"))) {
-          return;
-        }
-
-        const services = requireAdmin();
-
-        const f = services.firestoreModule;
-
-        await f.deleteDoc(
-          f.doc(
-            services.guestbookCollection,
-            entry.id
-          )
-        );
-
-        showAdminMessage("deleted");
-
-        await loadEntries(currentPage);
-      }
-    )
-
-  );
-
-  if (
-    entry.authorUid &&
-    entry.authorUid !== ADMIN_UID
-  ) {
-
-    const blocked =
-      blockedUsers.has(entry.authorUid);
-
-    actions.appendChild(
-
-      createAdminButton(
-        blocked ? "unblock" : "block",
-        blocked ? "" : "red",
-        async () => {
-
-          if (blocked) {
-
-            await unblockUser(entry.authorUid);
-
-          } else {
-
-            if (!window.confirm(text("confirmBlock"))) {
-              return;
-            }
-
-            await blockUser(entry.authorUid);
-          }
-        }
-      )
-
-    );
-
-    if (blocked) {
-
-      article.appendChild(
-        element(
-          "div",
-          "blocked-label",
-          text("blockedLabel")
-        )
-      );
-    }
-
-  } else if (!entry.authorUid) {
-
-    article.appendChild(
-      element(
-        "div",
-        "admin-message",
-        text("legacyEntry")
-      )
-    );
-  }
-
-  const replyInput =
-    element("textarea", "reply-input");
-
-  replyInput.maxLength = MAX_REPLY_LENGTH;
-  replyInput.placeholder = text("replyPlaceholder");
-
-  replyInput.setAttribute(
-    "aria-label",
-    text("replyPlaceholder")
-  );
-
-  replyInput.value = entry.reply || "";
-
-  const counter =
-    element("div", "character-count");
-
-  function updateReplyCounter() {
-
-    counter.textContent =
-      replyInput.value.length +
-      " / " +
-      MAX_REPLY_LENGTH;
-
-    counter.classList.toggle(
-      "limit",
-      replyInput.value.length >= MAX_REPLY_LENGTH
-    );
-  }
-
-  replyInput.addEventListener(
-    "input",
-    updateReplyCounter
-  );
-
-  updateReplyCounter();
-
-  const editorActions =
-    element("div", "admin-actions");
-
-  editorActions.appendChild(
-
-    createAdminButton(
-      "saveReply",
-      "green",
-      async () => {
-
-        const reply = replyInput.value.trim();
-
-        if (
-          !reply ||
-          reply.length > MAX_REPLY_LENGTH
-        ) {
-          replyInput.focus();
-          return;
-        }
-
-        const services = requireAdmin();
-
-        const f = services.firestoreModule;
-
-        await f.updateDoc(
-
-          f.doc(
-            services.guestbookCollection,
-            entry.id
-          ),
-
-          {
-            reply: reply
-          }
-
-        );
-
-        showAdminMessage("replySaved");
-
-        await loadEntries(currentPage);
-      }
-    )
-
-  );
-
-  editorActions.appendChild(
-
-    createAdminButton(
-      "cancel",
-      "",
-      () => {
-
-        replyInput.value = entry.reply || "";
-
-        updateReplyCounter();
-
-        editor.hidden = true;
-      }
-    )
-
-  );
-
-  editor.append(
-    replyInput,
-    counter,
-    editorActions
-  );
-
-  article.append(actions, editor);
+function appendTranslatableText(container,original,className){
+const paragraph=element("p",className,original);
+container.appendChild(paragraph);
+if(!isAdmin())return;
+
+const targetLanguage=currentLanguage;
+const button=element("button","translate-button",text("translate"));
+button.type="button";
+button.hidden=true;
+button.setAttribute("aria-expanded","false");
+
+const translationBox=element("div","translated-comment");
+translationBox.hidden=true;
+
+const languageSelect=element("select","translation-select");
+languageSelect.hidden=true;
+languageSelect.setAttribute("aria-label",text("sourceLanguage"));
+
+const placeholder=element("option","",text("sourceLanguage"));
+placeholder.value="";
+languageSelect.appendChild(placeholder);
+
+Object.entries(supportedLanguages).forEach(([code,label])=>{
+const option=element("option","",label);
+option.value=code;
+languageSelect.appendChild(option);
+});
+
+let sourceLanguage="";
+let translated=false;
+container.append(button,languageSelect,translationBox);
+
+detectLanguage(original).then(detected=>{
+if(!isAdmin()||!container.isConnected||currentLanguage!==targetLanguage)return;
+sourceLanguage=detected;
+if(detected!==targetLanguage)button.hidden=false;
+});
+
+async function performTranslation(){
+if(!isAdmin())return;
+
+if(!sourceLanguage){
+languageSelect.hidden=false;
+languageSelect.focus();
+return;
+}
+
+if(sourceLanguage===targetLanguage){
+translationBox.textContent=text("sameLanguage");
+translationBox.hidden=false;
+return;
+}
+
+const cacheKey=JSON.stringify([original,sourceLanguage,targetLanguage]);
+
+if(!translationCache.has(cacheKey)&&!window.confirm(text("translationConfirm")))return;
+
+button.disabled=true;
+languageSelect.disabled=true;
+button.textContent=text("translating");
+
+try{
+const result=await translateComment(original,sourceLanguage,targetLanguage);
+if(!isAdmin()||!container.isConnected||currentLanguage!==targetLanguage)return;
+
+const note=element("span","translation-note",text("translated"));
+const translatedText=element("span","",result);
+translationBox.replaceChildren(note,translatedText);
+
+paragraph.hidden=true;
+translationBox.hidden=false;
+languageSelect.hidden=true;
+button.textContent=text("showOriginal");
+button.setAttribute("aria-expanded","true");
+translated=true;
+
+}catch(error){
+translationBox.textContent=text(error.message==="translationQuota"?"translationQuota":"translationError");
+translationBox.hidden=false;
+languageSelect.hidden=false;
+button.textContent=text("translate");
+}finally{
+button.disabled=false;
+languageSelect.disabled=false;
+}
+}
+
+button.addEventListener("click",async()=>{
+if(translated){
+paragraph.hidden=false;
+translationBox.hidden=true;
+button.textContent=text("translate");
+button.setAttribute("aria-expanded","false");
+translated=false;
+return;
+}
+await performTranslation();
+});
+
+languageSelect.addEventListener("change",()=>{
+sourceLanguage=languageSelect.value;
+if(sourceLanguage)performTranslation();
+});
+}
+
+/* ADMINISTRATION */
+
+function updateAdminInterface(){
+adminLogin.hidden=adminActive;
+adminDashboard.hidden=!adminActive;
+adminToggle.textContent=adminActive?"ADMIN ●":"ADMIN";
+adminToggle.style.color=adminActive?"#75ffad":"";
+
+if(adminActive){
+adminPanel.hidden=false;
+adminToggle.setAttribute("aria-expanded","true");
+}
+}
+
+adminToggle.addEventListener("click",()=>{
+adminPanel.hidden=!adminPanel.hidden;
+adminToggle.setAttribute("aria-expanded",String(!adminPanel.hidden));
+});
+
+adminLoginForm.addEventListener("submit",async event=>{
+event.preventDefault();
+if(authBusy||submitting)return;
+
+authBusy=true;
+adminLoginButton.disabled=true;
+submitButton.disabled=true;
+adminLoginButton.textContent=text("loggingIn");
+
+try{
+const services=await initializeFirebase();
+
+await services.authModule.setPersistence(
+services.auth,services.authModule.browserLocalPersistence
+);
+
+const credential=await services.authModule.signInWithEmailAndPassword(
+services.auth,$("adminEmail").value.trim(),$("adminPassword").value
+);
+
+if(credential.user.uid!==ADMIN_UID){
+await services.authModule.signOut(services.auth);
+showAdminMessage("accessDenied");
+return;
+}
+
+adminActive=true;
+adminLoginForm.reset();
+updateAdminInterface();
+showAdminMessage("loginSuccess");
+
+try{
+await loadBlockedUsers();
+}catch(error){
+console.error("Blocked users:",error);
+}
+
+await loadEntries(currentPage);
+
+}catch(error){
+console.error("Admin login:",error.code);
+showAdminMessage("loginError");
+}finally{
+$("adminPassword").value="";
+authBusy=false;
+adminLoginButton.disabled=false;
+adminLoginButton.textContent=text("login");
+submitButton.disabled=submitting||!firebaseServices;
+}
+});
+
+$("logoutButton").addEventListener("click",async()=>{
+if(authBusy||submitting)return;
+authBusy=true;
+
+try{
+const services=requireAdmin();
+await services.authModule.signOut(services.auth);
+adminActive=false;
+blockedUsers.clear();
+translationCache.clear();
+blockedList.hidden=true;
+blockedList.replaceChildren();
+updateAdminInterface();
+renderEntries();
+showAdminMessage("logoutSuccess");
+}catch(error){
+showAdminMessage("adminError");
+}finally{
+authBusy=false;
+}
+});
+
+function createAdminButton(label,color,handler){
+const button=element("button","admin-button"+(color?" "+color:""),text(label));
+button.type="button";
+
+button.addEventListener("click",async()=>{
+if(!isAdmin()){
+showAdminMessage("adminRequired");
+return;
+}
+
+button.disabled=true;
+try{
+await handler();
+}catch(error){
+console.error("Admin action:",error);
+const key=error.message==="adminRequired"?"adminRequired":"adminError";
+showAdminMessage(key);
+window.alert(text(key));
+}finally{
+button.disabled=false;
+}
+});
+
+return button;
+}
+
+function appendAdminActions(article,entry){
+const actions=element("div","admin-actions");
+const editor=element("div","reply-editor");
+editor.hidden=true;
+
+actions.appendChild(createAdminButton(entry.reply?"editReply":"reply","green",()=>{
+editor.hidden=!editor.hidden;
+if(!editor.hidden)editor.querySelector("textarea").focus();
+}));
+
+if(entry.reply){
+actions.appendChild(createAdminButton("deleteReply","red",async()=>{
+if(!window.confirm(text("confirmDeleteReply")))return;
+const services=requireAdmin();
+const f=services.firestoreModule;
+await f.updateDoc(f.doc(services.guestbookCollection,entry.id),{reply:f.deleteField()});
+showAdminMessage("replyDeleted");
+await loadEntries(currentPage);
+}));
+}
+
+actions.appendChild(createAdminButton("delete","red",async()=>{
+if(!window.confirm(text("confirmDelete")))return;
+const services=requireAdmin();
+const f=services.firestoreModule;
+await f.deleteDoc(f.doc(services.guestbookCollection,entry.id));
+showAdminMessage("deleted");
+await loadEntries(currentPage);
+}));
+
+if(entry.authorUid&&entry.authorUid!==ADMIN_UID){
+const blocked=blockedUsers.has(entry.authorUid);
+
+actions.appendChild(createAdminButton(blocked?"unblock":"block",blocked?"":"red",async()=>{
+if(blocked){
+await unblockUser(entry.authorUid);
+}else{
+if(!window.confirm(text("confirmBlock")))return;
+await blockUser(entry.authorUid);
+}
+}));
+
+if(blocked)article.appendChild(element("div","blocked-label",text("blockedLabel")));
+
+}else if(!entry.authorUid){
+article.appendChild(element("div","admin-message",text("legacyEntry")));
+}
+
+const replyInput=element("textarea","reply-input");
+replyInput.maxLength=MAX_REPLY_LENGTH;
+replyInput.placeholder=text("replyPlaceholder");
+replyInput.setAttribute("aria-label",text("replyPlaceholder"));
+replyInput.value=entry.reply||"";
+
+const counter=element("div","character-count");
+
+function updateReplyCounter(){
+counter.textContent=replyInput.value.length+" / "+MAX_REPLY_LENGTH;
+counter.classList.toggle("limit",replyInput.value.length>=MAX_REPLY_LENGTH);
+}
+
+replyInput.addEventListener("input",updateReplyCounter);
+updateReplyCounter();
+
+const editorActions=element("div","admin-actions");
+
+editorActions.appendChild(createAdminButton("saveReply","green",async()=>{
+const reply=replyInput.value.trim();
+if(!reply||reply.length>MAX_REPLY_LENGTH){
+replyInput.focus();
+return;
+}
+
+const services=requireAdmin();
+const f=services.firestoreModule;
+await f.updateDoc(f.doc(services.guestbookCollection,entry.id),{reply:reply});
+showAdminMessage("replySaved");
+await loadEntries(currentPage);
+}));
+
+editorActions.appendChild(createAdminButton("cancel","",()=>{
+replyInput.value=entry.reply||"";
+updateReplyCounter();
+editor.hidden=true;
+}));
+
+editor.append(replyInput,counter,editorActions);
+article.append(actions,editor);
 }
 
 /* BENUTZER SPERREN UND ENTSPERREN */
 
-async function loadBlockedUsers() {
-
-  const services = requireAdmin();
-
-  const f = services.firestoreModule;
-
-  const snapshot = await f.getDocsFromServer(
-    services.blockedCollection
-  );
-
-  if (!isAdmin()) {
-    return;
-  }
-
-  blockedUsers = new Map(
-    snapshot.docs.map(document => [
-      document.id,
-      document.data()
-    ])
-  );
-
-  renderBlockedList();
+async function loadBlockedUsers(){
+const services=requireAdmin();
+const f=services.firestoreModule;
+const snapshot=await f.getDocsFromServer(services.blockedCollection);
+if(!isAdmin())return;
+blockedUsers=new Map(snapshot.docs.map(document=>[document.id,document.data()]));
+renderBlockedList();
 }
 
-async function blockUser(uid) {
-
-  const services = requireAdmin();
-
-  if (!uid || uid === ADMIN_UID) {
-    return;
-  }
-
-  const f = services.firestoreModule;
-
-  await f.setDoc(
-
-    f.doc(
-      services.blockedCollection,
-      uid
-    ),
-
-    {
-      blockedAt: f.serverTimestamp()
-    }
-
-  );
-
-  showAdminMessage("blockSuccess");
-
-  await loadBlockedUsers();
-
-  renderEntries();
+async function blockUser(uid){
+const services=requireAdmin();
+if(!uid||uid===ADMIN_UID)return;
+const f=services.firestoreModule;
+await f.setDoc(f.doc(services.blockedCollection,uid),{blockedAt:f.serverTimestamp()});
+showAdminMessage("blockSuccess");
+await loadBlockedUsers();
+renderEntries();
 }
 
-async function unblockUser(uid) {
-
-  const services = requireAdmin();
-
-  const f = services.firestoreModule;
-
-  await f.deleteDoc(
-    f.doc(
-      services.blockedCollection,
-      uid
-    )
-  );
-
-  showAdminMessage("unblockSuccess");
-
-  await loadBlockedUsers();
-
-  renderEntries();
+async function unblockUser(uid){
+const services=requireAdmin();
+const f=services.firestoreModule;
+await f.deleteDoc(f.doc(services.blockedCollection,uid));
+showAdminMessage("unblockSuccess");
+await loadBlockedUsers();
+renderEntries();
 }
 
-function renderBlockedList() {
+function renderBlockedList(){
+blockedList.replaceChildren();
+if(!isAdmin())return;
 
-  blockedList.replaceChildren();
-
-  if (!isAdmin()) {
-    return;
-  }
-
-  if (!blockedUsers.size) {
-
-    blockedList.appendChild(
-      element(
-        "p",
-        "admin-message",
-        text("noBlockedUsers")
-      )
-    );
-
-    return;
-  }
-
-  blockedUsers.forEach((data, uid) => {
-
-    const row =
-      element("div", "blocked-row");
-
-    const knownEntry = allEntries.find(
-      entry => entry.authorUid === uid
-    );
-
-    const label = element(
-      "span",
-      "",
-      knownEntry
-        ? knownEntry.name + " · " + uid
-        : uid
-    );
-
-    row.appendChild(label);
-
-    row.appendChild(
-
-      createAdminButton(
-        "unblock",
-        "green",
-        async () => {
-          await unblockUser(uid);
-        }
-      )
-
-    );
-
-    blockedList.appendChild(row);
-  });
+if(!blockedUsers.size){
+blockedList.appendChild(element("p","admin-message",text("noBlockedUsers")));
+return;
 }
 
-$("blockedToggle").addEventListener("click", async () => {
+blockedUsers.forEach((data,uid)=>{
+const row=element("div","blocked-row");
+const knownEntry=allEntries.find(entry=>entry.authorUid===uid);
+const label=element("span","",knownEntry?knownEntry.name+" · "+uid:uid);
+row.appendChild(label);
+row.appendChild(createAdminButton("unblock","green",async()=>unblockUser(uid)));
+blockedList.appendChild(row);
+});
+}
 
-  if (!isAdmin()) {
-    return;
-  }
+$("blockedToggle").addEventListener("click",async()=>{
+if(!isAdmin())return;
 
-  if (!blockedList.hidden) {
+if(!blockedList.hidden){
+blockedList.hidden=true;
+return;
+}
 
-    blockedList.hidden = true;
-
-    return;
-  }
-
-  try {
-
-    await loadBlockedUsers();
-
-    blockedList.hidden = false;
-
-  } catch (error) {
-
-    showAdminMessage("adminError");
-  }
+try{
+await loadBlockedUsers();
+blockedList.hidden=false;
+}catch(error){
+showAdminMessage("adminError");
+}
 });
 
 /* SEITENNAVIGATION */
 
-function createPageButton(
-  label,
-  destination,
-  accessibleLabel,
-  disabled,
-  active,
-  arrow
-) {
+function createPageButton(label,destination,accessibleLabel,disabled,active,arrow){
+const button=element("button","page-button",label);
+button.type="button";
+if(arrow)button.classList.add("page-arrow");
 
-  const button =
-    element("button", "page-button", label);
-
-  button.type = "button";
-
-  if (arrow) {
-    button.classList.add("page-arrow");
-  }
-
-  if (active) {
-
-    button.classList.add("active");
-
-    button.setAttribute(
-      "aria-current", "page"
-    );
-  }
-
-  button.setAttribute(
-    "aria-label", accessibleLabel
-  );
-
-  button.title = accessibleLabel;
-
-  button.disabled = disabled;
-
-  button.addEventListener("click", () => {
-    changePage(destination);
-  });
-
-  return button;
+if(active){
+button.classList.add("active");
+button.setAttribute("aria-current","page");
 }
 
-function renderPagination() {
-
-  const totalPages = getTotalPages();
-
-  pagination.replaceChildren();
-
-  gotoError.hidden = true;
-
-  paginationContainer.hidden =
-    entriesState !== "ready" ||
-    totalPages <= 1;
-
-  if (paginationContainer.hidden) {
-    return;
-  }
-
-  currentPage = Math.max(
-    1,
-    Math.min(currentPage, totalPages)
-  );
-
-  const visibleCount = Math.min(
-    VISIBLE_PAGE_NUMBERS,
-    totalPages
-  );
-
-  const start = Math.max(
-
-    1,
-
-    Math.min(
-      currentPage - Math.floor(visibleCount / 2),
-      totalPages - visibleCount + 1
-    )
-
-  );
-
-  const end = start + visibleCount - 1;
-
-  pagination.appendChild(
-
-    createPageButton(
-      "«",
-      Math.max(1, currentPage - PAGE_JUMP),
-      text("jumpBack"),
-      currentPage === 1,
-      false,
-      true
-    )
-
-  );
-
-  pagination.appendChild(
-
-    createPageButton(
-      "‹",
-      Math.max(1, currentPage - 1),
-      text("previous"),
-      currentPage === 1,
-      false,
-      true
-    )
-
-  );
-
-  for (let page = start; page <= end; page++) {
-
-    pagination.appendChild(
-
-      createPageButton(
-        String(page),
-        page,
-        text("selectPage", { page: page }),
-        false,
-        page === currentPage,
-        false
-      )
-
-    );
-  }
-
-  pagination.appendChild(
-
-    createPageButton(
-      "›",
-      Math.min(totalPages, currentPage + 1),
-      text("next"),
-      currentPage === totalPages,
-      false,
-      true
-    )
-
-  );
-
-  pagination.appendChild(
-
-    createPageButton(
-      "»",
-      Math.min(totalPages, currentPage + PAGE_JUMP),
-      text("jumpForward"),
-      currentPage === totalPages,
-      false,
-      true
-    )
-
-  );
-
-  pageInformation.textContent = text(
-    "page",
-    {
-      page: currentPage,
-      total: totalPages
-    }
-  );
-
-  gotoForm.hidden =
-    totalPages <= VISIBLE_PAGE_NUMBERS;
-
-  gotoPage.max = String(totalPages);
+button.setAttribute("aria-label",accessibleLabel);
+button.title=accessibleLabel;
+button.disabled=disabled;
+button.addEventListener("click",()=>changePage(destination));
+return button;
 }
 
-function changePage(page) {
+function renderPagination(){
+const totalPages=getTotalPages();
+pagination.replaceChildren();
+gotoError.hidden=true;
 
-  if (
-    !Number.isInteger(page) ||
-    page < 1 ||
-    page > getTotalPages() ||
-    page === currentPage
-  ) {
-    return;
-  }
+paginationContainer.hidden=entriesState!=="ready"||totalPages<=1;
+if(paginationContainer.hidden)return;
 
-  currentPage = page;
+currentPage=Math.max(1,Math.min(currentPage,totalPages));
 
-  gotoError.hidden = true;
+const visibleCount=Math.min(VISIBLE_PAGE_NUMBERS,totalPages);
+const start=Math.max(1,Math.min(currentPage-Math.floor(visibleCount/2),totalPages-visibleCount+1));
+const end=start+visibleCount-1;
 
-  renderEntries();
-  renderPagination();
+pagination.appendChild(createPageButton("«",Math.max(1,currentPage-PAGE_JUMP),text("jumpBack"),currentPage===1,false,true));
+pagination.appendChild(createPageButton("‹",Math.max(1,currentPage-1),text("previous"),currentPage===1,false,true));
 
-  $("entriesHeading").scrollIntoView({
-    behavior: "auto",
-    block: "start"
-  });
+for(let page=start;page<=end;page++){
+pagination.appendChild(createPageButton(String(page),page,text("selectPage",{page:page}),false,page===currentPage,false));
 }
 
-gotoForm.addEventListener("submit", event => {
+pagination.appendChild(createPageButton("›",Math.min(totalPages,currentPage+1),text("next"),currentPage===totalPages,false,true));
+pagination.appendChild(createPageButton("»",Math.min(totalPages,currentPage+PAGE_JUMP),text("jumpForward"),currentPage===totalPages,false,true));
 
-  event.preventDefault();
+pageInformation.textContent=text("page",{page:currentPage,total:totalPages});
+gotoForm.hidden=totalPages<=VISIBLE_PAGE_NUMBERS;
+gotoPage.max=String(totalPages);
+}
 
-  const page = Number(gotoPage.value);
-  const totalPages = getTotalPages();
+function changePage(page){
+if(!Number.isInteger(page)||page<1||page>getTotalPages()||page===currentPage)return;
+currentPage=page;
+gotoError.hidden=true;
+renderEntries();
+renderPagination();
+$("entriesHeading").scrollIntoView({behavior:"auto",block:"start"});
+}
 
-  if (
-    !Number.isInteger(page) ||
-    page < 1 ||
-    page > totalPages
-  ) {
+gotoForm.addEventListener("submit",event=>{
+event.preventDefault();
+const page=Number(gotoPage.value);
+const totalPages=getTotalPages();
 
-    gotoError.textContent = text(
-      "invalidPage",
-      { total: totalPages }
-    );
+if(!Number.isInteger(page)||page<1||page>totalPages){
+gotoError.textContent=text("invalidPage",{total:totalPages});
+gotoError.hidden=false;
+return;
+}
 
-    gotoError.hidden = false;
-
-    return;
-  }
-
-  gotoPage.value = "";
-
-  gotoError.hidden = true;
-
-  changePage(page);
+gotoPage.value="";
+gotoError.hidden=true;
+changePage(page);
 });
 
 /* INITIALISIERUNG */
 
 setLanguage(currentLanguage);
-
 updateFromHash();
 
 })();
-
 </script>
 
 </body>
