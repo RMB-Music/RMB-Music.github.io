@@ -13,7 +13,9 @@
 
   <style>
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     body {
       margin: 0;
@@ -26,11 +28,13 @@
       display: none !important;
     }
 
-    /* BANNER */
+    /* ====================================
+       BANNER
+    ==================================== */
 
     .banner {
       width: 100%;
-      background: #fff;
+      background: #ffffff;
     }
 
     .banner img {
@@ -39,7 +43,9 @@
       height: auto;
     }
 
-    /* NAVIGATION */
+    /* ====================================
+       HAUPTNAVIGATION
+    ==================================== */
 
     nav {
       display: flex;
@@ -69,7 +75,7 @@
 
     nav a:hover,
     nav a:focus-visible {
-      color: #fff;
+      color: #ffffff;
     }
 
     /* SILBERWEISSER LICHTSCHEIN */
@@ -78,12 +84,14 @@
     .contact-toggle.active {
       color: #ffffff;
       text-shadow:
-        0 0 5px rgba(255,255,255,0.95),
-        0 0 10px rgba(220,235,255,0.80),
-        0 0 18px rgba(190,215,245,0.55);
+        0 0 5px rgba(255,255,255,.95),
+        0 0 10px rgba(220,235,255,.80),
+        0 0 18px rgba(190,215,245,.55);
     }
 
-    /* CONTACT UNTERMENUE */
+    /* ====================================
+       CONTACT UNTERMENUE
+    ==================================== */
 
     .contact-menu {
       position: relative;
@@ -151,25 +159,19 @@
     }
 
     .contact-submenu a:hover,
-    .contact-submenu a:focus-visible {
+    .contact-submenu a:focus-visible,
+    .contact-submenu a.active {
       color: #ffffff;
       background: #344255;
       text-shadow:
-        0 0 5px rgba(255,255,255,0.95),
-        0 0 10px rgba(220,235,255,0.80),
-        0 0 18px rgba(190,215,245,0.55);
+        0 0 5px rgba(255,255,255,.95),
+        0 0 10px rgba(220,235,255,.80),
+        0 0 18px rgba(190,215,245,.55);
     }
 
-    .contact-submenu a.active {
-      color: #ffffff;
-      background: #303b49;
-      text-shadow:
-        0 0 5px rgba(255,255,255,0.95),
-        0 0 10px rgba(220,235,255,0.80),
-        0 0 18px rgba(190,215,245,0.55);
-    }
-
-    /* SEITENINHALT */
+    /* ====================================
+       SEITENINHALT
+    ==================================== */
 
     main {
       width: min(100%, 950px);
@@ -206,7 +208,9 @@
       line-height: 1.6;
     }
 
-    /* KONTAKT-KACHELN */
+    /* ====================================
+       KONTAKT-KACHELN
+    ==================================== */
 
     .tile {
       display: flex;
@@ -255,15 +259,11 @@
       overflow-wrap: anywhere;
     }
 
-    /* SOCIAL MEDIA */
-
     .social-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 12px;
     }
-
-    /* MUSIKPLATTFORMEN */
 
     .platform-grid {
       display: grid;
@@ -276,8 +276,6 @@
       text-align: center;
       min-height: 70px;
     }
-
-    /* DISTROKID HYPERFOLLOW */
 
     .hyperfollow {
       background: #344255;
@@ -327,9 +325,9 @@
     .language-button.active {
       color: #ffffff;
       text-shadow:
-        0 0 5px rgba(255,255,255,0.95),
-        0 0 10px rgba(220,235,255,0.80),
-        0 0 18px rgba(190,215,245,0.55);
+        0 0 5px rgba(255,255,255,.95),
+        0 0 10px rgba(220,235,255,.80),
+        0 0 18px rgba(190,215,245,.55);
     }
 
     .language-divider {
@@ -338,7 +336,7 @@
     }
 
     /* ====================================
-       R.M.B. GUESTBOOK
+       GAESTEBUCH FORMULAR
     ==================================== */
 
     .guestbook-container {
@@ -400,7 +398,7 @@
       resize: vertical;
     }
 
-    /* ZEICHENZAEHLER - MAXIMAL 250 */
+    /* MAXIMAL 250 ZEICHEN */
 
     .character-count {
       margin-top: -5px;
@@ -462,10 +460,19 @@
       line-height: 2;
     }
 
-    /* GAESTEBUCHEINTRAEGE */
+    /* ====================================
+       GAESTEBUCHEINTRAEGE
+    ==================================== */
 
     .guestbook-entries {
       margin-top: 35px;
+    }
+
+    .entries-count {
+      color: #aebfd2;
+      font-size: 10px;
+      line-height: 1.8;
+      margin-bottom: 17px;
     }
 
     .guestbook-empty {
@@ -533,7 +540,7 @@
     }
 
     /* ====================================
-       VORBEREITETE UEBERSETZUNGSFUNKTION
+       EINZELNE KOMMENTARE UEBERSETZEN
     ==================================== */
 
     .translate-button {
@@ -549,7 +556,8 @@
       text-align: left;
     }
 
-    .translate-button:hover {
+    .translate-button:hover,
+    .translate-button:focus-visible {
       color: #ffffff;
       text-shadow:
         0 0 5px rgba(255,255,255,.8);
@@ -570,6 +578,13 @@
       line-height: 2;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
+    }
+
+    .translation-note {
+      display: block;
+      color: #aebfd2;
+      font-size: 9px;
+      margin-bottom: 8px;
     }
 
     /* ANTWORT VON R.M.B. */
@@ -598,9 +613,168 @@
       color: #d2deeb;
       font-size: 11px;
       line-height: 2;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
     }
 
-    /* FUSSZEILE */
+    /* ====================================
+       PAGINATION - SEITENNAVIGATION
+
+       10 KOMMENTARE PRO SEITE
+       5 SICHTBARE SEITENZAHLEN
+
+       << 10 SEITEN ZURUECK
+       <   1 SEITE ZURUECK
+       >   1 SEITE VOR
+       >> 10 SEITEN VOR
+    ==================================== */
+
+    .pagination-container {
+      margin-top: 30px;
+      padding: 23px 10px;
+      border-top: 1px solid #48515f;
+      border-bottom: 1px solid #364252;
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .page-button {
+      min-width: 38px;
+      height: 38px;
+      padding: 0 8px;
+      background: #1c2530;
+      border: 1px solid #48515f;
+      border-radius: 5px;
+      color: #cbd2dd;
+      font-family: 'Michroma', sans-serif;
+      font-size: 11px;
+      cursor: pointer;
+      transition:
+        background .2s ease,
+        color .2s ease,
+        border-color .2s ease,
+        text-shadow .2s ease,
+        box-shadow .2s ease;
+    }
+
+    .page-button:hover:not(:disabled),
+    .page-button:focus-visible {
+      background: #344255;
+      color: #ffffff;
+      text-shadow:
+        0 0 5px rgba(255,255,255,.95),
+        0 0 10px rgba(220,235,255,.80);
+    }
+
+    /* AKTIVE SEITENZAHL */
+
+    .page-button.active {
+      background: #344255;
+      color: #ffffff;
+      border-color: #d4e4ff;
+      text-shadow:
+        0 0 5px rgba(255,255,255,.95),
+        0 0 10px rgba(220,235,255,.80),
+        0 0 18px rgba(190,215,245,.55);
+      box-shadow:
+        0 0 7px rgba(200,225,255,.3);
+    }
+
+    .page-button:disabled {
+      opacity: .3;
+      cursor: default;
+    }
+
+    .page-arrow {
+      font-family: Arial, sans-serif;
+      font-size: 23px;
+      line-height: 1;
+    }
+
+    .page-information {
+      text-align: center;
+      color: #aebfd2;
+      font-size: 10px;
+      line-height: 1.8;
+      margin: 18px 0 0;
+    }
+
+    /* ====================================
+       GO TO - DIREKTER SEITENSPRUNG
+    ==================================== */
+
+    .goto-form {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .goto-form label {
+      color: #cbd2dd;
+      font-size: 10px;
+    }
+
+    .goto-input {
+      width: 85px;
+      height: 38px;
+      padding: 5px 8px;
+      background: #121820;
+      color: #ffffff;
+      border: 1px solid #48515f;
+      border-radius: 5px;
+      text-align: center;
+      font-family: 'Michroma', sans-serif;
+      font-size: 12px;
+    }
+
+    .goto-input:focus {
+      outline: none;
+      border-color: #d4e4ff;
+      box-shadow:
+        0 0 7px rgba(200,225,255,.3);
+    }
+
+    .goto-button {
+      height: 38px;
+      padding: 0 14px;
+      background: #252e3b;
+      color: #cbd2dd;
+      border: 1px solid #48515f;
+      border-radius: 5px;
+      font-family: 'Michroma', sans-serif;
+      font-size: 10px;
+      cursor: pointer;
+    }
+
+    .goto-button:hover,
+    .goto-button:focus-visible {
+      color: #ffffff;
+      background: #344255;
+      text-shadow:
+        0 0 5px rgba(255,255,255,.95),
+        0 0 10px rgba(220,235,255,.80);
+    }
+
+    .goto-error {
+      margin: 12px 0 0;
+      text-align: center;
+      color: #ffcc75;
+      font-size: 10px;
+      line-height: 1.9;
+    }
+
+    /* ====================================
+       FUSSZEILE
+    ==================================== */
 
     footer {
       margin-top: 25px;
@@ -618,7 +792,9 @@
       outline-offset: 3px;
     }
 
-    /* SMARTPHONE */
+    /* ====================================
+       SMARTPHONE
+    ==================================== */
 
     @media (max-width: 650px) {
 
@@ -683,21 +859,36 @@
       .language-switch {
         margin-bottom: 18px;
       }
+
+      .pagination {
+        gap: 4px;
+      }
+
+      .page-button {
+        min-width: 27px;
+        height: 34px;
+        padding: 0 5px;
+        font-size: 9px;
+      }
+
+      .page-arrow {
+        font-size: 18px;
+      }
+
+      .goto-input {
+        font-size: 16px;
+      }
+
     }
 
     @media (prefers-reduced-motion: reduce) {
 
-      .tile,
-      nav a,
-      .contact-toggle,
-      .menu-chevron,
-      .contact-submenu a,
-      .guestbook-submit,
-      .guestbook-form input,
-      .guestbook-form textarea,
-      .language-button {
-        transition: none;
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
       }
+
     }
 
   </style>
@@ -732,8 +923,6 @@
     <a href="upcoming.html">UPCOMING</a>
 
     <a href="about.html">ABOUT</a>
-
-    <!-- CONTACT MIT UNTERMENUE -->
 
     <div class="contact-menu" id="contactMenu">
 
@@ -779,7 +968,7 @@
   <main>
 
     <!-- ====================================
-         BEREICH SOCIAL MEDIA
+         SOCIAL MEDIA
     ==================================== -->
 
     <div id="socialMediaPanel">
@@ -996,8 +1185,6 @@
 
       </div>
 
-      <!-- GAESTEBUCH UEBERSCHRIFT -->
-
       <div class="heading">
 
         <h1>R.M.B. GUESTBOOK</h1>
@@ -1111,7 +1298,9 @@
 
       </section>
 
-      <!-- GAESTEBUCHEINTRAEGE -->
+      <!-- ====================================
+           GAESTEBUCHEINTRAEGE
+      ==================================== -->
 
       <section
         class="guestbook-entries"
@@ -1125,11 +1314,15 @@
 
         </h2>
 
+        <div
+          class="entries-count"
+          id="entriesCount"
+        ></div>
+
         <div id="guestbookEntries">
 
           <div
             class="guestbook-empty"
-            id="guestbookEmpty"
             data-i18n="empty"
           >
 
@@ -1137,6 +1330,67 @@
             Gästebucheinträge vorhanden.
 
           </div>
+
+        </div>
+
+        <!-- SEITENNAVIGATION -->
+
+        <div
+          class="pagination-container"
+          id="paginationContainer"
+          hidden
+        >
+
+          <div
+            class="pagination"
+            id="pagination"
+          ></div>
+
+          <p
+            class="page-information"
+            id="pageInformation"
+          ></p>
+
+          <!-- GO TO -->
+
+          <form
+            class="goto-form"
+            id="gotoForm"
+            hidden
+          >
+
+            <label
+              for="gotoPage"
+              data-i18n="gotoLabel"
+            >
+              Gehe zu Seite:
+            </label>
+
+            <input
+              class="goto-input"
+              id="gotoPage"
+              type="number"
+              inputmode="numeric"
+              min="1"
+              step="1"
+              required
+            >
+
+            <button
+              class="goto-button"
+              type="submit"
+            >
+              GO
+            </button>
+
+          </form>
+
+          <p
+            class="goto-error"
+            id="gotoError"
+            role="status"
+            hidden
+          ></p>
 
         </div>
 
@@ -1157,6 +1411,50 @@
     (function () {
 
       "use strict";
+
+      /* ====================================
+         GRUNDEINSTELLUNGEN
+      ==================================== */
+
+      const MAX_COMMENT_LENGTH = 250;
+
+      const COMMENTS_PER_PAGE = 10;
+
+      const VISIBLE_PAGE_NUMBERS = 5;
+
+      const PAGE_JUMP = 10;
+
+      /*
+        SERVER-ANBINDUNG:
+
+        Erst nach Einrichtung der geschuetzten
+        Server-Schnittstellen aktivieren.
+
+        Keine Zugangsdaten oder API-Schluessel
+        direkt in dieser HTML-Datei speichern.
+      */
+
+      const API = {
+
+        entries: "",
+
+        submit: "",
+
+        translate: ""
+
+      };
+
+      let currentLanguage = "de";
+
+      let currentPage = 1;
+
+      let totalEntries = 0;
+
+      let currentEntries = [];
+
+      let statusKey = null;
+
+      let loadRequestId = 0;
 
       /* ====================================
          CONTACT UNTERMENUE
@@ -1182,6 +1480,300 @@
 
       const guestbookPanel =
         document.getElementById("guestbookPanel");
+
+      /* GAESTEBUCH ELEMENTE */
+
+      const guestbookForm =
+        document.getElementById("guestbookForm");
+
+      const guestName =
+        document.getElementById("guestName");
+
+      const guestComment =
+        document.getElementById("guestComment");
+
+      const characterCount =
+        document.getElementById("characterCount");
+
+      const guestbookStatus =
+        document.getElementById("guestbookStatus");
+
+      const guestbookEntries =
+        document.getElementById("guestbookEntries");
+
+      const entriesCount =
+        document.getElementById("entriesCount");
+
+      const paginationContainer =
+        document.getElementById("paginationContainer");
+
+      const pagination =
+        document.getElementById("pagination");
+
+      const pageInformation =
+        document.getElementById("pageInformation");
+
+      const gotoForm =
+        document.getElementById("gotoForm");
+
+      const gotoPage =
+        document.getElementById("gotoPage");
+
+      const gotoError =
+        document.getElementById("gotoError");
+
+      const languageDE =
+        document.getElementById("languageDE");
+
+      const languageEN =
+        document.getElementById("languageEN");
+
+      /* ====================================
+         SPRACHDATEI DEUTSCH / ENGLISCH
+      ==================================== */
+
+      const translations = {
+
+        de: {
+
+          subtitle:
+            "Deine Gedanken. Deine Ideen. Deine Rückmeldungen.",
+
+          heading:
+            "Hinterlasse einen Kommentar",
+
+          description:
+            "Ob Feedback, Musikwünsche, Vorschläge oder einfach ein paar persönliche Worte – hier ist Platz dafür.",
+
+          nameLabel:
+            "Name, Künstlername oder Pseudonym",
+
+          namePlaceholder:
+            "Dein Name",
+
+          commentLabel:
+            "Dein Kommentar",
+
+          commentPlaceholder:
+            "Was möchtest du R.M.B. mitteilen?",
+
+          submit:
+            "KOMMENTAR ABSENDEN",
+
+          registration:
+            "Keine Registrierung erforderlich.",
+
+          testNote:
+            "Testbetrieb – öffentliche Einträge sind noch nicht verfügbar.",
+
+          entriesHeading:
+            "Gästebucheinträge",
+
+          empty:
+            "Es sind noch keine öffentlichen Gästebucheinträge vorhanden.",
+
+          translate:
+            "Übersetzen",
+
+          showOriginal:
+            "Original anzeigen",
+
+          translated:
+            "Maschinelle Übersetzung",
+
+          translating:
+            "Wird übersetzt …",
+
+          translationUnavailable:
+            "Die Übersetzungsfunktion ist momentan nicht verfügbar.",
+
+          translationError:
+            "Die Übersetzung konnte nicht geladen werden.",
+
+          artist:
+            "Künstler",
+
+          required:
+            "Bitte gib einen Namen und einen Kommentar ein.",
+
+          tooLong:
+            "Dein Kommentar darf maximal 250 Zeichen enthalten.",
+
+          testSuccess:
+            "Das Gästebuch befindet sich noch im Testbetrieb. Dein Kommentar wurde nicht gespeichert oder veröffentlicht.",
+
+          submitSuccess:
+            "Vielen Dank! Dein Kommentar wurde übermittelt.",
+
+          submitError:
+            "Dein Kommentar konnte nicht übermittelt werden. Bitte versuche es später erneut.",
+
+          loadError:
+            "Die Gästebucheinträge sind momentan nicht verfügbar.",
+
+          loading:
+            "Gästebucheinträge werden geladen …",
+
+          count:
+            "{total} Gästebucheinträge insgesamt",
+
+          page:
+            "Seite {page} von {total}",
+
+          gotoLabel:
+            "Gehe zu Seite:",
+
+          invalidPage:
+            "Bitte gib eine Seitenzahl zwischen 1 und {total} ein.",
+
+          previous:
+            "Eine Seite zurück",
+
+          next:
+            "Eine Seite vor",
+
+          jumpBack:
+            "10 Seiten zurück",
+
+          jumpForward:
+            "10 Seiten vor",
+
+          selectPage:
+            "Seite {page} öffnen"
+
+        },
+
+        en: {
+
+          subtitle:
+            "Your thoughts. Your ideas. Your feedback.",
+
+          heading:
+            "Leave a comment",
+
+          description:
+            "Feedback, music requests, suggestions or just a few personal words – this is the place for them.",
+
+          nameLabel:
+            "Name, artist name or pseudonym",
+
+          namePlaceholder:
+            "Your name",
+
+          commentLabel:
+            "Your comment",
+
+          commentPlaceholder:
+            "What would you like to tell R.M.B.?",
+
+          submit:
+            "SUBMIT COMMENT",
+
+          registration:
+            "No registration required.",
+
+          testNote:
+            "Test mode – public entries are not available yet.",
+
+          entriesHeading:
+            "Guestbook entries",
+
+          empty:
+            "There are no public guestbook entries yet.",
+
+          translate:
+            "Translate",
+
+          showOriginal:
+            "Show original",
+
+          translated:
+            "Machine translation",
+
+          translating:
+            "Translating …",
+
+          translationUnavailable:
+            "The translation feature is currently unavailable.",
+
+          translationError:
+            "The translation could not be loaded.",
+
+          artist:
+            "Artist",
+
+          required:
+            "Please enter your name and a comment.",
+
+          tooLong:
+            "Your comment must not exceed 250 characters.",
+
+          testSuccess:
+            "The guestbook is currently in test mode. Your comment has not been saved or published.",
+
+          submitSuccess:
+            "Thank you! Your comment has been submitted.",
+
+          submitError:
+            "Your comment could not be submitted. Please try again later.",
+
+          loadError:
+            "Guestbook entries are currently unavailable.",
+
+          loading:
+            "Loading guestbook entries …",
+
+          count:
+            "{total} guestbook entries in total",
+
+          page:
+            "Page {page} of {total}",
+
+          gotoLabel:
+            "Go to page:",
+
+          invalidPage:
+            "Please enter a page number between 1 and {total}.",
+
+          previous:
+            "Previous page",
+
+          next:
+            "Next page",
+
+          jumpBack:
+            "Go back 10 pages",
+
+          jumpForward:
+            "Go forward 10 pages",
+
+          selectPage:
+            "Open page {page}"
+
+        }
+
+      };
+
+      function text(key, values = {}) {
+
+        let result =
+          translations[currentLanguage][key] || key;
+
+        Object.keys(values).forEach(function (name) {
+
+          result = result.replace(
+            "{" + name + "}",
+            String(values[name])
+          );
+
+        });
+
+        return result;
+      }
+
+      /* ====================================
+         UNTERMENUE STEUERUNG
+      ==================================== */
 
       function openMenu() {
 
@@ -1237,6 +1829,8 @@
           document.title =
             "Guestbook | R.M.B.";
 
+          loadEntries(currentPage);
+
         } else {
 
           socialMediaLink.setAttribute(
@@ -1254,25 +1848,18 @@
 
       function updateFromHash() {
 
-        if (
+        showPanel(
           window.location.hash === "#guestbook"
-        ) {
-
-          showPanel("guestbook");
-
-        } else {
-
-          showPanel("social-media");
-        }
+            ? "guestbook"
+            : "social-media"
+        );
       }
 
       contactToggle.addEventListener(
         "click",
         function () {
 
-          if (
-            contactMenu.classList.contains("open")
-          ) {
+          if (contactMenu.classList.contains("open")) {
 
             closeMenu();
 
@@ -1285,7 +1872,15 @@
 
       socialMediaLink.addEventListener(
         "click",
-        function () {
+        function (event) {
+
+          event.preventDefault();
+
+          if (location.hash !== "#social-media") {
+
+            history.pushState(null, "", "#social-media");
+
+          }
 
           showPanel("social-media");
 
@@ -1297,7 +1892,15 @@
 
       guestbookLink.addEventListener(
         "click",
-        function () {
+        function (event) {
+
+          event.preventDefault();
+
+          if (location.hash !== "#guestbook") {
+
+            history.pushState(null, "", "#guestbook");
+
+          }
 
           showPanel("guestbook");
 
@@ -1311,9 +1914,7 @@
         "click",
         function (event) {
 
-          if (
-            !contactMenu.contains(event.target)
-          ) {
+          if (!contactMenu.contains(event.target)) {
 
             closeMenu();
           }
@@ -1341,185 +1942,22 @@
         updateFromHash
       );
 
-      updateFromHash();
-
-      /* ====================================
-         GAESTEBUCH ELEMENTE
-      ==================================== */
-
-      const guestbookForm =
-        document.getElementById("guestbookForm");
-
-      const guestName =
-        document.getElementById("guestName");
-
-      const guestComment =
-        document.getElementById("guestComment");
-
-      const characterCount =
-        document.getElementById("characterCount");
-
-      const guestbookStatus =
-        document.getElementById("guestbookStatus");
-
-      const languageDE =
-        document.getElementById("languageDE");
-
-      const languageEN =
-        document.getElementById("languageEN");
-
-      const MAX_COMMENT_LENGTH = 250;
-
-      let currentLanguage = "de";
-
-      let statusKey = null;
-
-      /* ====================================
-         SPRACHDATEI DEUTSCH / ENGLISCH
-
-         NUR BEDIENELEMENTE WERDEN UEBERSETZT.
-         KOMMENTARE UND EINGABEN BLEIBEN
-         IN IHRER ORIGINALSPRACHE.
-      ==================================== */
-
-      const translations = {
-
-        de: {
-
-          subtitle:
-            "Deine Gedanken. Deine Ideen. Deine Rückmeldungen.",
-
-          heading:
-            "Hinterlasse einen Kommentar",
-
-          description:
-            "Ob Feedback, Musikwünsche, Vorschläge oder einfach ein paar persönliche Worte – hier ist Platz dafür.",
-
-          nameLabel:
-            "Name, Künstlername oder Pseudonym",
-
-          namePlaceholder:
-            "Dein Name",
-
-          commentLabel:
-            "Dein Kommentar",
-
-          commentPlaceholder:
-            "Was möchtest du R.M.B. mitteilen?",
-
-          submit:
-            "KOMMENTAR ABSENDEN",
-
-          registration:
-            "Keine Registrierung erforderlich.",
-
-          testNote:
-            "Testbetrieb – öffentliche Einträge sind noch nicht verfügbar.",
-
-          entriesHeading:
-            "Gästebucheinträge",
-
-          empty:
-            "Es sind noch keine öffentlichen Gästebucheinträge vorhanden.",
-
-          translate:
-            "Übersetzen",
-
-          showOriginal:
-            "Original anzeigen",
-
-          translated:
-            "Maschinelle Übersetzung",
-
-          translationUnavailable:
-            "Die Übersetzungsfunktion ist noch nicht verfügbar.",
-
-          artist:
-            "Künstler",
-
-          required:
-            "Bitte gib einen Namen und einen Kommentar ein.",
-
-          tooLong:
-            "Dein Kommentar darf maximal 250 Zeichen enthalten.",
-
-          testSuccess:
-            "Das Formular funktioniert. Das Gästebuch befindet sich noch im Testbetrieb. Dein Kommentar wurde nicht gespeichert oder veröffentlicht."
-
-        },
-
-        en: {
-
-          subtitle:
-            "Your thoughts. Your ideas. Your feedback.",
-
-          heading:
-            "Leave a comment",
-
-          description:
-            "Feedback, music requests, suggestions or just a few personal words – this is the place for them.",
-
-          nameLabel:
-            "Name, artist name or pseudonym",
-
-          namePlaceholder:
-            "Your name",
-
-          commentLabel:
-            "Your comment",
-
-          commentPlaceholder:
-            "What would you like to tell R.M.B.?",
-
-          submit:
-            "SUBMIT COMMENT",
-
-          registration:
-            "No registration required.",
-
-          testNote:
-            "Test mode – public entries are not available yet.",
-
-          entriesHeading:
-            "Guestbook entries",
-
-          empty:
-            "There are no public guestbook entries yet.",
-
-          translate:
-            "Translate",
-
-          showOriginal:
-            "Show original",
-
-          translated:
-            "Machine translation",
-
-          translationUnavailable:
-            "The translation feature is not available yet.",
-
-          artist:
-            "Artist",
-
-          required:
-            "Please enter your name and a comment.",
-
-          tooLong:
-            "Your comment must not exceed 250 characters.",
-
-          testSuccess:
-            "The form is working. The guestbook is currently in test mode. Your comment has not been saved or published."
-
-        }
-      };
+      window.addEventListener(
+        "popstate",
+        updateFromHash
+      );
 
       /* ====================================
          SPRACHE UMSCHALTEN
+
+         ORIGINALKOMMENTARE UND EINGABEN
+         BLEIBEN UNVERAENDERT.
       ==================================== */
 
       function setLanguage(language) {
 
         if (!translations[language]) {
+
           language = "de";
         }
 
@@ -1527,35 +1965,22 @@
 
         guestbookPanel.lang = language;
 
-        const dictionary =
-          translations[language];
-
         guestbookPanel.querySelectorAll(
           "[data-i18n]"
         ).forEach(function (element) {
 
-          const key =
-            element.dataset.i18n;
+          element.textContent =
+            text(element.dataset.i18n);
 
-          if (dictionary[key]) {
-
-            element.textContent =
-              dictionary[key];
-          }
         });
 
         guestbookPanel.querySelectorAll(
           "[data-i18n-placeholder]"
         ).forEach(function (element) {
 
-          const key =
-            element.dataset.i18nPlaceholder;
+          element.placeholder =
+            text(element.dataset.i18nPlaceholder);
 
-          if (dictionary[key]) {
-
-            element.placeholder =
-              dictionary[key];
-          }
         });
 
         languageDE.classList.toggle(
@@ -1579,8 +2004,10 @@
         if (statusKey) {
 
           guestbookStatus.textContent =
-            dictionary[statusKey];
+            text(statusKey);
         }
+
+        gotoError.hidden = true;
 
         try {
 
@@ -1593,6 +2020,10 @@
 
           // Sprachspeicherung optional.
         }
+
+        renderEntries();
+
+        renderPagination();
       }
 
       languageDE.addEventListener(
@@ -1625,8 +2056,7 @@
           savedLanguage === "en"
         ) {
 
-          currentLanguage =
-            savedLanguage;
+          currentLanguage = savedLanguage;
 
         } else {
 
@@ -1643,11 +2073,8 @@
         currentLanguage = "de";
       }
 
-      setLanguage(currentLanguage);
-
       /* ====================================
          LIVE-ZEICHENZAEHLER
-         MAXIMAL 250 ZEICHEN
       ==================================== */
 
       function updateCharacterCount() {
@@ -1678,18 +2105,18 @@
         statusKey = key;
 
         guestbookStatus.textContent =
-          translations[currentLanguage][key];
+          text(key);
 
         guestbookStatus.hidden = false;
       }
 
       /* ====================================
-         KOMMENTAR ABSENDEN - TESTBETRIEB
+         KOMMENTAR ABSENDEN
       ==================================== */
 
       guestbookForm.addEventListener(
         "submit",
-        function (event) {
+        async function (event) {
 
           event.preventDefault();
 
@@ -1716,76 +2143,1005 @@
             return;
           }
 
-          /*
-            SPAETERE SERVER-ANBINDUNG:
+          /* TESTBETRIEB */
 
-            Kommentare werden an den Server
-            uebermittelt und dort gespeichert.
+          if (!API.submit) {
 
-            Die serverseitige Pruefung muss
-            ebenfalls maximal 250 Zeichen
-            erzwingen.
+            showStatus("testSuccess");
 
-            Bis dahin erfolgt keine oeffentliche
-            Speicherung oder Veroeffentlichung.
-          */
+            return;
+          }
 
-          showStatus("testSuccess");
+          /* SPAETERE SERVER-ANBINDUNG */
 
+          const submitButton =
+            guestbookForm.querySelector(
+              'button[type="submit"]'
+            );
+
+          submitButton.disabled = true;
+
+          try {
+
+            const response = await fetch(
+
+              API.submit,
+
+              {
+
+                method: "POST",
+
+                headers: {
+                  "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                  name: name,
+
+                  comment: comment
+
+                })
+
+              }
+
+            );
+
+            if (!response.ok) {
+
+              throw new Error("Submit failed");
+            }
+
+            guestbookForm.reset();
+
+            updateCharacterCount();
+
+            showStatus("submitSuccess");
+
+            await loadEntries(1);
+
+          } catch (error) {
+
+            showStatus("submitError");
+
+          } finally {
+
+            submitButton.disabled = false;
+          }
         }
       );
 
       /* ====================================
-         UEBERSETZUNG - VORBEREITUNG
-
-         Die Originalkommentare bleiben
-         unveraendert gespeichert.
-
-         Spaeter kann eine serverseitige
-         Uebersetzungsschnittstelle angebunden
-         werden.
-
-         Keine API-Schluessel im HTML ablegen.
+         SEITENANZAHL BERECHNEN
       ==================================== */
 
-      const translationAvailable = false;
+      function getTotalPages() {
 
-      const guestbookEntries =
-        document.getElementById("guestbookEntries");
+        return Math.max(
 
-      guestbookEntries.addEventListener(
-        "click",
+          1,
+
+          Math.ceil(
+            totalEntries / COMMENTS_PER_PAGE
+          )
+
+        );
+      }
+
+      /* ====================================
+         KOMMENTARE LADEN
+
+         SERVER LIEFERT SPAETER NUR DIE
+         10 KOMMENTARE DER AKTUELLEN SEITE.
+
+         ERWARTETES DATENFORMAT:
+
+         {
+           "total": 123,
+           "entries": [
+             {
+               "id": 1,
+               "name": "...",
+               "comment": "...",
+               "createdAt": "...",
+               "reply": "..."
+             }
+           ]
+         }
+
+         NEUESTE EINTRAEGE ZUERST.
+      ==================================== */
+
+      async function loadEntries(page) {
+
+        const requestedPage =
+          Math.max(
+            1,
+            Math.min(
+              getTotalPages(),
+              page
+            )
+          );
+
+        currentPage = requestedPage;
+
+        const requestId = ++loadRequestId;
+
+        if (!API.entries) {
+
+          currentEntries = [];
+
+          totalEntries = 0;
+
+          currentPage = 1;
+
+          renderEntries();
+
+          renderPagination();
+
+          return;
+        }
+
+        showEntriesMessage("loading");
+
+        try {
+
+          const url = new URL(
+            API.entries,
+            window.location.href
+          );
+
+          url.searchParams.set(
+            "page",
+            String(requestedPage)
+          );
+
+          url.searchParams.set(
+            "limit",
+            String(COMMENTS_PER_PAGE)
+          );
+
+          const response = await fetch(
+
+            url,
+
+            { cache: "no-store" }
+
+          );
+
+          if (!response.ok) {
+
+            throw new Error("Loading failed");
+          }
+
+          const data = await response.json();
+
+          if (requestId !== loadRequestId) {
+
+            return;
+          }
+
+          if (
+            !Array.isArray(data.entries) ||
+            !Number.isInteger(data.total) ||
+            data.total < 0
+          ) {
+
+            throw new Error("Invalid response");
+          }
+
+          totalEntries = data.total;
+
+          currentEntries =
+            data.entries.slice(
+              0,
+              COMMENTS_PER_PAGE
+            );
+
+          if (currentPage > getTotalPages()) {
+
+            await loadEntries(getTotalPages());
+
+            return;
+          }
+
+          renderEntries();
+
+          renderPagination();
+
+        } catch (error) {
+
+          if (requestId !== loadRequestId) {
+
+            return;
+          }
+
+          currentEntries = [];
+
+          showEntriesMessage("loadError");
+
+          paginationContainer.hidden = true;
+        }
+      }
+
+      function showEntriesMessage(key) {
+
+        guestbookEntries.replaceChildren();
+
+        const message =
+          document.createElement("div");
+
+        message.className =
+          "guestbook-empty";
+
+        message.dataset.i18n = key;
+
+        message.textContent =
+          text(key);
+
+        guestbookEntries.appendChild(message);
+      }
+
+      /* ====================================
+         EINZELNE KOMMENTARE DARSTELLEN
+
+         TEXTCONTENT VERHINDERT DIE
+         AUSFUEHRUNG FREMDER HTML-CODES.
+      ==================================== */
+
+      function renderEntries() {
+
+        guestbookEntries.replaceChildren();
+
+        entriesCount.textContent =
+          text("count", {
+
+            total: totalEntries
+
+          });
+
+        if (!currentEntries.length) {
+
+          showEntriesMessage("empty");
+
+          return;
+        }
+
+        currentEntries.forEach(function (entry) {
+
+          const article =
+            document.createElement("article");
+
+          article.className =
+            "guestbook-entry";
+
+          const header =
+            document.createElement("div");
+
+          header.className =
+            "entry-header";
+
+          const avatar =
+            document.createElement("div");
+
+          avatar.className =
+            "entry-avatar";
+
+          avatar.textContent =
+            String(entry.name || "?")
+              .charAt(0)
+              .toUpperCase();
+
+          avatar.setAttribute(
+            "aria-hidden", "true"
+          );
+
+          const details =
+            document.createElement("div");
+
+          const name =
+            document.createElement("div");
+
+          name.className =
+            "entry-name";
+
+          name.textContent =
+            String(entry.name || "");
+
+          const date =
+            document.createElement("time");
+
+          date.className =
+            "entry-date";
+
+          const created =
+            new Date(entry.createdAt);
+
+          if (!Number.isNaN(created.getTime())) {
+
+            date.dateTime =
+              created.toISOString();
+
+            date.textContent =
+              created.toLocaleString(
+
+                currentLanguage === "de"
+                  ? "de-DE"
+                  : "en-GB",
+
+                {
+
+                  dateStyle: "medium",
+
+                  timeStyle: "short"
+
+                }
+
+              );
+          }
+
+          details.append(name, date);
+
+          header.append(avatar, details);
+
+          article.appendChild(header);
+
+          const originalComment =
+            String(entry.comment || "");
+
+          appendTranslatableText(
+
+            article,
+
+            originalComment,
+
+            "entry-comment"
+
+          );
+
+          /* ANTWORT DES KUENSTLERS */
+
+          if (entry.reply) {
+
+            const reply =
+              document.createElement("div");
+
+            reply.className =
+              "artist-reply";
+
+            const artist =
+              document.createElement("span");
+
+            artist.className =
+              "artist-name";
+
+            artist.textContent =
+              "R.M.B. ◆";
+
+            const badge =
+              document.createElement("span");
+
+            badge.className =
+              "artist-badge";
+
+            badge.textContent =
+              text("artist");
+
+            reply.append(artist, badge);
+
+            appendTranslatableText(
+
+              reply,
+
+              String(entry.reply),
+
+              "entry-comment"
+
+            );
+
+            article.appendChild(reply);
+          }
+
+          guestbookEntries.appendChild(article);
+
+        });
+      }
+
+      /* ====================================
+         INDIVIDUELLE UEBERSETZUNG
+
+         JEDER KOMMENTAR HAT SEINEN
+         EIGENEN UEBERSETZUNGS-BUTTON.
+
+         DE = ZIELSPRACHE DEUTSCH
+         EN = ZIELSPRACHE ENGLISCH
+
+         ORIGINAL BLEIBT UNVERAENDERT.
+      ==================================== */
+
+      function appendTranslatableText(
+        container,
+        original,
+        className
+      ) {
+
+        const paragraph =
+          document.createElement("p");
+
+        paragraph.className =
+          className;
+
+        paragraph.textContent =
+          original;
+
+        const button =
+          document.createElement("button");
+
+        button.className =
+          "translate-button";
+
+        button.type = "button";
+
+        button.textContent =
+          text("translate");
+
+        button.setAttribute(
+          "aria-expanded", "false"
+        );
+
+        const translationBox =
+          document.createElement("div");
+
+        translationBox.className =
+          "translated-comment";
+
+        translationBox.hidden = true;
+
+        let translated = false;
+
+        let cachedTranslation = null;
+
+        const targetLanguage =
+          currentLanguage;
+
+        button.addEventListener(
+
+          "click",
+
+          async function () {
+
+            if (translated) {
+
+              paragraph.hidden = false;
+
+              translationBox.hidden = true;
+
+              button.textContent =
+                text("translate");
+
+              button.setAttribute(
+                "aria-expanded", "false"
+              );
+
+              translated = false;
+
+              return;
+            }
+
+            if (!API.translate) {
+
+              translationBox.textContent =
+                text("translationUnavailable");
+
+              translationBox.hidden = false;
+
+              return;
+            }
+
+            button.disabled = true;
+
+            button.textContent =
+              text("translating");
+
+            try {
+
+              if (!cachedTranslation) {
+
+                const response = await fetch(
+
+                  API.translate,
+
+                  {
+
+                    method: "POST",
+
+                    headers: {
+
+                      "Content-Type":
+                        "application/json"
+
+                    },
+
+                    body: JSON.stringify({
+
+                      text: original,
+
+                      source: "auto",
+
+                      target: targetLanguage
+
+                    })
+
+                  }
+
+                );
+
+                if (!response.ok) {
+
+                  throw new Error(
+                    "Translation failed"
+                  );
+                }
+
+                const data =
+                  await response.json();
+
+                if (
+                  typeof data.translatedText
+                    !== "string"
+                ) {
+
+                  throw new Error(
+                    "Invalid translation"
+                  );
+                }
+
+                cachedTranslation =
+                  data.translatedText;
+              }
+
+              if (
+                currentLanguage !== targetLanguage ||
+                !container.isConnected
+              ) {
+
+                return;
+              }
+
+              translationBox.replaceChildren();
+
+              const note =
+                document.createElement("span");
+
+              note.className =
+                "translation-note";
+
+              note.textContent =
+                text("translated");
+
+              const translationText =
+                document.createElement("span");
+
+              translationText.textContent =
+                cachedTranslation;
+
+              translationBox.append(
+
+                note,
+
+                translationText
+
+              );
+
+              paragraph.hidden = true;
+
+              translationBox.hidden = false;
+
+              button.textContent =
+                text("showOriginal");
+
+              button.setAttribute(
+                "aria-expanded", "true"
+              );
+
+              translated = true;
+
+            } catch (error) {
+
+              translationBox.textContent =
+                text("translationError");
+
+              translationBox.hidden = false;
+
+              button.textContent =
+                text("translate");
+
+            } finally {
+
+              button.disabled = false;
+            }
+
+          }
+
+        );
+
+        container.append(
+
+          paragraph,
+
+          button,
+
+          translationBox
+
+        );
+      }
+
+      /* ====================================
+         PAGINATION
+
+         5 DYNAMISCHE SEITENZAHLEN
+
+         EINZELPFEILE +/- 1
+         DOPPELPFEILE +/- 10
+      ==================================== */
+
+      function createPageButton(
+        label,
+        destination,
+        accessibleLabel,
+        disabled,
+        active,
+        arrow
+      ) {
+
+        const button =
+          document.createElement("button");
+
+        button.type = "button";
+
+        button.className = "page-button";
+
+        if (arrow) {
+
+          button.classList.add("page-arrow");
+        }
+
+        if (active) {
+
+          button.classList.add("active");
+
+          button.setAttribute(
+            "aria-current",
+            "page"
+          );
+        }
+
+        button.textContent = label;
+
+        button.setAttribute(
+
+          "aria-label",
+
+          accessibleLabel
+
+        );
+
+        button.title = accessibleLabel;
+
+        button.disabled = disabled;
+
+        button.addEventListener(
+
+          "click",
+
+          function () {
+
+            changePage(destination);
+
+          }
+
+        );
+
+        return button;
+      }
+
+      function renderPagination() {
+
+        const totalPages =
+          getTotalPages();
+
+        pagination.replaceChildren();
+
+        gotoError.hidden = true;
+
+        /* ERST AB MEHR ALS 10 KOMMENTAREN */
+
+        paginationContainer.hidden =
+          totalPages <= 1;
+
+        if (totalPages <= 1) {
+
+          return;
+        }
+
+        currentPage = Math.max(
+
+          1,
+
+          Math.min(currentPage, totalPages)
+
+        );
+
+        const visibleCount =
+          Math.min(
+            VISIBLE_PAGE_NUMBERS,
+            totalPages
+          );
+
+        const start = Math.max(
+
+          1,
+
+          Math.min(
+
+            currentPage -
+              Math.floor(visibleCount / 2),
+
+            totalPages - visibleCount + 1
+
+          )
+
+        );
+
+        const end =
+          start + visibleCount - 1;
+
+        /* DOPPELPFEIL - 10 ZURUECK */
+
+        pagination.appendChild(
+
+          createPageButton(
+
+            "«",
+
+            Math.max(
+              1,
+              currentPage - PAGE_JUMP
+            ),
+
+            text("jumpBack"),
+
+            currentPage === 1,
+
+            false,
+
+            true
+
+          )
+
+        );
+
+        /* EINZELPFEIL - 1 ZURUECK */
+
+        pagination.appendChild(
+
+          createPageButton(
+
+            "‹",
+
+            Math.max(1, currentPage - 1),
+
+            text("previous"),
+
+            currentPage === 1,
+
+            false,
+
+            true
+
+          )
+
+        );
+
+        /* DYNAMISCHE SEITENZAHLEN */
+
+        for (
+          let page = start;
+          page <= end;
+          page++
+        ) {
+
+          pagination.appendChild(
+
+            createPageButton(
+
+              String(page),
+
+              page,
+
+              text("selectPage", {
+
+                page: page
+
+              }),
+
+              false,
+
+              page === currentPage,
+
+              false
+
+            )
+
+          );
+        }
+
+        /* EINZELPFEIL - 1 VOR */
+
+        pagination.appendChild(
+
+          createPageButton(
+
+            "›",
+
+            Math.min(
+              totalPages,
+              currentPage + 1
+            ),
+
+            text("next"),
+
+            currentPage === totalPages,
+
+            false,
+
+            true
+
+          )
+
+        );
+
+        /* DOPPELPFEIL - 10 VOR */
+
+        pagination.appendChild(
+
+          createPageButton(
+
+            "»",
+
+            Math.min(
+
+              totalPages,
+
+              currentPage + PAGE_JUMP
+
+            ),
+
+            text("jumpForward"),
+
+            currentPage === totalPages,
+
+            false,
+
+            true
+
+          )
+
+        );
+
+        /* SEITE X VON Y */
+
+        pageInformation.textContent =
+
+          text("page", {
+
+            page: currentPage,
+
+            total: totalPages
+
+          });
+
+        /* GO TO AB MEHR ALS 5 SEITEN */
+
+        gotoForm.hidden =
+          totalPages <= VISIBLE_PAGE_NUMBERS;
+
+        gotoPage.max =
+          String(totalPages);
+      }
+
+      /* ====================================
+         SEITE WECHSELN
+      ==================================== */
+
+      async function changePage(page) {
+
+        if (
+          !Number.isInteger(page) ||
+          page < 1 ||
+          page > getTotalPages()
+        ) {
+
+          return;
+        }
+
+        if (page === currentPage) {
+
+          return;
+        }
+
+        gotoError.hidden = true;
+
+        await loadEntries(page);
+
+        document.getElementById(
+          "entriesHeading"
+        ).scrollIntoView({
+
+          behavior: "auto",
+
+          block: "start"
+
+        });
+      }
+
+      /* ====================================
+         GO TO - DIREKTER SEITENSPRUNG
+      ==================================== */
+
+      gotoForm.addEventListener(
+
+        "submit",
+
         function (event) {
 
-          const button =
-            event.target.closest(
-              ".translate-button"
-            );
+          event.preventDefault();
 
-          if (!button) {
+          const page =
+            Number(gotoPage.value);
+
+          const totalPages =
+            getTotalPages();
+
+          if (
+
+            !Number.isInteger(page) ||
+
+            page < 1 ||
+
+            page > totalPages
+
+          ) {
+
+            gotoError.textContent =
+
+              text("invalidPage", {
+
+                total: totalPages
+
+              });
+
+            gotoError.hidden = false;
+
             return;
           }
 
-          if (!translationAvailable) {
+          gotoError.hidden = true;
 
-            showStatus(
-              "translationUnavailable"
-            );
+          gotoPage.value = "";
 
-            return;
-          }
-
-          /*
-            Spaetere Uebersetzungsfunktion:
-
-            1. Originalkommentar abrufen.
-            2. Zielsprache DE oder EN bestimmen.
-            3. Text an Server senden.
-            4. Maschinelle Uebersetzung anzeigen.
-            5. Original weiterhin beibehalten.
-          */
+          changePage(page);
         }
+
       );
+
+      /* ====================================
+         INITIALISIERUNG
+      ==================================== */
+
+      setLanguage(currentLanguage);
+
+      updateFromHash();
 
     })();
 
