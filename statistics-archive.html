@@ -1,1 +1,3337 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>R.M.B. – Statistikarchiv</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet">
+
+<style>
+
+/* =====================================================
+   R.M.B. – STATISTIKARCHIV
+   ===================================================== */
+
+:root {
+    --background: #121820;
+    --panel: #262b35;
+    --display: #1c2530;
+    --text: #c6d7eb;
+    --muted: #8e9eb1;
+    --light: #e1ebf7;
+    --blue: #a8d7ff;
+    --green: #75ffad;
+    --red: #ff9393;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Michroma", sans-serif;
+    font-size: 12px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+header {
+    background: white;
+    text-align: center;
+}
+
+header img {
+    display: block;
+    width: 100%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 18px;
+    background: var(--panel);
+    border-bottom: 1px solid #536173;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 11px;
+}
+
+nav a:hover {
+    color: white;
+    text-shadow: 0 0 7px #c2e6ff;
+}
+
+main {
+    width: 96%;
+    max-width: 1500px;
+    margin: 25px auto;
+}
+
+h1 {
+    text-align: center;
+    font-size: clamp(16px, 3vw, 25px);
+    font-weight: normal;
+    letter-spacing: 3px;
+    margin: 25px 0;
+}
+
+h2 {
+    font-size: 14px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    margin: 0 0 16px;
+}
+
+h3 {
+    font-size: 11px;
+    font-weight: normal;
+}
+
+button,
+select,
+.button-link {
+    font-family: inherit;
+    font-size: 10px;
+    color: var(--text);
+    background: var(--panel);
+    border: 1px solid #65758a;
+    border-radius: 4px;
+    padding: 10px 12px;
+    text-decoration: none;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:hover:not(:disabled),
+.button-link:hover {
+    border-color: var(--light);
+    background: #354150;
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+button:focus-visible,
+select:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+}
+
+.status {
+    text-align: center;
+    color: var(--muted);
+    line-height: 1.8;
+    margin: 16px 0;
+    overflow-wrap: anywhere;
+}
+
+.admin-status {
+    color: var(--green);
+    text-align: center;
+    font-size: 10px;
+    margin-bottom: 18px;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+#logoutButton {
+    color: var(--red);
+    border-color: #805757;
+}
+
+#logoutButton:hover:not(:disabled) {
+    background: #47272b;
+}
+
+.panel {
+    width: 100%;
+    background: var(--display);
+    border: 1px solid #65758a;
+    border-radius: 5px;
+    padding: 16px 20px;
+    margin-bottom: 22px;
+}
+
+/* =====================================================
+   DIGITALE GESAMTZÄHLER
+   ===================================================== */
+
+.counter-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr) 30px
+        minmax(0, 1fr) 30px
+        minmax(0, 1fr);
+    align-items: stretch;
+    margin: 18px 0 22px;
+}
+
+.counter {
+    padding: 4px;
+    min-width: 0;
+    background: var(--display);
+    border: 1px solid #8494a8;
+    border-radius: 4px;
+}
+
+.counter-inner {
+    position: relative;
+    height: 100%;
+    background: linear-gradient(180deg, #121820, #10171e);
+    border: 1px solid #384759;
+    border-radius: 2px;
+    padding: 8px;
+    text-align: center;
+}
+
+.corner {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    border-color: var(--light);
+    border-style: solid;
+    border-width: 0;
+    pointer-events: none;
+}
+
+.corner.tl {
+    top: -1px;
+    left: -1px;
+    border-top-width: 2px;
+    border-left-width: 2px;
+}
+
+.corner.tr {
+    top: -1px;
+    right: -1px;
+    border-top-width: 2px;
+    border-right-width: 2px;
+}
+
+.corner.bl {
+    bottom: -1px;
+    left: -1px;
+    border-bottom-width: 2px;
+    border-left-width: 2px;
+}
+
+.corner.br {
+    bottom: -1px;
+    right: -1px;
+    border-bottom-width: 2px;
+    border-right-width: 2px;
+}
+
+.counter-label {
+    color: #b9c5d4;
+    font-size: 9px;
+    letter-spacing: .5px;
+    line-height: 1.5;
+    margin-bottom: 6px;
+}
+
+.counter-value {
+    width: 100%;
+    max-width: 235px;
+    min-height: 40px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.counter-value svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 56px;
+    overflow: visible;
+}
+
+.digital-segment {
+    fill: #24303b;
+    opacity: .44;
+}
+
+.digital-segment.active {
+    fill: #c2e6ff;
+    opacity: 1;
+    filter:
+        drop-shadow(0 0 2px #8acbff88)
+        drop-shadow(0 0 4px #8acbff44);
+}
+
+.counter-date {
+    color: var(--muted);
+    font-size: 8px;
+    line-height: 1.5;
+    min-height: 12px;
+    margin-top: 6px;
+}
+
+.diamond-definitions {
+    position: absolute;
+    width: 0;
+    height: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.counter-diamond {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.counter-diamond svg {
+    width: 19px;
+    height: 19px;
+    filter: drop-shadow(0 0 4px #a9b9cd66);
+}
+
+/* =====================================================
+   ARCHIV-NAVIGATION
+   ===================================================== */
+
+.archive-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.archive-tab {
+    min-height: 42px;
+    font-size: 10px;
+    line-height: 1.7;
+    background: #151d26;
+    border-color: #48576a;
+    color: var(--muted);
+}
+
+.archive-tab.active {
+    color: var(--blue);
+    background: #203548;
+    border-color: var(--blue);
+    box-shadow: 0 0 8px #9ecdf526;
+}
+
+.archive-description {
+    text-align: center;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.9;
+    margin: 10px 0 18px;
+}
+
+.filter-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 12px 0 16px;
+}
+
+.filter-field {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-field label {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.filter-field select {
+    min-width: 120px;
+}
+
+.period-information {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 12px 0 18px;
+}
+
+.period-information div {
+    border: 1px solid #384759;
+    background: var(--background);
+    padding: 10px;
+    text-align: center;
+    border-radius: 3px;
+}
+
+.period-information span {
+    display: block;
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.period-information strong {
+    display: block;
+    font-family: monospace;
+    font-size: 21px;
+    font-weight: normal;
+    margin-top: 6px;
+}
+
+#selectionVisitors {
+    color: var(--blue);
+}
+
+#selectionViews {
+    color: var(--green);
+}
+
+/* =====================================================
+   ARCHIVTABELLE
+   ===================================================== */
+
+.table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-color: #536173 #121820;
+}
+
+.archive-table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+}
+
+.archive-table th {
+    padding: 12px 10px;
+    text-align: left;
+    background: #121820;
+    color: var(--muted);
+    border-top: 1px solid #384759;
+    border-bottom: 1px solid #65758a;
+    font-weight: normal;
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.archive-table th.numeric {
+    text-align: right;
+}
+
+.archive-table td {
+    padding: 11px 10px;
+    border-bottom: 1px solid #384759;
+    font-size: 10px;
+    line-height: 1.8;
+    vertical-align: middle;
+}
+
+.archive-table tr.data-row:hover {
+    background: #243344;
+}
+
+.archive-table tr.selected {
+    background: #203548;
+}
+
+.archive-table td.period-name {
+    color: var(--light);
+    white-space: nowrap;
+}
+
+.archive-table td.period-date {
+    color: var(--muted);
+    font-size: 9px;
+}
+
+.archive-table td.visitor-number {
+    font-family: monospace;
+    font-size: 16px;
+    color: var(--blue);
+    text-align: right;
+}
+
+.archive-table td.view-number {
+    font-family: monospace;
+    font-size: 16px;
+    color: var(--green);
+    text-align: right;
+}
+
+.archive-table td.detail-cell {
+    text-align: right;
+}
+
+.detail-button {
+    padding: 7px 10px;
+    font-size: 8px;
+    color: var(--blue);
+    border-color: #536d86;
+}
+
+.detail-button.active {
+    color: var(--blue);
+    background: #203548;
+    border-color: var(--blue);
+}
+
+.empty-message {
+    color: var(--muted);
+    text-align: center;
+    padding: 28px 15px;
+    font-size: 10px;
+    line-height: 2;
+}
+
+.archive-table td.empty-message {
+    text-align: center;
+    padding: 28px 15px;
+}
+
+/* =====================================================
+   SEITENWECHSEL
+   ===================================================== */
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.pagination button {
+    min-width: 34px;
+    min-height: 32px;
+    padding: 7px 10px;
+    font-size: 9px;
+}
+
+.pagination button.active {
+    color: var(--blue);
+    border-color: var(--blue);
+    background: #203548;
+}
+
+.pagination-info {
+    color: var(--muted);
+    text-align: center;
+    font-size: 9px;
+    margin-top: 12px;
+    line-height: 1.8;
+}
+
+/* =====================================================
+   DETAILANSICHT
+   ===================================================== */
+
+.detail-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.detail-heading h2 {
+    margin: 0;
+}
+
+.detail-period {
+    color: var(--muted);
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.8;
+    margin: 16px 0;
+}
+
+.detail-totals {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.detail-totals div {
+    background: var(--background);
+    border: 1px solid #384759;
+    border-radius: 3px;
+    padding: 10px;
+    text-align: center;
+}
+
+.detail-totals span {
+    font-size: 9px;
+}
+
+.detail-totals strong {
+    display: block;
+    font-family: monospace;
+    font-size: 21px;
+    font-weight: normal;
+    margin-top: 6px;
+}
+
+#detailVisitors {
+    color: var(--blue);
+}
+
+#detailViews {
+    color: var(--green);
+}
+
+/* =====================================================
+   SCHLANKE SEITENSTATISTIK
+   ===================================================== */
+
+.page-row {
+    display: grid;
+    grid-template-columns: 155px minmax(0, 1fr) 45px;
+    gap: 15px;
+    align-items: center;
+    min-height: 30px;
+    padding: 6px 0;
+    border-bottom: 1px solid #384759;
+}
+
+.page-name {
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.page-track {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 14px;
+    width: 100%;
+}
+
+.page-track::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 3px;
+    border-radius: 3px;
+    background: #101923;
+    box-shadow: 0 0 0 1px #293849;
+}
+
+.page-fill {
+    position: relative;
+    z-index: 1;
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(
+        to right,
+        #426b87,
+        #83a9c5,
+        #c2e6ff
+    );
+}
+
+.page-fill::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 8px;
+    height: 8px;
+    transform: translate(50%, -50%);
+    border-radius: 50%;
+    background: #d3edff;
+    box-shadow:
+        0 0 5px #a8d7ff99,
+        0 0 8px #a8d7ff44;
+}
+
+.page-fill.zero::after {
+    display: none;
+}
+
+.page-count {
+    font-family: monospace;
+    font-size: 15px;
+    text-align: right;
+}
+
+/* =====================================================
+   ZUGANGSSCHUTZ UND FUSSZEILE
+   ===================================================== */
+
+.access-panel {
+    max-width: 650px;
+    margin: 70px auto;
+    text-align: center;
+    line-height: 2;
+}
+
+.access-panel .button-link {
+    display: inline-block;
+    margin-top: 20px;
+}
+
+footer {
+    border-top: 1px solid #536173;
+    padding: 22px 15px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+/* =====================================================
+   MOBILE DARSTELLUNG
+   ===================================================== */
+
+@media (max-width: 760px) {
+
+    .archive-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .archive-tab:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .counter-grid {
+        grid-template-columns:
+            minmax(0, 1fr) 18px
+            minmax(0, 1fr) 18px
+            minmax(0, 1fr);
+    }
+
+    .counter-diamond svg {
+        width: 14px;
+        height: 14px;
+    }
+
+    .counter-label {
+        font-size: 8px;
+    }
+
+    .counter-inner {
+        padding: 8px 4px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .panel {
+        padding: 14px;
+    }
+
+    .counter-label {
+        font-size: 6px;
+    }
+
+    .counter-date {
+        font-size: 6px;
+    }
+
+    .counter-value {
+        min-height: 26px;
+    }
+
+    .counter-diamond svg {
+        width: 12px;
+        height: 12px;
+    }
+
+    .counter-grid {
+        grid-template-columns:
+            minmax(0, 1fr) 14px
+            minmax(0, 1fr) 14px
+            minmax(0, 1fr);
+    }
+
+    .toolbar button,
+    .toolbar .button-link {
+        font-size: 8px;
+        padding: 9px 8px;
+    }
+
+    .period-information,
+    .detail-totals {
+        gap: 8px;
+    }
+
+    .period-information span,
+    .detail-totals span {
+        font-size: 7px;
+    }
+
+    .page-row {
+        grid-template-columns: 98px minmax(0, 1fr) 35px;
+        gap: 9px;
+    }
+
+    .page-name {
+        font-size: 7px;
+    }
+
+    .page-count {
+        font-size: 12px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- DIAMANT-VORLAGE -->
+
+<svg class="diamond-definitions"
+     xmlns="http://www.w3.org/2000/svg"
+     aria-hidden="true">
+
+    <defs>
+        <symbol id="rmbDiamond" viewBox="0 0 40 36">
+            <g stroke="#d7e8f7"
+               stroke-width=".6"
+               stroke-linejoin="round">
+
+                <path d="M10 3 H30 L38 12 L20 34 L2 12 Z"
+                      fill="#b8d5e9"/>
+
+                <path d="M10 3 L13 12 L2 12 Z"
+                      fill="#eaf7ff"/>
+
+                <path d="M10 3 H30 L27 12 H13 Z"
+                      fill="#f3faff"/>
+
+                <path d="M30 3 L38 12 H27 Z"
+                      fill="#8ba9c4"/>
+
+                <path d="M2 12 H13 L20 34 Z"
+                      fill="#688ba9"/>
+
+                <path d="M13 12 H27 L20 34 Z"
+                      fill="#e4f3ff"/>
+
+                <path d="M27 12 H38 L20 34 Z"
+                      fill="#426784"/>
+
+                <path d="M10 3 L20 8 L30 3
+                         M20 8 L13 12
+                         M20 8 L27 12"
+                      fill="none"/>
+
+            </g>
+        </symbol>
+    </defs>
+
+</svg>
+
+<header>
+    <a href="index.html">
+        <img src="rmb-banner.png" alt="R.M.B.">
+    </a>
+</header>
+
+<nav>
+    <a href="index.html">STARTSEITE</a>
+    <a href="music.html">MUSIK</a>
+    <a href="upcoming.html">VORSCHAU</a>
+    <a href="about.html">ÜBER MICH</a>
+    <a href="contact.html">KONTAKT</a>
+</nav>
+
+<main>
+
+<h1>STATISTIKARCHIV</h1>
+
+<div id="statusMessage" class="status" role="status">
+    Administratorzugang wird geprüft …
+</div>
+
+<!-- GESCHÜTZTER ZUGANG -->
+
+<section id="accessDenied"
+         class="panel access-panel"
+         hidden>
+
+    <h2>GESCHÜTZTER BEREICH</h2>
+
+    <p>
+        Das Statistikarchiv steht ausschließlich
+        dem Administrator zur Verfügung.
+    </p>
+
+    <a href="contact.html#guestbook"
+       class="button-link">
+        ZUR ADMINISTRATOR-ANMELDUNG
+    </a>
+
+</section>
+
+<!-- PRIVATER ARCHIVBEREICH -->
+
+<div id="dashboard" hidden>
+
+    <div class="admin-status">
+        ● ADMINISTRATORZUGANG AKTIV
+    </div>
+
+    <div class="toolbar">
+
+        <button id="refreshButton" type="button">
+            AKTUALISIEREN
+        </button>
+
+        <a href="statistics.html" class="button-link">
+            ZURÜCK ZUR BESUCHERSTATISTIK
+        </a>
+
+        <button id="logoutButton" type="button">
+            ABMELDEN
+        </button>
+
+    </div>
+
+    <!-- DIGITALE GESAMTZÄHLER -->
+
+    <section class="counter-grid">
+
+        <div class="counter">
+            <div class="counter-inner">
+
+                <span class="corner tl"></span>
+                <span class="corner tr"></span>
+                <span class="corner bl"></span>
+                <span class="corner br"></span>
+
+                <div class="counter-label">
+                    BESUCHER GESAMT
+                </div>
+
+                <div id="totalVisitors"
+                     class="counter-value"
+                     role="img"></div>
+
+                <div class="counter-date">
+                    Gesamte Tagesbesucher
+                </div>
+
+            </div>
+        </div>
+
+        <div class="counter-diamond" aria-hidden="true">
+            <svg viewBox="0 0 40 36">
+                <use href="#rmbDiamond"></use>
+            </svg>
+        </div>
+
+        <div class="counter">
+            <div class="counter-inner">
+
+                <span class="corner tl"></span>
+                <span class="corner tr"></span>
+                <span class="corner bl"></span>
+                <span class="corner br"></span>
+
+                <div class="counter-label">
+                    SEITENAUFRUFE GESAMT
+                </div>
+
+                <div id="totalViews"
+                     class="counter-value"
+                     role="img"></div>
+
+                <div class="counter-date">
+                    Seit Beginn der Erfassung
+                </div>
+
+            </div>
+        </div>
+
+        <div class="counter-diamond" aria-hidden="true">
+            <svg viewBox="0 0 40 36">
+                <use href="#rmbDiamond"></use>
+            </svg>
+        </div>
+
+        <div class="counter">
+            <div class="counter-inner">
+
+                <span class="corner tl"></span>
+                <span class="corner tr"></span>
+                <span class="corner bl"></span>
+                <span class="corner br"></span>
+
+                <div class="counter-label">
+                    ZWISCHENSTÄNDE
+                </div>
+
+                <div id="totalSnapshots"
+                     class="counter-value"
+                     role="img"></div>
+
+                <div class="counter-date">
+                    Gespeicherte Nullstellungen
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+
+    <!-- ARCHIV-AUSWAHL -->
+
+    <section class="panel">
+
+        <h2>ARCHIVAUSWERTUNG</h2>
+
+        <div class="archive-tabs"
+             aria-label="Art der Archivauswertung">
+
+            <button type="button"
+                    class="archive-tab"
+                    data-mode="week"
+                    aria-pressed="false">
+                KALENDERWOCHEN
+            </button>
+
+            <button type="button"
+                    class="archive-tab active"
+                    data-mode="month"
+                    aria-pressed="true">
+                MONATE
+            </button>
+
+            <button type="button"
+                    class="archive-tab"
+                    data-mode="year"
+                    aria-pressed="false">
+                JAHRE
+            </button>
+
+            <button type="button"
+                    class="archive-tab"
+                    data-mode="all"
+                    aria-pressed="false">
+                GESAMTSTATISTIK
+            </button>
+
+            <button type="button"
+                    class="archive-tab"
+                    data-mode="reset"
+                    aria-pressed="false">
+                ZWISCHENSTÄNDE
+            </button>
+
+        </div>
+
+        <div id="archiveDescription"
+             class="archive-description"></div>
+
+        <div id="filterToolbar" class="filter-toolbar">
+
+            <div id="yearFilter" class="filter-field">
+
+                <label for="yearSelect">JAHR</label>
+
+                <select id="yearSelect"></select>
+
+            </div>
+
+            <div id="monthFilter"
+                 class="filter-field"
+                 hidden>
+
+                <label for="monthSelect">MONAT</label>
+
+                <select id="monthSelect">
+                    <option value="all">Alle Monate</option>
+                    <option value="01">Januar</option>
+                    <option value="02">Februar</option>
+                    <option value="03">März</option>
+                    <option value="04">April</option>
+                    <option value="05">Mai</option>
+                    <option value="06">Juni</option>
+                    <option value="07">Juli</option>
+                    <option value="08">August</option>
+                    <option value="09">September</option>
+                    <option value="10">Oktober</option>
+                    <option value="11">November</option>
+                    <option value="12">Dezember</option>
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="period-information">
+
+            <div>
+                <span>BESUCHER IN DER AUSWAHL</span>
+                <strong id="selectionVisitors">0</strong>
+            </div>
+
+            <div>
+                <span>SEITENAUFRUFE IN DER AUSWAHL</span>
+                <strong id="selectionViews">0</strong>
+            </div>
+
+        </div>
+
+        <div class="table-scroll">
+
+            <table class="archive-table">
+
+                <thead>
+                    <tr>
+                        <th id="periodColumn">ZEITRAUM</th>
+                        <th>DATUM</th>
+                        <th class="numeric">BESUCHER</th>
+                        <th class="numeric">SEITENAUFRUFE</th>
+                        <th class="numeric">DETAILS</th>
+                    </tr>
+                </thead>
+
+                <tbody id="archiveRows"></tbody>
+
+            </table>
+
+        </div>
+
+        <div id="pagination"
+             class="pagination"></div>
+
+        <div id="paginationInfo"
+             class="pagination-info"></div>
+
+    </section>
+
+    <!-- DETAILANSICHT -->
+
+    <section id="detailPanel"
+             class="panel"
+             hidden>
+
+        <div class="detail-heading">
+
+            <h2 id="detailTitle">DETAILAUSWERTUNG</h2>
+
+            <button id="closeDetails"
+                    type="button">
+                SCHLIESSEN
+            </button>
+
+        </div>
+
+        <div id="detailPeriod"
+             class="detail-period"></div>
+
+        <div class="detail-totals">
+
+            <div>
+                <span>BESUCHER</span>
+                <strong id="detailVisitors">0</strong>
+            </div>
+
+            <div>
+                <span>SEITENAUFRUFE</span>
+                <strong id="detailViews">0</strong>
+            </div>
+
+        </div>
+
+        <h3>SEITENSTATISTIK</h3>
+
+        <div id="detailPageStatistics"></div>
+
+        <h3 style="margin-top:24px;">
+            TAGESSTATISTIK
+        </h3>
+
+        <div class="table-scroll">
+
+            <table class="archive-table">
+
+                <thead>
+                    <tr>
+                        <th>WOCHENTAG</th>
+                        <th>DATUM</th>
+                        <th class="numeric">BESUCHER</th>
+                        <th class="numeric">SEITENAUFRUFE</th>
+                    </tr>
+                </thead>
+
+                <tbody id="detailDailyRows"></tbody>
+
+            </table>
+
+        </div>
+
+        <div id="detailPagination"
+             class="pagination"></div>
+
+        <div id="detailPaginationInfo"
+             class="pagination-info"></div>
+
+    </section>
+
+    <div class="status">
+        Die Kalenderauswertungen enthalten die langfristig
+        gespeicherten Besucherzahlen und Seitenaufrufe
+        einschließlich des aktuellen Zählzeitraums.
+        Gespeicherte Zwischenstände werden separat angezeigt
+        und nicht erneut zur Gesamtstatistik addiert.
+        Besucherzahlen über mehrere Tage sind die Summe
+        der jeweiligen Tagesbesucher.
+    </div>
+
+</div>
+
+</main>
+
+<footer>
+    R.M.B. · Unabhängige elektronische Musik
+</footer>
+
+<script>
+
+window.RMBArchiveReady = false;
+
+window.RMBArchiveWatchdog = setTimeout(() => {
+
+    if (!window.RMBArchiveReady) {
+
+        document.getElementById("statusMessage").textContent =
+            "Die Administratorprüfung konnte nicht abgeschlossen " +
+            "werden. Bitte lade die Seite erneut.";
+
+    }
+
+}, 15000);
+
+</script>
+
+<script type="module">
+
+/* =====================================================
+   01 – GRUNDEINSTELLUNGEN
+   ===================================================== */
+
+const ADMIN_UID = "z3NvAch8b4fQzgucRtBfk2I4o912";
+
+const SDK =
+    "https://www.gstatic.com/firebasejs/13.5.1/";
+
+const TIME_ZONE = "Europe/Berlin";
+
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+const PAGES = [
+
+    ["home", "STARTSEITE"],
+    ["music", "MUSIK"],
+    ["upcoming", "VORSCHAU"],
+    ["about", "ÜBER MICH"],
+    ["social", "SOZIALE MEDIEN"],
+    ["guestbook", "GÄSTEBUCH"]
+
+];
+
+const MONTH_NAMES = [
+
+    "Januar", "Februar", "März",
+    "April", "Mai", "Juni",
+    "Juli", "August", "September",
+    "Oktober", "November", "Dezember"
+
+];
+
+const $ = id => document.getElementById(id);
+
+let auth;
+let firebaseAuth;
+
+let dailyStatistics = [];
+let pageStatistics = [];
+let snapshots = [];
+
+let currentMode = "month";
+let currentPage = 1;
+let detailPage = 1;
+
+let archiveEntries = [];
+let selectedEntry = null;
+let detailRecords = [];
+
+let loaded = false;
+let loading = false;
+let authGeneration = 0;
+let activeLoad = null;
+
+/* =====================================================
+   02 – DIGITALE 7-SEGMENT-ANZEIGE
+   ===================================================== */
+
+const DIGITAL_SEGMENTS = [
+
+    "7,2 25,2 29,6 25,10 7,10 3,6",
+    "26,11 30,7 34,11 34,27 30,31 26,27",
+    "26,35 30,31 34,35 34,51 30,55 26,51",
+    "7,52 25,52 29,56 25,60 7,60 3,56",
+    "2,35 6,31 10,35 10,51 6,55 2,51",
+    "2,11 6,7 10,11 10,27 6,31 2,27",
+    "11,27 25,27 29,31 25,35 11,35 7,31"
+
+];
+
+const DIGITAL_NUMBERS = {
+
+    "0": [0,1,2,3,4,5],
+    "1": [1,2],
+    "2": [0,1,6,4,3],
+    "3": [0,1,6,2,3],
+    "4": [5,6,1,2],
+    "5": [0,5,6,2,3],
+    "6": [0,5,6,4,2,3],
+    "7": [0,1,2],
+    "8": [0,1,2,3,4,5,6],
+    "9": [0,1,2,3,5,6],
+    "-": [6]
+
+};
+
+function svgElement(tag, attributes = {}) {
+
+    const node = document.createElementNS(SVG_NS, tag);
+
+    for (const [key, value] of Object.entries(attributes)) {
+
+        node.setAttribute(key, String(value));
+
+    }
+
+    return node;
+
+}
+
+function renderDigitalCounter(id, value, label) {
+
+    const container = $(id);
+
+    container.replaceChildren();
+
+    const digits = value === null
+        ? "------"
+        : String(value).padStart(6, "0");
+
+    const totalWidth =
+        digits.length * 36 +
+        (digits.length - 1) * 7;
+
+    const svg = svgElement("svg", {
+
+        viewBox: `-3 -3 ${totalWidth + 6} 68`,
+        "aria-hidden": "true"
+
+    });
+
+    Array.from(digits).forEach((digit, index) => {
+
+        const group = svgElement("g", {
+
+            transform: `translate(${index * 43},0)`
+
+        });
+
+        const active = DIGITAL_NUMBERS[digit] || [];
+
+        DIGITAL_SEGMENTS.forEach((points, segmentIndex) => {
+
+            group.appendChild(svgElement("polygon", {
+
+                points,
+
+                class: active.includes(segmentIndex)
+                    ? "digital-segment active"
+                    : "digital-segment"
+
+            }));
+
+        });
+
+        svg.appendChild(group);
+
+    });
+
+    container.appendChild(svg);
+
+    container.setAttribute(
+
+        "aria-label",
+
+        value === null
+            ? `${label}: noch nicht geladen`
+            : `${label}: ${value}`
+
+    );
+
+}
+
+/* =====================================================
+   03 – DATUM UND KALENDERWOCHEN
+   ===================================================== */
+
+function dateKey(date = new Date()) {
+
+    const parts = new Intl.DateTimeFormat("de-DE", {
+
+        timeZone: TIME_ZONE,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+
+    }).formatToParts(date);
+
+    const get = type =>
+        parts.find(part => part.type === type).value;
+
+    return `${get("year")}-${get("month")}-${get("day")}`;
+
+}
+
+function validDay(value) {
+
+    if (
+        typeof value !== "string" ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(value)
+    ) {
+        return false;
+    }
+
+    const date = new Date(`${value}T12:00:00Z`);
+
+    return Number.isFinite(date.getTime()) &&
+        date.toISOString().slice(0, 10) === value;
+
+}
+
+function shiftDay(day, amount) {
+
+    const date = new Date(`${day}T12:00:00Z`);
+
+    date.setUTCDate(date.getUTCDate() + amount);
+
+    return date.toISOString().slice(0, 10);
+
+}
+
+function formatDate(day) {
+
+    if (!validDay(day)) {
+        return "—";
+    }
+
+    return new Intl.DateTimeFormat("de-DE", {
+
+        timeZone: TIME_ZONE,
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric"
+
+    }).format(new Date(`${day}T12:00:00Z`));
+
+}
+
+function weekdayName(day) {
+
+    return new Intl.DateTimeFormat("de-DE", {
+
+        timeZone: TIME_ZONE,
+        weekday: "long"
+
+    }).format(new Date(`${day}T12:00:00Z`));
+
+}
+
+function formatTimestamp(value) {
+
+    if (!value) {
+        return "—";
+    }
+
+    if (validDay(value)) {
+        return formatDate(value);
+    }
+
+    const date = new Date(value);
+
+    if (!Number.isFinite(date.getTime())) {
+        return "—";
+    }
+
+    return date.toLocaleString("de-DE", {
+
+        timeZone: TIME_ZONE
+
+    }) + " Uhr";
+
+}
+
+function getISOWeek(day) {
+
+    const date = new Date(`${day}T12:00:00Z`);
+
+    const weekday = date.getUTCDay() || 7;
+
+    date.setUTCDate(
+
+        date.getUTCDate() + 4 - weekday
+
+    );
+
+    const year = date.getUTCFullYear();
+
+    const first = new Date(
+
+        Date.UTC(year, 0, 1, 12)
+
+    );
+
+    const week = Math.ceil(
+
+        ((date - first) / 86400000 + 1) / 7
+
+    );
+
+    return { year, week };
+
+}
+
+function getWeekStart(year, week) {
+
+    const januaryFourth = `${year}-01-04`;
+
+    const weekday =
+
+        new Date(`${januaryFourth}T12:00:00Z`)
+            .getUTCDay() || 7;
+
+    return shiftDay(
+
+        januaryFourth,
+
+        1 - weekday + (week - 1) * 7
+
+    );
+
+}
+
+function getWeeksInYear(year) {
+
+    return getISOWeek(`${year}-12-28`).week;
+
+}
+
+function getMonthEnd(year, month) {
+
+    const date = new Date(
+
+        Date.UTC(year, month, 0, 12)
+
+    );
+
+    return date.toISOString().slice(0, 10);
+
+}
+
+function formatRange(start, end) {
+
+    if (start === end) {
+
+        return formatDate(start);
+
+    }
+
+    return `${formatDate(start)} – ${formatDate(end)}`;
+
+}
+
+function timestampDay(value) {
+
+    if (validDay(value)) {
+        return value;
+    }
+
+    const date = new Date(value);
+
+    return Number.isFinite(date.getTime())
+        ? dateKey(date)
+        : null;
+
+}
+
+/* =====================================================
+   04 – STATISTIKWERTE VALIDIEREN
+   ===================================================== */
+
+function validCount(value) {
+
+    const number = Number(value);
+
+    if (!Number.isSafeInteger(number) || number < 0) {
+
+        throw new Error("Ungültiger Statistikwert.");
+
+    }
+
+    return number;
+
+}
+
+function normalizeDaily(records) {
+
+    if (!Array.isArray(records)) {
+
+        throw new Error("Ungültige Tagesstatistik.");
+
+    }
+
+    return records.map(item => {
+
+        if (!validDay(item.day)) {
+
+            throw new Error("Ungültiges Statistikdatum.");
+
+        }
+
+        return {
+
+            day: item.day,
+
+            visitors: validCount(item.visitors),
+
+            page_views: validCount(item.page_views)
+
+        };
+
+    }).sort((a, b) => a.day.localeCompare(b.day));
+
+}
+
+function normalizePages(records) {
+
+    if (!Array.isArray(records)) {
+
+        throw new Error("Ungültige Seitenstatistik.");
+
+    }
+
+    const validPages = new Set(
+
+        PAGES.map(([key]) => key)
+
+    );
+
+    return records.map(item => {
+
+        if (
+            !validDay(item.day) ||
+            !validPages.has(item.page)
+        ) {
+
+            throw new Error("Ungültige Seitenstatistik.");
+
+        }
+
+        return {
+
+            day: item.day,
+
+            page: item.page,
+
+            page_views: validCount(item.page_views)
+
+        };
+
+    });
+
+}
+
+function normalizeSnapshots(records) {
+
+    if (!Array.isArray(records)) {
+
+        throw new Error("Ungültiges Statistikarchiv.");
+
+    }
+
+    return records.map(item => {
+
+        const start = timestampDay(item.periodStart);
+        const end = timestampDay(item.periodEnd);
+
+        if (!start || !end || start > end) {
+
+            throw new Error("Ungültiger Archivzeitraum.");
+
+        }
+
+        return {
+
+            id: validCount(item.id),
+
+            periodStart: item.periodStart,
+
+            periodEnd: item.periodEnd,
+
+            start,
+            end,
+
+            visitors: validCount(item.visitors),
+
+            views: validCount(item.pageViews),
+
+            daily: normalizeDaily(item.daily),
+
+            pages: normalizePages(item.pages),
+
+            createdAt: item.createdAt
+
+        };
+
+    }).sort((a, b) => b.id - a.id);
+
+}
+
+function sumVisitors(records) {
+
+    return records.reduce(
+
+        (total, item) => total + item.visitors,
+
+        0
+
+    );
+
+}
+
+function sumViews(records) {
+
+    return records.reduce(
+
+        (total, item) => total + item.page_views,
+
+        0
+
+    );
+
+}
+
+function rangeRecords(records, start, end) {
+
+    return records.filter(
+
+        item => item.day >= start && item.day <= end
+
+    );
+
+}
+
+/* =====================================================
+   05 – ADMINISTRATORZUGANG
+   ===================================================== */
+
+function isAdmin() {
+
+    return auth?.currentUser?.uid === ADMIN_UID;
+
+}
+
+function isCurrentAdministrator(generation) {
+
+    return isAdmin() && generation === authGeneration;
+
+}
+
+function finishAccessCheck() {
+
+    window.RMBArchiveReady = true;
+
+    clearTimeout(window.RMBArchiveWatchdog);
+
+}
+
+function showError(error) {
+
+    console.error("R.M.B. Statistikarchiv:", error);
+
+    const message =
+
+        window.RMBStatistics?.getGermanErrorMessage(error) ||
+
+        error?.message ||
+
+        "Ein technischer Fehler ist aufgetreten.";
+
+    $("statusMessage").textContent =
+
+        "Das Statistikarchiv konnte nicht geladen werden. " +
+
+        message;
+
+}
+
+function clearDashboard() {
+
+    loaded = false;
+
+    dailyStatistics = [];
+    pageStatistics = [];
+    snapshots = [];
+    archiveEntries = [];
+    detailRecords = [];
+
+    selectedEntry = null;
+
+    currentPage = 1;
+    detailPage = 1;
+
+    $("dashboard").hidden = true;
+    $("detailPanel").hidden = true;
+
+    $("archiveRows").replaceChildren();
+    $("detailDailyRows").replaceChildren();
+    $("detailPageStatistics").replaceChildren();
+
+    $("pagination").replaceChildren();
+    $("detailPagination").replaceChildren();
+
+    $("paginationInfo").textContent = "";
+    $("detailPaginationInfo").textContent = "";
+
+    $("selectionVisitors").textContent = "—";
+    $("selectionViews").textContent = "—";
+
+    $("detailVisitors").textContent = "—";
+    $("detailViews").textContent = "—";
+
+    renderDigitalCounter(
+        "totalVisitors", null, "Besucher gesamt"
+    );
+
+    renderDigitalCounter(
+        "totalViews", null, "Seitenaufrufe gesamt"
+    );
+
+    renderDigitalCounter(
+        "totalSnapshots", null, "Zwischenstände"
+    );
+
+}
+
+/* =====================================================
+   06 – FIREBASE INITIALISIEREN
+   ===================================================== */
+
+async function start() {
+
+    try {
+
+        $("statusMessage").textContent =
+
+            "Verbindung zum Statistikarchiv wird hergestellt …";
+
+        const [firebaseApp, authModule] = await Promise.all([
+
+            import(SDK + "firebase-app.js"),
+
+            import(SDK + "firebase-auth.js")
+
+        ]);
+
+        firebaseAuth = authModule;
+
+        await import("./visitor-counter.js");
+
+        if (
+            !window.RMBStatistics ||
+            typeof window.RMBStatistics.readStatisticsArchive
+                !== "function"
+        ) {
+
+            throw new Error(
+
+                "Das Statistikmodul ist nicht vollständig verfügbar."
+
+            );
+
+        }
+
+        await window.RMBStatistics.initialize();
+
+        auth = firebaseAuth.getAuth(
+
+            firebaseApp.getApp()
+
+        );
+
+        firebaseAuth.onAuthStateChanged(
+
+            auth,
+
+            async user => {
+
+                const generation = ++authGeneration;
+
+                finishAccessCheck();
+
+                clearDashboard();
+
+                if (!user || user.uid !== ADMIN_UID) {
+
+                    $("accessDenied").hidden = false;
+
+                    $("statusMessage").textContent = "";
+
+                    return;
+
+                }
+
+                $("accessDenied").hidden = true;
+
+                $("dashboard").hidden = false;
+
+                $("statusMessage").textContent =
+
+                    "Statistikarchiv wird geladen …";
+
+                if (activeLoad) {
+
+                    await activeLoad.catch(() => {});
+
+                }
+
+                if (!isCurrentAdministrator(generation)) {
+
+                    return;
+
+                }
+
+                try {
+
+                    await loadArchive(generation);
+
+                } catch (error) {
+
+                    if (isCurrentAdministrator(generation)) {
+
+                        showError(error);
+
+                    }
+
+                }
+
+            },
+
+            error => {
+
+                ++authGeneration;
+
+                finishAccessCheck();
+
+                clearDashboard();
+
+                showError(error);
+
+            }
+
+        );
+
+    } catch (error) {
+
+        finishAccessCheck();
+
+        showError(error);
+
+    }
+
+}
+
+/* =====================================================
+   07 – STATISTIKARCHIV VON CLOUDFLARE LADEN
+   ===================================================== */
+
+function loadArchive(generation = authGeneration) {
+
+    if (!isCurrentAdministrator(generation)) {
+
+        return Promise.resolve();
+
+    }
+
+    if (activeLoad) {
+
+        return activeLoad;
+
+    }
+
+    loading = true;
+
+    $("refreshButton").disabled = true;
+
+    $("statusMessage").textContent =
+
+        "Statistikarchiv wird geladen …";
+
+    activeLoad = (async () => {
+
+        const data = await window.RMBStatistics
+
+            .readStatisticsArchive();
+
+        if (!isCurrentAdministrator(generation)) {
+
+            return;
+
+        }
+
+        if (data?.success !== true) {
+
+            throw new Error(
+
+                "Der Archivabruf wurde nicht bestätigt."
+
+            );
+
+        }
+
+        const newDaily = normalizeDaily(data.daily);
+
+        const newPages = normalizePages(data.pages);
+
+        const newSnapshots = normalizeSnapshots(data.archive);
+
+        dailyStatistics = newDaily;
+
+        pageStatistics = newPages;
+
+        snapshots = newSnapshots;
+
+        loaded = true;
+
+        closeDetailPanel();
+
+        populateYears();
+
+        renderCounters();
+
+        renderArchive();
+
+        $("statusMessage").textContent =
+
+            "Zuletzt aktualisiert: " +
+
+            formatTimestamp(new Date().toISOString());
+
+    })().finally(() => {
+
+        loading = false;
+
+        activeLoad = null;
+
+        $("refreshButton").disabled = !isAdmin();
+
+    });
+
+    return activeLoad;
+
+}
+
+/* =====================================================
+   08 – GESAMTZÄHLER
+   ===================================================== */
+
+function renderCounters() {
+
+    renderDigitalCounter(
+
+        "totalVisitors",
+
+        sumVisitors(dailyStatistics),
+
+        "Besucher gesamt"
+
+    );
+
+    renderDigitalCounter(
+
+        "totalViews",
+
+        sumViews(dailyStatistics),
+
+        "Seitenaufrufe gesamt"
+
+    );
+
+    renderDigitalCounter(
+
+        "totalSnapshots",
+
+        snapshots.length,
+
+        "Gespeicherte Zwischenstände"
+
+    );
+
+}
+
+/* =====================================================
+   09 – JAHRESAUSWAHL
+   ===================================================== */
+
+function populateYears() {
+
+    const select = $("yearSelect");
+
+    const previous = select.value;
+
+    const currentYear = Number(dateKey().slice(0, 4));
+
+    const years = new Set([currentYear]);
+
+    if (currentMode === "week") {
+
+        for (const item of dailyStatistics) {
+
+            years.add(getISOWeek(item.day).year);
+
+        }
+
+        years.add(getISOWeek(dateKey()).year);
+
+    } else {
+
+        for (const item of dailyStatistics) {
+
+            years.add(Number(item.day.slice(0, 4)));
+
+        }
+
+    }
+
+    for (const snapshot of snapshots) {
+
+        years.add(Number(snapshot.end.slice(0, 4)));
+
+    }
+
+    select.replaceChildren();
+
+    if (currentMode === "reset") {
+
+        const all = document.createElement("option");
+
+        all.value = "all";
+        all.textContent = "Alle Jahre";
+
+        select.appendChild(all);
+
+    }
+
+    Array.from(years)
+        .sort((a, b) => b - a)
+        .forEach(year => {
+
+            const option = document.createElement("option");
+
+            option.value = String(year);
+
+            option.textContent = String(year);
+
+            select.appendChild(option);
+
+        });
+
+    const options = Array.from(select.options);
+
+    if (options.some(option => option.value === previous)) {
+
+        select.value = previous;
+
+    } else if (currentMode === "reset") {
+
+        select.value = "all";
+
+    } else {
+
+        const defaultYear = currentMode === "week"
+
+            ? getISOWeek(dateKey()).year
+
+            : currentYear;
+
+        select.value = String(defaultYear);
+
+    }
+
+}
+
+/* =====================================================
+   10 – KALENDERAUSWERTUNGEN ERSTELLEN
+   ===================================================== */
+
+function createPeriodEntry(key, title, start, end) {
+
+    const daily = rangeRecords(
+
+        dailyStatistics, start, end
+
+    );
+
+    const pages = rangeRecords(
+
+        pageStatistics, start, end
+
+    );
+
+    return {
+
+        key,
+        title,
+        start,
+        end,
+
+        dateLabel: formatRange(start, end),
+
+        visitors: sumVisitors(daily),
+
+        views: sumViews(daily),
+
+        daily,
+        pages,
+
+        type: "calendar"
+
+    };
+
+}
+
+function getArchiveEntries() {
+
+    const today = dateKey();
+
+    const currentYear = Number(today.slice(0, 4));
+
+    const year = Number($("yearSelect").value);
+
+    const entries = [];
+
+
+    /* KALENDERWOCHEN */
+
+    if (currentMode === "week") {
+
+        const weeks = getWeeksInYear(year);
+
+        for (let week = weeks; week >= 1; week--) {
+
+            const start = getWeekStart(year, week);
+
+            const end = shiftDay(start, 6);
+
+            if (start > today) {
+
+                continue;
+
+            }
+
+            const weekNumber = String(week).padStart(2, "0");
+
+            entries.push(createPeriodEntry(
+
+                `${year}-W${weekNumber}`,
+
+                `KW ${weekNumber} / ${year}`,
+
+                start,
+
+                end > today ? today : end
+
+            ));
+
+        }
+
+        return entries;
+
+    }
+
+
+    /* MONATE */
+
+    if (currentMode === "month") {
+
+        for (let month = 12; month >= 1; month--) {
+
+            const monthNumber = String(month).padStart(2, "0");
+
+            const start = `${year}-${monthNumber}-01`;
+
+            const end = getMonthEnd(year, month);
+
+            if (start > today) {
+
+                continue;
+
+            }
+
+            entries.push(createPeriodEntry(
+
+                `${year}-${monthNumber}`,
+
+                `${MONTH_NAMES[month - 1]} ${year}`,
+
+                start,
+
+                end > today ? today : end
+
+            ));
+
+        }
+
+        return entries;
+
+    }
+
+
+    /* JAHRE */
+
+    if (currentMode === "year") {
+
+        const years = new Set([currentYear]);
+
+        for (const item of dailyStatistics) {
+
+            years.add(Number(item.day.slice(0, 4)));
+
+        }
+
+        for (const item of Array.from(years)
+
+            .sort((a, b) => b - a)) {
+
+            const start = `${item}-01-01`;
+
+            const end = `${item}-12-31`;
+
+            if (start > today) {
+
+                continue;
+
+            }
+
+            entries.push(createPeriodEntry(
+
+                String(item),
+
+                String(item),
+
+                start,
+
+                end > today ? today : end
+
+            ));
+
+        }
+
+        return entries;
+
+    }
+
+
+    /* GESAMTSTATISTIK */
+
+    if (currentMode === "all") {
+
+        const firstDay = dailyStatistics[0]?.day || today;
+
+        entries.push(createPeriodEntry(
+
+            "all",
+
+            "Gesamter Zeitraum",
+
+            firstDay,
+
+            today
+
+        ));
+
+        return entries;
+
+    }
+
+
+    /* GESPEICHERTE ZWISCHENSTÄNDE */
+
+    if (currentMode === "reset") {
+
+        const selectedYear = $("yearSelect").value;
+
+        const selectedMonth = $("monthSelect").value;
+
+        return snapshots.filter(snapshot => {
+
+            const savedDay =
+
+                timestampDay(snapshot.createdAt) ||
+
+                snapshot.end;
+
+            if (
+                selectedYear !== "all" &&
+                savedDay.slice(0, 4) !== selectedYear
+            ) {
+
+                return false;
+
+            }
+
+            if (
+                selectedMonth !== "all" &&
+                savedDay.slice(5, 7) !== selectedMonth
+            ) {
+
+                return false;
+
+            }
+
+            return true;
+
+        }).map(snapshot => ({
+
+            key: `reset-${snapshot.id}`,
+
+            title: `Zwischenstand ${snapshot.id}`,
+
+            start: snapshot.start,
+
+            end: snapshot.end,
+
+            dateLabel: formatTimestamp(snapshot.createdAt),
+
+            periodLabel:
+
+                formatTimestamp(snapshot.periodStart) +
+
+                " – " +
+
+                formatTimestamp(snapshot.periodEnd),
+
+            visitors: snapshot.visitors,
+
+            views: snapshot.views,
+
+            daily: snapshot.daily,
+
+            pages: snapshot.pages,
+
+            type: "reset"
+
+        }));
+
+    }
+
+    return entries;
+
+}
+
+/* =====================================================
+   11 – ARCHIVDARSTELLUNG
+   ===================================================== */
+
+function updateArchiveTabs() {
+
+    document.querySelectorAll(".archive-tab").forEach(button => {
+
+        const active = button.dataset.mode === currentMode;
+
+        button.classList.toggle("active", active);
+
+        button.setAttribute(
+
+            "aria-pressed",
+
+            String(active)
+
+        );
+
+    });
+
+    $("yearFilter").hidden =
+
+        currentMode === "year" ||
+
+        currentMode === "all";
+
+    $("monthFilter").hidden =
+
+        currentMode !== "reset";
+
+    $("filterToolbar").hidden =
+
+        $("yearFilter").hidden &&
+
+        $("monthFilter").hidden;
+
+    $("periodColumn").textContent =
+
+        currentMode === "reset"
+
+            ? "ZWISCHENSTAND"
+
+            : "ZEITRAUM";
+
+    const descriptions = {
+
+        week:
+
+            "Auswertung nach Kalenderwochen von Montag bis Sonntag.",
+
+        month:
+
+            "Monatliche Besucherzahlen und Seitenaufrufe.",
+
+        year:
+
+            "Zusammengefasste Besucherzahlen und Seitenaufrufe pro Jahr.",
+
+        all:
+
+            "Langfristige Gesamtstatistik einschließlich des aktuellen Zählzeitraums.",
+
+        reset:
+
+            "Gespeicherte Zwischenstände vor den jeweiligen Nullstellungen."
+
+    };
+
+    $("archiveDescription").textContent =
+
+        descriptions[currentMode];
+
+}
+
+function renderArchive() {
+
+    if (!isAdmin() || !loaded) {
+
+        return;
+
+    }
+
+    updateArchiveTabs();
+
+    archiveEntries = getArchiveEntries();
+
+    $("selectionVisitors").textContent =
+
+        archiveEntries.reduce(
+
+            (total, entry) => total + entry.visitors,
+
+            0
+
+        );
+
+    $("selectionViews").textContent =
+
+        archiveEntries.reduce(
+
+            (total, entry) => total + entry.views,
+
+            0
+
+        );
+
+    renderArchiveTable();
+
+}
+
+/* =====================================================
+   12 – TABELLEN-HILFSFUNKTIONEN
+   ===================================================== */
+
+function tableCell(value, className = "") {
+
+    const cell = document.createElement("td");
+
+    cell.textContent = String(value);
+
+    if (className) {
+
+        cell.className = className;
+
+    }
+
+    return cell;
+
+}
+
+function emptyTable(container, columns, message) {
+
+    const row = document.createElement("tr");
+
+    const cell = document.createElement("td");
+
+    cell.colSpan = columns;
+
+    cell.className = "empty-message";
+
+    cell.textContent = message;
+
+    row.appendChild(cell);
+
+    container.appendChild(row);
+
+}
+
+function entriesPerPage() {
+
+    return currentMode === "month" ? 12 : 10;
+
+}
+
+/* =====================================================
+   13 – ARCHIVTABELLE
+   ===================================================== */
+
+function renderArchiveTable() {
+
+    const container = $("archiveRows");
+
+    container.replaceChildren();
+
+    const limit = entriesPerPage();
+
+    const totalPages = Math.max(
+
+        1,
+
+        Math.ceil(archiveEntries.length / limit)
+
+    );
+
+    currentPage = Math.min(
+
+        Math.max(1, currentPage),
+
+        totalPages
+
+    );
+
+    const offset = (currentPage - 1) * limit;
+
+    const visibleEntries = archiveEntries.slice(
+
+        offset,
+
+        offset + limit
+
+    );
+
+    if (!visibleEntries.length) {
+
+        emptyTable(
+
+            container,
+
+            5,
+
+            currentMode === "reset"
+
+                ? "Es sind noch keine Zwischenstände gespeichert."
+
+                : "Für diese Auswahl sind keine Daten vorhanden."
+
+        );
+
+    }
+
+    for (const entry of visibleEntries) {
+
+        const row = document.createElement("tr");
+
+        row.className = "data-row";
+
+        const active = selectedEntry?.key === entry.key;
+
+        if (active) {
+
+            row.classList.add("selected");
+
+        }
+
+        row.appendChild(
+
+            tableCell(entry.title, "period-name")
+
+        );
+
+        row.appendChild(
+
+            tableCell(entry.dateLabel, "period-date")
+
+        );
+
+        row.appendChild(
+
+            tableCell(entry.visitors, "visitor-number")
+
+        );
+
+        row.appendChild(
+
+            tableCell(entry.views, "view-number")
+
+        );
+
+        const detailCell = document.createElement("td");
+
+        detailCell.className = "detail-cell";
+
+        const detailButton = document.createElement("button");
+
+        detailButton.type = "button";
+
+        detailButton.className =
+
+            active
+
+                ? "detail-button active"
+
+                : "detail-button";
+
+        detailButton.textContent =
+
+            active ? "GEÖFFNET" : "ANZEIGEN";
+
+        detailButton.setAttribute(
+
+            "aria-expanded",
+
+            String(active)
+
+        );
+
+        detailButton.addEventListener("click", () => {
+
+            if (selectedEntry?.key === entry.key) {
+
+                closeDetailPanel();
+
+                renderArchiveTable();
+
+            } else {
+
+                showDetails(entry);
+
+            }
+
+        });
+
+        detailCell.appendChild(detailButton);
+
+        row.appendChild(detailCell);
+
+        container.appendChild(row);
+
+    }
+
+    renderPagination(
+
+        "pagination",
+
+        "paginationInfo",
+
+        currentPage,
+
+        archiveEntries.length,
+
+        limit,
+
+        page => {
+
+            currentPage = page;
+
+            closeDetailPanel();
+
+            renderArchiveTable();
+
+        }
+
+    );
+
+}
+
+/* =====================================================
+   14 – SEITENWECHSEL
+   ===================================================== */
+
+function renderPagination(
+
+    containerId,
+
+    infoId,
+
+    page,
+
+    totalItems,
+
+    limit,
+
+    onChange
+
+) {
+
+    const container = $(containerId);
+
+    container.replaceChildren();
+
+    const totalPages = Math.max(
+
+        1,
+
+        Math.ceil(totalItems / limit)
+
+    );
+
+    const info = $(infoId);
+
+    if (!totalItems) {
+
+        info.textContent = "0 Einträge";
+
+        return;
+
+    }
+
+    const first = (page - 1) * limit + 1;
+
+    const last = Math.min(page * limit, totalItems);
+
+    info.textContent =
+
+        `Einträge ${first}–${last} von ${totalItems}` +
+
+        ` · Seite ${page} von ${totalPages}`;
+
+    if (totalPages <= 1) {
+
+        return;
+
+    }
+
+    function addButton(label, target, disabled = false, active = false) {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+
+        button.textContent = label;
+
+        button.disabled = disabled;
+
+        if (active) {
+
+            button.classList.add("active");
+
+            button.setAttribute("aria-current", "page");
+
+        }
+
+        button.addEventListener("click", () => {
+
+            onChange(target);
+
+        });
+
+        container.appendChild(button);
+
+    }
+
+    addButton("«", 1, page === 1);
+
+    addButton("‹", page - 1, page === 1);
+
+    const start = Math.max(1, page - 2);
+
+    const end = Math.min(totalPages, page + 2);
+
+    for (let number = start; number <= end; number++) {
+
+        addButton(
+
+            String(number),
+
+            number,
+
+            number === page,
+
+            number === page
+
+        );
+
+    }
+
+    addButton("›", page + 1, page === totalPages);
+
+    addButton("»", totalPages, page === totalPages);
+
+}
+
+/* =====================================================
+   15 – DETAILANSICHT ÖFFNEN
+   ===================================================== */
+
+function showDetails(entry) {
+
+    if (!isAdmin() || !loaded) {
+
+        return;
+
+    }
+
+    selectedEntry = entry;
+
+    detailPage = 1;
+
+    $("detailTitle").textContent =
+
+        entry.title.toUpperCase();
+
+    $("detailPeriod").textContent =
+
+        entry.periodLabel ||
+
+        formatRange(entry.start, entry.end);
+
+    $("detailVisitors").textContent = entry.visitors;
+
+    $("detailViews").textContent = entry.views;
+
+    detailRecords = entry.daily
+
+        .slice()
+
+        .sort((a, b) => b.day.localeCompare(a.day));
+
+    $("detailPanel").hidden = false;
+
+    renderDetailPageStatistics(entry.pages);
+
+    renderDetailDailyStatistics();
+
+    renderArchiveTable();
+
+    $("detailPanel").scrollIntoView({
+
+        behavior: window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        ).matches ? "auto" : "smooth",
+
+        block: "start"
+
+    });
+
+}
+
+function closeDetailPanel() {
+
+    selectedEntry = null;
+
+    detailRecords = [];
+
+    detailPage = 1;
+
+    $("detailPanel").hidden = true;
+
+    $("detailPageStatistics").replaceChildren();
+
+    $("detailDailyRows").replaceChildren();
+
+    $("detailPagination").replaceChildren();
+
+    $("detailPaginationInfo").textContent = "";
+
+}
+
+/* =====================================================
+   16 – SEITENSTATISTIK IM ARCHIV
+   ===================================================== */
+
+function renderDetailPageStatistics(records) {
+
+    const container = $("detailPageStatistics");
+
+    container.replaceChildren();
+
+    const counts = PAGES.map(([key, label]) => ({
+
+        label,
+
+        count: sumViews(
+
+            records.filter(item => item.page === key)
+
+        )
+
+    }));
+
+    const max = Math.max(
+
+        1,
+
+        ...counts.map(item => item.count)
+
+    );
+
+    for (const item of counts) {
+
+        const row = document.createElement("div");
+
+        row.className = "page-row";
+
+        const name = document.createElement("div");
+
+        name.className = "page-name";
+
+        name.textContent = item.label;
+
+        const track = document.createElement("div");
+
+        track.className = "page-track";
+
+        track.setAttribute("role", "img");
+
+        track.setAttribute(
+
+            "aria-label",
+
+            `${item.label}: ${item.count} Seitenaufrufe`
+
+        );
+
+        const fill = document.createElement("div");
+
+        fill.className = item.count === 0
+
+            ? "page-fill zero"
+
+            : "page-fill";
+
+        fill.style.width =
+
+            `${item.count / max * 100}%`;
+
+        track.appendChild(fill);
+
+        const count = document.createElement("div");
+
+        count.className = "page-count";
+
+        count.textContent = item.count;
+
+        row.append(name, track, count);
+
+        container.appendChild(row);
+
+    }
+
+}
+
+/* =====================================================
+   17 – TAGESSTATISTIK IM ARCHIV
+   ===================================================== */
+
+function renderDetailDailyStatistics() {
+
+    const container = $("detailDailyRows");
+
+    container.replaceChildren();
+
+    const limit = 10;
+
+    const totalPages = Math.max(
+
+        1,
+
+        Math.ceil(detailRecords.length / limit)
+
+    );
+
+    detailPage = Math.min(
+
+        Math.max(1, detailPage),
+
+        totalPages
+
+    );
+
+    const offset = (detailPage - 1) * limit;
+
+    const visible = detailRecords.slice(
+
+        offset,
+
+        offset + limit
+
+    );
+
+    if (!visible.length) {
+
+        emptyTable(
+
+            container,
+
+            4,
+
+            "In diesem Zeitraum wurden keine Aufrufe erfasst."
+
+        );
+
+    }
+
+    for (const item of visible) {
+
+        const row = document.createElement("tr");
+
+        row.className = "data-row";
+
+        row.appendChild(
+
+            tableCell(weekdayName(item.day), "period-name")
+
+        );
+
+        row.appendChild(
+
+            tableCell(formatDate(item.day), "period-date")
+
+        );
+
+        row.appendChild(
+
+            tableCell(item.visitors, "visitor-number")
+
+        );
+
+        row.appendChild(
+
+            tableCell(item.page_views, "view-number")
+
+        );
+
+        container.appendChild(row);
+
+    }
+
+    renderPagination(
+
+        "detailPagination",
+
+        "detailPaginationInfo",
+
+        detailPage,
+
+        detailRecords.length,
+
+        limit,
+
+        page => {
+
+            detailPage = page;
+
+            renderDetailDailyStatistics();
+
+        }
+
+    );
+
+}
+
+/* =====================================================
+   18 – BEDIENELEMENTE
+   ===================================================== */
+
+document.querySelectorAll(".archive-tab").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        if (!isAdmin() || !loaded) {
+
+            return;
+
+        }
+
+        currentMode = button.dataset.mode;
+
+        currentPage = 1;
+
+        closeDetailPanel();
+
+        populateYears();
+
+        renderArchive();
+
+    });
+
+});
+
+$("yearSelect").addEventListener("change", () => {
+
+    currentPage = 1;
+
+    closeDetailPanel();
+
+    renderArchive();
+
+});
+
+$("monthSelect").addEventListener("change", () => {
+
+    currentPage = 1;
+
+    closeDetailPanel();
+
+    renderArchive();
+
+});
+
+$("closeDetails").addEventListener("click", () => {
+
+    closeDetailPanel();
+
+    renderArchiveTable();
+
+});
+
+$("refreshButton").addEventListener("click", () => {
+
+    const generation = authGeneration;
+
+    loadArchive(generation).catch(error => {
+
+        if (isCurrentAdministrator(generation)) {
+
+            showError(error);
+
+        }
+
+    });
+
+});
+
+$("logoutButton").addEventListener("click", async () => {
+
+    if (!isAdmin()) {
+
+        return;
+
+    }
+
+    $("logoutButton").disabled = true;
+
+    try {
+
+        await firebaseAuth.signOut(auth);
+
+        clearDashboard();
+
+        window.location.href = "contact.html#guestbook";
+
+    } catch (error) {
+
+        $("logoutButton").disabled = false;
+
+        showError(error);
+
+    }
+
+});
+
+/* =====================================================
+   19 – AUTOMATISCHE AKTUALISIERUNG
+   ===================================================== */
+
+setInterval(() => {
+
+    if (
+
+        isAdmin() &&
+
+        !document.hidden &&
+
+        !loading &&
+
+        !selectedEntry
+
+    ) {
+
+        const generation = authGeneration;
+
+        loadArchive(generation).catch(error => {
+
+            if (isCurrentAdministrator(generation)) {
+
+                showError(error);
+
+            }
+
+        });
+
+    }
+
+}, 300000);
+
+/* =====================================================
+   20 – ANWENDUNG STARTEN
+   ===================================================== */
+
+updateArchiveTabs();
+
+start();
+
+</script>
+
+</body>
+</html>
