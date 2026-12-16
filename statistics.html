@@ -27,6 +27,7 @@
     --green: #75ffad;
     --blue: #a8d7ff;
     --digital: #c2e6ff;
+    --red: #ff9393;
 }
 
 * {
@@ -159,26 +160,19 @@ input {
 
 
 /* =====================================================
-   VIER FLACHE DIGITALE 7-SEGMENT-ZÄHLER
+   VIER FLACHE DIGITALE HAUPTZÄHLER
    ===================================================== */
 
 .counter-grid {
-    position: relative;
     display: grid;
-
     grid-template-columns:
-        minmax(0, 1fr)
-        30px
-        minmax(0, 1fr)
-        30px
-        minmax(0, 1fr)
-        30px
+        minmax(0, 1fr) 30px
+        minmax(0, 1fr) 30px
+        minmax(0, 1fr) 30px
         minmax(0, 1fr);
-
     align-items: stretch;
     width: 100%;
     margin: 18px 0 22px;
-    gap: 0;
 }
 
 .counter {
@@ -193,11 +187,7 @@ input {
 .counter-inner {
     position: relative;
     height: 100%;
-    background: linear-gradient(
-        180deg,
-        #121820,
-        #10171e
-    );
+    background: linear-gradient(180deg, #121820, #10171e);
     border: 1px solid #384759;
     border-radius: 2px;
     text-align: center;
@@ -250,11 +240,6 @@ input {
     line-height: 1.5;
 }
 
-
-/* =====================================================
-   DIGITALZIFFERN – UNVERÄNDERTE GRÖSSE UND FORM
-   ===================================================== */
-
 .counter-value {
     width: 100%;
     max-width: 235px;
@@ -287,18 +272,12 @@ input {
         drop-shadow(0 0 4px #8acbff44);
 }
 
-
-/* =====================================================
-   WOCHENTAG UND DATUM IN EINER ZEILE
-   ===================================================== */
-
 .counter-date {
     color: var(--muted);
     font-size: 8px;
     margin-top: 6px;
     line-height: 1.5;
     min-height: 12px;
-    white-space: normal;
     text-align: center;
 }
 
@@ -331,7 +310,7 @@ input {
 
 
 /* =====================================================
-   EINHEITLICHE BREITE ALLER STATISTIKBEREICHE
+   STATISTIKBEREICHE
    ===================================================== */
 
 .panel {
@@ -357,7 +336,7 @@ input {
 }
 
 #logoutButton {
-    color: #ff9393;
+    color: var(--red);
     border-color: #805757;
 }
 
@@ -490,10 +469,6 @@ input {
     line-height: 1;
 }
 
-.chart-toggle .check-indicator::after {
-    content: "";
-}
-
 .chart-toggle.active .check-indicator::after {
     content: "✓";
 }
@@ -582,21 +557,21 @@ input {
     font-size: 8px;
 }
 
-.visitor-line {
+.visitor-line,
+.views-line {
     fill: none;
-    stroke: var(--blue);
     stroke-width: 2.2;
     stroke-linejoin: round;
     stroke-linecap: round;
+}
+
+.visitor-line {
+    stroke: var(--blue);
     filter: drop-shadow(0 0 3px #a8d7ff55);
 }
 
 .views-line {
-    fill: none;
     stroke: var(--green);
-    stroke-width: 2.2;
-    stroke-linejoin: round;
-    stroke-linecap: round;
     filter: drop-shadow(0 0 3px #75ffad55);
 }
 
@@ -645,15 +620,15 @@ input {
     text-align: center;
 }
 
-.chart-selection .selected-date {
+.selected-date {
     color: var(--text);
 }
 
-.chart-selection .selected-visitors {
+.selected-visitors {
     color: var(--blue);
 }
 
-.chart-selection .selected-views {
+.selected-views {
     color: var(--green);
 }
 
@@ -678,37 +653,95 @@ input {
 
 
 /* =====================================================
-   WAAGERECHTE SEITENSTATISTIK
+   SCHLANKE SEITENSTATISTIK
+
+   Hellblauer Balken: 9 Pixel
+   Dunkelblaue Führungsschiene: 4,5 Pixel
+   Durchgehende Führungsschienen
+   Leuchtende Endpunkte
    ===================================================== */
+
+.page-statistics-panel {
+    padding: 16px 20px 12px;
+}
+
+.page-statistics-panel h2 {
+    margin-bottom: 10px;
+}
+
+.page-statistics-panel .period-description {
+    margin: 5px 0 10px;
+}
 
 .page-row {
     display: grid;
-    grid-template-columns: 120px 1fr 65px;
+    grid-template-columns: 155px minmax(0, 1fr) 45px;
     align-items: center;
-    gap: 12px;
-    padding: 13px 0;
+    gap: 15px;
+    padding: 8px 0;
+    min-height: 34px;
     border-bottom: 1px solid #384759;
 }
 
 .page-name {
     font-size: 10px;
+    line-height: 1.5;
+    white-space: nowrap;
 }
 
 .page-track {
-    height: 12px;
-    background: #10161d;
-    border-radius: 2px;
-    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 17px;
+    overflow: visible;
+}
+
+.page-track::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 50%;
+    height: 4.5px;
+    transform: translateY(-50%);
+    background: #101923;
+    border: 1px solid #293849;
+    border-radius: 4px;
 }
 
 .page-fill {
-    height: 100%;
+    position: relative;
+    z-index: 1;
+    height: 9px;
     background: linear-gradient(
         to right,
         #426b87,
-        #c6d7eb
+        #83a9c5,
+        #c2e6ff
     );
-    border-radius: 2px;
+    border-radius: 4px;
+    box-shadow: 0 0 4px #a8d7ff22;
+}
+
+.page-fill::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    transform: translate(50%, -50%);
+    background: #d3edff;
+    box-shadow:
+        0 0 5px #a8d7ff99,
+        0 0 10px #a8d7ff44;
+}
+
+.page-fill.zero::after {
+    display: none;
 }
 
 .page-count {
@@ -719,19 +752,292 @@ input {
 
 
 /* =====================================================
-   BROWSER- UND GERÄTEVERWALTUNG
+   STATISTIKVERWALTUNG UND ARCHIV
    ===================================================== */
 
+.statistics-management,
+.browser-management {
+    padding: 16px 20px;
+}
+
+.statistics-management h2,
+.browser-management h2 {
+    margin-bottom: 12px;
+}
+
+.management-info,
 .device-info {
     color: var(--muted);
     font-size: 10px;
-    line-height: 2;
+    line-height: 1.9;
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.management-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 15px;
+}
+
+.management-buttons button,
+.management-buttons a {
+    width: 100%;
+    min-height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-family: inherit;
+    font-size: 10px;
+    line-height: 1.8;
+    padding: 10px 12px;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.reset-button {
+    color: var(--blue);
+    border-color: #668aa9;
+    background: #203040;
+}
+
+.reset-button:hover:not(:disabled) {
+    background: #29455b;
+    border-color: var(--blue);
+    box-shadow: 0 0 8px #a8d7ff26;
+}
+
+.archive-button {
+    color: var(--text);
+    border: 1px solid #65758a;
+    background: var(--panel);
+}
+
+.archive-button:hover {
+    border-color: var(--light);
+    background: #354150;
+}
+
+.management-message {
+    color: var(--green);
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.9;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+.management-message:empty {
+    display: none;
+}
+
+.management-message.error {
+    color: var(--red);
+}
+
+.management-message.warning {
+    color: #e4c28b;
+}
+
+.reset-confirmation {
+    background: #121820;
+    border: 1px solid #668aa9;
+    border-radius: 4px;
+    padding: 16px;
+    margin-top: 15px;
+}
+
+.reset-confirmation h3 {
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: normal;
+    margin: 0 0 12px;
+}
+
+.reset-confirmation p {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.9;
+}
+
+.reset-confirmation-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.confirm-button {
+    color: var(--green);
+    border-color: #549672;
+    background: #19352a;
+}
+
+.confirm-button:hover:not(:disabled) {
+    color: var(--green);
+    border-color: var(--green);
+    background: #214b39;
+}
+
+.reset-values {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.reset-values div {
+    background: var(--display);
+    border: 1px solid #384759;
+    border-radius: 3px;
+    padding: 10px;
+    text-align: center;
+}
+
+.reset-values span {
+    font-size: 9px;
+}
+
+.reset-values strong {
+    display: block;
+    font-family: monospace;
+    font-size: 20px;
+    font-weight: normal;
+    margin-top: 6px;
+}
+
+
+/* =====================================================
+   BROWSER- UND GERÄTEVERWALTUNG
+   ===================================================== */
+
+.current-device-box {
+    border: 1px solid #384759;
+    background: var(--background);
+    border-radius: 4px;
+    padding: 14px;
+    margin: 12px 0;
 }
 
 .current-device {
     color: var(--green);
     font-size: 10px;
-    margin-top: 10px;
+    margin: 8px 0;
+    line-height: 1.8;
+}
+
+.browser-exclusion-status {
+    font-size: 10px;
+    line-height: 1.9;
+    margin: 10px 0;
+    color: #e4c28b;
+}
+
+.browser-exclusion-status.excluded {
+    color: var(--green);
+}
+
+.device-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.device-form input {
+    flex: 1;
+    min-width: 180px;
+}
+
+.exclude-button {
+    color: var(--green);
+    border-color: #549672;
+    background: #19352a;
+}
+
+.exclude-button:hover:not(:disabled) {
+    border-color: var(--green);
+    background: #214b39;
+}
+
+.browser-list-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 20px 0 8px;
+}
+
+.browser-list-heading h3 {
+    margin: 0;
+    font-size: 11px;
+    font-weight: normal;
+    letter-spacing: .5px;
+}
+
+.browser-list-heading button {
+    font-size: 9px;
+    padding: 8px 10px;
+}
+
+.device-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 15px;
+    padding: 13px 0;
+    border-bottom: 1px solid #384759;
+}
+
+.device-name {
+    color: var(--light);
+    font-size: 11px;
+    margin-bottom: 6px;
+    overflow-wrap: anywhere;
+}
+
+.device-details {
+    font-size: 9px;
+    line-height: 1.9;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.device-active {
+    display: inline-block;
+    color: var(--green);
+    font-size: 9px;
+    line-height: 1.8;
+    margin-top: 5px;
+}
+
+.remove-button {
+    color: var(--red);
+    border-color: #805757;
+    font-size: 9px;
+}
+
+.remove-button:hover:not(:disabled) {
+    background: #47272b;
+    border-color: var(--red);
+}
+
+.empty-list {
+    padding: 15px 0;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.browser-note {
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.9;
+    margin-top: 15px;
 }
 
 
@@ -778,9 +1084,7 @@ footer {
 
     .counter-grid {
         grid-template-columns:
-            minmax(0, 1fr)
-            26px
-            minmax(0, 1fr);
+            minmax(0, 1fr) 26px minmax(0, 1fr);
 
         grid-template-areas:
             "heute diamant1 gestern"
@@ -788,8 +1092,6 @@ footer {
             "gesamt diamant3 aufrufe";
 
         grid-template-rows: auto 20px auto;
-
-        width: 100%;
         margin: 16px 0 20px;
     }
 
@@ -840,6 +1142,11 @@ footer {
     .counter-diamond svg {
         width: 16px;
         height: 16px;
+    }
+
+    .management-buttons {
+        grid-template-columns: 1fr;
+        gap: 9px;
     }
 }
 
@@ -893,22 +1200,50 @@ footer {
     }
 
     .page-row {
-        grid-template-columns: 85px 1fr 40px;
-        gap: 8px;
+        grid-template-columns: 98px minmax(0, 1fr) 30px;
+        gap: 9px;
+        padding: 7px 0;
     }
 
     .page-name {
-        font-size: 8px;
+        font-size: 7px;
+        white-space: normal;
+    }
+
+    .page-count {
+        font-size: 12px;
+    }
+
+    .page-fill::after {
+        width: 10px;
+        height: 10px;
     }
 
     .admin-toolbar button {
         font-size: 8px;
         padding: 9px 8px;
     }
+
+    .device-entry {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+
+    .device-entry button {
+        justify-self: start;
+    }
+
+    .device-form input,
+    .device-form button {
+        width: 100%;
+    }
+
+    .device-form input {
+        min-width: 0;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-
     *,
     *::before,
     *::after {
@@ -917,25 +1252,18 @@ footer {
 }
 
 </style>
-
 </head>
 
 <body>
 
-
-<!-- ==================================================
-     DIAMANT-VORLAGE
-     ================================================== -->
+<!-- DIAMANT-VORLAGE -->
 
 <svg class="diamond-definitions"
      xmlns="http://www.w3.org/2000/svg"
      aria-hidden="true">
 
     <defs>
-
-        <symbol id="rmbDiamond"
-                viewBox="0 0 40 36">
-
+        <symbol id="rmbDiamond" viewBox="0 0 40 36">
             <g stroke="#d7e8f7"
                stroke-width=".6"
                stroke-linejoin="round">
@@ -965,54 +1293,36 @@ footer {
                          M20 8 L13 12
                          M20 8 L27 12"
                       fill="none"/>
-
             </g>
-
         </symbol>
-
     </defs>
 
 </svg>
 
-
 <header>
-
     <a href="index.html">
-
         <img src="rmb-banner.png" alt="R.M.B.">
-
     </a>
-
 </header>
 
-
 <nav>
-
     <a href="index.html">STARTSEITE</a>
     <a href="music.html">MUSIK</a>
     <a href="upcoming.html">VORSCHAU</a>
     <a href="about.html">ÜBER MICH</a>
     <a href="contact.html">KONTAKT</a>
-
 </nav>
-
 
 <main>
 
 <h1>BESUCHERSTATISTIK</h1>
 
-<div id="statusMessage"
-     class="status"
-     role="status">
-
+<div id="statusMessage" class="status" role="status">
     Administratorzugang wird geprüft …
-
 </div>
 
 
-<!-- ==================================================
-     GESCHÜTZTER ZUGANG
-     ================================================== -->
+<!-- GESCHÜTZTER ZUGANG -->
 
 <section id="accessDenied"
          class="panel access-panel"
@@ -1021,66 +1331,47 @@ footer {
     <h2>GESCHÜTZTER BEREICH</h2>
 
     <p>
-
         Diese Statistik steht ausschließlich
         dem Administrator zur Verfügung.
-
     </p>
 
     <a href="contact.html#guestbook">
-
         ZUR ADMINISTRATOR-ANMELDUNG
-
     </a>
 
 </section>
 
 
-<!-- ==================================================
-     PRIVATER STATISTIKBEREICH
-     ================================================== -->
+<!-- PRIVATER STATISTIKBEREICH -->
 
 <div id="dashboard" hidden>
 
     <div class="admin-status">
-
         ● ADMINISTRATORZUGANG AKTIV
-
     </div>
 
     <div class="toolbar admin-toolbar">
 
         <button id="refreshButton" type="button">
-
             AKTUALISIEREN
-
         </button>
 
         <button id="backButton" type="button">
-
             ZURÜCK ZUM GÄSTEBUCH
-
         </button>
 
         <button id="logoutButton" type="button">
-
             ABMELDEN
-
         </button>
 
     </div>
 
 
-    <!-- ==============================================
-         VIER DIGITALE HAUPTZÄHLER
-         ============================================== -->
+    <!-- VIER DIGITALE HAUPTZÄHLER -->
 
     <section class="counter-grid">
 
-        <!-- ZÄHLER 1 -->
-
         <div class="counter counter-today">
-
             <div class="counter-inner">
 
                 <span class="corner tl"></span>
@@ -1089,9 +1380,7 @@ footer {
                 <span class="corner br"></span>
 
                 <div class="counter-label">
-
                     BESUCHER HEUTE
-
                 </div>
 
                 <div id="visitorsToday"
@@ -1105,28 +1394,16 @@ footer {
                 </div>
 
             </div>
-
         </div>
-
-
-        <!-- DIAMANT 1 -->
 
         <div class="counter-diamond diamond-one"
              aria-hidden="true">
-
             <svg viewBox="0 0 40 36">
-
                 <use href="#rmbDiamond"></use>
-
             </svg>
-
         </div>
 
-
-        <!-- ZÄHLER 2 -->
-
         <div class="counter counter-yesterday">
-
             <div class="counter-inner">
 
                 <span class="corner tl"></span>
@@ -1135,9 +1412,7 @@ footer {
                 <span class="corner br"></span>
 
                 <div class="counter-label">
-
                     BESUCHER GESTERN
-
                 </div>
 
                 <div id="visitorsYesterday"
@@ -1151,28 +1426,16 @@ footer {
                 </div>
 
             </div>
-
         </div>
-
-
-        <!-- DIAMANT 2 -->
 
         <div class="counter-diamond diamond-two"
              aria-hidden="true">
-
             <svg viewBox="0 0 40 36">
-
                 <use href="#rmbDiamond"></use>
-
             </svg>
-
         </div>
 
-
-        <!-- ZÄHLER 3 -->
-
         <div class="counter counter-total">
-
             <div class="counter-inner">
 
                 <span class="corner tl"></span>
@@ -1181,9 +1444,7 @@ footer {
                 <span class="corner br"></span>
 
                 <div class="counter-label">
-
                     BESUCHER GESAMT
-
                 </div>
 
                 <div id="visitorsTotal"
@@ -1193,34 +1454,20 @@ footer {
                 </div>
 
                 <div class="counter-date">
-
                     Summe der Tagesbesucher
-
                 </div>
 
             </div>
-
         </div>
-
-
-        <!-- DIAMANT 3 -->
 
         <div class="counter-diamond diamond-three"
              aria-hidden="true">
-
             <svg viewBox="0 0 40 36">
-
                 <use href="#rmbDiamond"></use>
-
             </svg>
-
         </div>
 
-
-        <!-- ZÄHLER 4 -->
-
         <div class="counter counter-views">
-
             <div class="counter-inner">
 
                 <span class="corner tl"></span>
@@ -1229,9 +1476,7 @@ footer {
                 <span class="corner br"></span>
 
                 <div class="counter-label">
-
                     SEITENAUFRUFE
-
                 </div>
 
                 <div id="pageViewsTotal"
@@ -1240,22 +1485,17 @@ footer {
                      aria-label="Seitenaufrufe: noch nicht geladen">
                 </div>
 
-                <div class="counter-date">
-
+                <div id="viewsSince" class="counter-date">
                     Seit Beginn
-
                 </div>
 
             </div>
-
         </div>
 
     </section>
 
 
-    <!-- ==============================================
-         BESUCHERVERLAUF
-         ============================================== -->
+    <!-- BESUCHERVERLAUF -->
 
     <section class="panel visitor-history">
 
@@ -1267,15 +1507,10 @@ footer {
                     aria-label="Auswertungszeitraum">
 
                 <option value="7">Letzte 7 Tage</option>
-
                 <option value="30">Letzte 30 Tage</option>
-
                 <option value="month">Aktueller Monat</option>
-
                 <option value="year">Aktuelles Jahr</option>
-
-                <option value="all">Gesamter Zeitraum</option>
-
+                <option value="all">Gesamter Zählzeitraum</option>
                 <option value="custom">Individueller Zeitraum</option>
 
             </select>
@@ -1287,17 +1522,13 @@ footer {
              hidden>
 
             <label for="startDate">Von</label>
-
             <input id="startDate" type="date">
 
             <label for="endDate">Bis</label>
-
             <input id="endDate" type="date">
 
             <button id="applyRange" type="button">
-
                 ANWENDEN
-
             </button>
 
         </div>
@@ -1309,25 +1540,16 @@ footer {
         <div class="period-totals">
 
             <div>
-
                 <span>BESUCHER IM ZEITRAUM</span>
-
                 <strong id="periodVisitors">—</strong>
-
             </div>
 
             <div>
-
                 <span>AUFRUFE IM ZEITRAUM</span>
-
                 <strong id="periodViews">—</strong>
-
             </div>
 
         </div>
-
-
-        <!-- ANKLICKBARE KURVENAUSWAHL -->
 
         <div class="chart-controls">
 
@@ -1337,9 +1559,7 @@ footer {
                     aria-pressed="true">
 
                 <span class="indicator"></span>
-
                 BESUCHER
-
                 <span class="check-indicator"
                       aria-hidden="true"></span>
 
@@ -1351,9 +1571,7 @@ footer {
                     aria-pressed="true">
 
                 <span class="indicator"></span>
-
                 SEITENAUFRUFE
-
                 <span class="check-indicator"
                       aria-hidden="true"></span>
 
@@ -1361,54 +1579,37 @@ footer {
 
         </div>
 
-
-        <!-- FLACHES LINIENDIAGRAMM -->
-
         <div class="chart-frame">
 
-            <div class="chart-scroll"
-                 id="chartScroll">
-
-                <div id="visitorChart"
-                     class="chart">
-                </div>
-
+            <div class="chart-scroll" id="chartScroll">
+                <div id="visitorChart" class="chart"></div>
             </div>
 
             <div id="chartSelection"
                  class="chart-selection"
                  aria-live="polite">
-
                 Tippe auf einen Kurvenpunkt,
                 um die Werte anzuzeigen.
-
             </div>
 
         </div>
 
         <div class="chart-note">
-
-            Besucher und Seitenaufrufe können
-            unabhängig voneinander ein- und
-            ausgeblendet werden.
-
+            Besucher und Seitenaufrufe können unabhängig
+            voneinander ein- und ausgeblendet werden.
         </div>
 
     </section>
 
 
-    <!-- ==============================================
-         SEITENSTATISTIK
-         ============================================== -->
+    <!-- SCHLANKE SEITENSTATISTIK -->
 
-    <section class="panel">
+    <section class="panel page-statistics-panel">
 
         <h2>SEITENSTATISTIK</h2>
 
         <div class="period-description">
-
             Seitenaufrufe im ausgewählten Zeitraum
-
         </div>
 
         <div id="pageStatistics"></div>
@@ -1416,65 +1617,203 @@ footer {
     </section>
 
 
-    <!-- ==============================================
-         BROWSER- UND GERÄTEVERWALTUNG
-         ============================================== -->
+    <!-- STATISTIKVERWALTUNG -->
 
-    <section class="panel">
+    <section class="panel statistics-management">
+
+        <h2>STATISTIKVERWALTUNG</h2>
+
+        <p id="livePeriodInfo" class="management-info">
+            Aktueller Zählzeitraum wird geladen …
+        </p>
+
+        <p id="lastResetInfo" class="management-info"></p>
+
+        <div class="management-buttons">
+
+            <button id="resetButton"
+                    class="reset-button"
+                    type="button"
+                    disabled>
+
+                ZWISCHENSTAND SPEICHERN &amp; ZURÜCKSETZEN
+
+            </button>
+
+            <a href="statistics-archive.html"
+               class="archive-button">
+
+                STATISTIKARCHIV
+
+            </a>
+
+        </div>
+
+
+        <!-- SICHERHEITSABFRAGE VOR NULLSTELLUNG -->
+
+        <div id="resetConfirmation"
+             class="reset-confirmation"
+             hidden>
+
+            <h3>ZWISCHENSTAND SPEICHERN?</h3>
+
+            <p>
+                Der aktuelle Zählzeitraum wird vollständig
+                im Statistikarchiv gespeichert.
+                Anschließend werden die laufenden
+                Besucherzahlen und Seitenaufrufe auf null gesetzt.
+            </p>
+
+            <div class="reset-values">
+
+                <div>
+                    <span>BESUCHER GESAMT</span>
+                    <strong id="resetVisitors">0</strong>
+                </div>
+
+                <div>
+                    <span>SEITENAUFRUFE</span>
+                    <strong id="resetViews">0</strong>
+                </div>
+
+            </div>
+
+            <p>
+                Historische Tages-, Wochen-, Monats-
+                und Jahresstatistiken sowie die dauerhaft
+                ausgeschlossenen Browser bleiben erhalten.
+                Bis zur Bestätigung neu erfasste Aufrufe
+                werden ebenfalls archiviert.
+            </p>
+
+            <div class="reset-confirmation-buttons">
+
+                <button id="confirmReset"
+                        class="confirm-button"
+                        type="button">
+
+                    SPEICHERN &amp; ZURÜCKSETZEN
+
+                </button>
+
+                <button id="cancelReset" type="button">
+                    ABBRECHEN
+                </button>
+
+            </div>
+
+        </div>
+
+        <div id="managementMessage"
+             class="management-message"
+             role="status">
+        </div>
+
+    </section>
+
+
+    <!-- BROWSER- UND GERÄTEVERWALTUNG -->
+
+    <section class="panel browser-management">
 
         <h2>BROWSER- UND GERÄTEVERWALTUNG</h2>
 
         <div class="device-info">
-
             Solange die Administratoranmeldung aktiv ist,
             werden eigene Seitenaufrufe nicht gezählt.
+        </div>
+
+        <div class="current-device-box">
+
+            <p id="currentDeviceInfo"
+               class="device-info">
+            </p>
+
+            <div class="current-device">
+                ● Administrator-Ausschluss aktiv
+            </div>
+
+            <div id="browserExclusionStatus"
+                 class="browser-exclusion-status">
+                Browserstatus wird geprüft …
+            </div>
+
+            <div id="deviceForm"
+                 class="device-form">
+
+                <input id="browserName"
+                       type="text"
+                       maxlength="100"
+                       placeholder="Eigene Bezeichnung, optional"
+                       aria-label="Bezeichnung des Browsers">
+
+                <button id="excludeBrowserButton"
+                        class="exclude-button"
+                        type="button"
+                        disabled>
+
+                    DIESEN BROWSER DAUERHAFT AUSSCHLIESSEN
+
+                </button>
+
+            </div>
 
         </div>
 
-        <p id="currentDeviceInfo"
-           class="device-info">
-        </p>
+        <div class="browser-list-heading">
 
-        <div class="current-device">
+            <h3>DAUERHAFT AUSGESCHLOSSENE BROWSER</h3>
 
-            ● Administrator-Ausschluss aktiv
+            <button id="refreshBrowsersButton"
+                    type="button">
+
+                AKTUALISIEREN
+
+            </button>
 
         </div>
 
-        <p class="device-info">
+        <div id="excludedBrowserList">
+            <div class="empty-list">
+                Browserliste wird geladen …
+            </div>
+        </div>
 
-            Die dauerhafte Verwaltung eigener Browser
-            wird separat ergänzt.
+        <div id="browserMessage"
+             class="management-message"
+             role="status">
+        </div>
 
-        </p>
+        <div class="browser-note">
+            Dauerhaft ausgeschlossene Browser werden
+            auch nach der Administratorabmeldung nicht gezählt.
+            Der Ausschluss gilt für den jeweiligen Browser.
+            Werden dessen gespeicherte Website-Daten gelöscht,
+            muss er erneut ausgeschlossen werden.
+            Bereits erfasste Aufrufe bleiben unverändert.
+        </div>
 
     </section>
 
     <div class="status">
-
         Die Besucherzahlen beruhen auf täglich wechselnden,
         serverseitigen Besucherkennungen.
         Besucherzahlen über mehrere Tage sind die Summe
         der jeweiligen Tagesbesucher und entsprechen
         nicht zwingend der Anzahl unterschiedlicher Personen.
-
     </div>
 
 </div>
 
 </main>
 
-
 <footer>
-
     R.M.B. · Unabhängige elektronische Musik
-
 </footer>
 
 
-<!-- ==================================================
-     JAVASCRIPT-FEHLERÜBERWACHUNG
-     ================================================== -->
+<!-- JAVASCRIPT-FEHLERÜBERWACHUNG -->
 
 <script>
 
@@ -1484,13 +1823,9 @@ window.RMBStatisticsWatchdog = setTimeout(() => {
 
     if (!window.RMBStatisticsReady) {
 
-        document.getElementById(
-            "statusMessage"
-        ).textContent =
-
-            "Die Administratorprüfung konnte nicht " +
-            "abgeschlossen werden. Bitte lade die " +
-            "Seite erneut.";
+        document.getElementById("statusMessage").textContent =
+            "Die Administratorprüfung konnte nicht abgeschlossen " +
+            "werden. Bitte lade die Seite erneut.";
 
     }
 
@@ -1502,7 +1837,7 @@ window.RMBStatisticsWatchdog = setTimeout(() => {
 <script type="module">
 
 /* =====================================================
-   GRUNDEINSTELLUNGEN
+   01 – GRUNDEINSTELLUNGEN
    ===================================================== */
 
 const ADMIN_UID = "z3NvAch8b4fQzgucRtBfk2I4o912";
@@ -1512,8 +1847,7 @@ const TIME_ZONE = "Europe/Berlin";
 const SDK =
     "https://www.gstatic.com/firebasejs/13.5.1/";
 
-const SVG_NS =
-    "http://www.w3.org/2000/svg";
+const SVG_NS = "http://www.w3.org/2000/svg";
 
 const PAGES = [
 
@@ -1533,11 +1867,21 @@ let firebaseAuth;
 
 let dailyStatistics = [];
 let pageStatistics = [];
+let excludedBrowsers = [];
 
-let loading = false;
+let periodStart = null;
+let lastReset = null;
+
 let loaded = false;
+let loading = false;
+let browserLoading = false;
+let browserBusy = false;
+let browserListReady = false;
+let resetBusy = false;
+
 let authGeneration = 0;
 let activeLoad = null;
+let activeBrowserLoad = null;
 
 let showVisitors = true;
 let showViews = true;
@@ -1547,7 +1891,7 @@ let resizeTimer = null;
 
 
 /* =====================================================
-   DIGITALE 7-SEGMENT-ANZEIGE
+   02 – DIGITALE 7-SEGMENT-ANZEIGE
    ===================================================== */
 
 const DIGITAL_SEGMENTS = [
@@ -1569,52 +1913,30 @@ const DIGITAL_SEGMENTS = [
 ];
 
 const DIGITAL_NUMBERS = {
-
     "0": [0,1,2,3,4,5],
-
     "1": [1,2],
-
     "2": [0,1,6,4,3],
-
     "3": [0,1,6,2,3],
-
     "4": [5,6,1,2],
-
     "5": [0,5,6,2,3],
-
     "6": [0,5,6,4,2,3],
-
     "7": [0,1,2],
-
     "8": [0,1,2,3,4,5,6],
-
     "9": [0,1,2,3,5,6],
-
     "-": [6]
-
 };
-
 
 function svgElement(tag, attributes = {}) {
 
-    const node = document.createElementNS(
-        SVG_NS,
-        tag
-    );
+    const node = document.createElementNS(SVG_NS, tag);
 
     for (const [key, value] of Object.entries(attributes)) {
-
-        node.setAttribute(
-            key,
-            String(value)
-        );
-
+        node.setAttribute(key, String(value));
     }
 
     return node;
 
 }
-
 
 function renderDigitalCounter(id, value, label) {
 
@@ -1623,25 +1945,19 @@ function renderDigitalCounter(id, value, label) {
     container.replaceChildren();
 
     const digits = value === null
-
         ? "------"
-
         : String(value).padStart(6, "0");
 
     const digitWidth = 36;
-
     const digitGap = 7;
 
     const totalWidth =
-
         digits.length * digitWidth +
-
         (digits.length - 1) * digitGap;
 
     const svg = svgElement("svg", {
 
         viewBox: `-3 -3 ${totalWidth + 6} 68`,
-
         "aria-hidden": "true"
 
     });
@@ -1651,7 +1967,6 @@ function renderDigitalCounter(id, value, label) {
         const group = svgElement("g", {
 
             transform:
-
                 `translate(${index * (digitWidth + digitGap)},0)`
 
         });
@@ -1660,25 +1975,17 @@ function renderDigitalCounter(id, value, label) {
 
         DIGITAL_SEGMENTS.forEach((points, segmentIndex) => {
 
-            const active =
+            const active = activeSegments.includes(segmentIndex);
 
-                activeSegments.includes(segmentIndex);
-
-            const polygon = svgElement("polygon", {
+            group.appendChild(svgElement("polygon", {
 
                 points,
 
-                class:
-
-                    active
-
+                class: active
                     ? "digital-segment active"
-
                     : "digital-segment"
 
-            });
-
-            group.appendChild(polygon);
+            }));
 
         });
 
@@ -1693,9 +2000,7 @@ function renderDigitalCounter(id, value, label) {
         "aria-label",
 
         value === null
-
             ? `${label}: noch nicht geladen`
-
             : `${label}: ${value}`
 
     );
@@ -1704,7 +2009,7 @@ function renderDigitalCounter(id, value, label) {
 
 
 /* =====================================================
-   DATUM UND UHRZEIT
+   03 – DATUM UND UHRZEIT
    ===================================================== */
 
 function dateKey(date = new Date()) {
@@ -1712,132 +2017,128 @@ function dateKey(date = new Date()) {
     const parts = new Intl.DateTimeFormat("de-DE", {
 
         timeZone: TIME_ZONE,
-
         year: "numeric",
-
         month: "2-digit",
-
         day: "2-digit"
 
     }).formatToParts(date);
 
     const get = type =>
-
         parts.find(part => part.type === type).value;
 
     return `${get("year")}-${get("month")}-${get("day")}`;
 
 }
 
-
 function shiftDay(key, amount) {
 
     const date = new Date(`${key}T12:00:00Z`);
 
-    date.setUTCDate(
-
-        date.getUTCDate() + amount
-
-    );
+    date.setUTCDate(date.getUTCDate() + amount);
 
     return date.toISOString().slice(0, 10);
 
 }
-
 
 function formatDate(key, options = {}) {
 
     return new Intl.DateTimeFormat("de-DE", {
 
         timeZone: TIME_ZONE,
-
         day: "2-digit",
-
         month: "2-digit",
-
         year: "numeric",
-
         ...options
 
-    }).format(
-
-        new Date(`${key}T12:00:00Z`)
-
-    );
+    }).format(new Date(`${key}T12:00:00Z`));
 
 }
-
 
 function weekdayName(key) {
 
     return new Intl.DateTimeFormat("de-DE", {
 
         timeZone: TIME_ZONE,
-
         weekday: "long"
 
-    }).format(
-
-        new Date(`${key}T12:00:00Z`)
-
-    );
+    }).format(new Date(`${key}T12:00:00Z`));
 
 }
 
+function formatTimestamp(value) {
+
+    if (!value) {
+        return "Unbekannt";
+    }
+
+    if (validDay(value)) {
+        return formatDate(value);
+    }
+
+    const date = new Date(value);
+
+    if (!Number.isFinite(date.getTime())) {
+        return "Unbekannt";
+    }
+
+    return date.toLocaleString("de-DE", {
+
+        timeZone: TIME_ZONE
+
+    }) + " Uhr";
+
+}
+
+function getPeriodStartDay() {
+
+    if (!periodStart) {
+        return null;
+    }
+
+    if (validDay(periodStart)) {
+        return periodStart;
+    }
+
+    const date = new Date(periodStart);
+
+    return Number.isFinite(date.getTime())
+        ? dateKey(date)
+        : null;
+
+}
 
 function renderCounterDate(id, key) {
 
     $(id).textContent =
-
         `${weekdayName(key)}, ${formatDate(key)}`;
 
 }
-
-
-/* =====================================================
-   STATISTIKWERTE PRÜFEN
-   ===================================================== */
 
 function validDay(value) {
 
     if (
 
         typeof value !== "string" ||
-
         !/^\d{4}-\d{2}-\d{2}$/.test(value)
 
     ) {
-
         return false;
-
     }
 
     const date = new Date(`${value}T12:00:00Z`);
 
     return Number.isFinite(date.getTime()) &&
-
         date.toISOString().slice(0, 10) === value;
 
 }
-
 
 function validCount(value) {
 
     const number = Number(value);
 
-    if (
+    if (!Number.isSafeInteger(number) || number < 0) {
 
-        !Number.isSafeInteger(number) ||
-
-        number < 0
-
-    ) {
-
-        throw new Error(
-
-            "Ungültiger Statistikwert."
-
-        );
+        throw new Error("Ungültiger Statistikwert.");
 
     }
 
@@ -1845,35 +2146,25 @@ function validCount(value) {
 
 }
 
-
 function sumVisitors(records) {
 
     return records.reduce(
-
-        (total, item) => total + item.visitors,
-
-        0
-
+        (total, item) => total + item.visitors, 0
     );
 
 }
 
-
 function sumPageViews(records) {
 
     return records.reduce(
-
-        (total, item) => total + item.page_views,
-
-        0
-
+        (total, item) => total + item.page_views, 0
     );
 
 }
 
 
 /* =====================================================
-   ADMINISTRATORZUGANG
+   04 – ADMINISTRATORZUGANG UND ANZEIGESTEUERUNG
    ===================================================== */
 
 function isAdmin() {
@@ -1882,97 +2173,137 @@ function isAdmin() {
 
 }
 
+function isCurrentAdministrator(generation) {
+
+    return isAdmin() && generation === authGeneration;
+
+}
+
+function setMessage(id, message = "", type = "") {
+
+    const element = $(id);
+
+    element.className = "management-message";
+
+    if (type) {
+        element.classList.add(type);
+    }
+
+    element.textContent = message;
+
+}
+
+function updateActionButtons() {
+
+    const administrator = isAdmin();
+
+    $("refreshButton").disabled =
+        !administrator || loading || resetBusy;
+
+    $("resetButton").disabled =
+        !administrator || !loaded || loading || resetBusy;
+
+    $("confirmReset").disabled =
+        !administrator || !loaded || loading || resetBusy;
+
+    $("cancelReset").disabled = resetBusy;
+
+    $("logoutButton").disabled =
+        resetBusy || browserBusy;
+
+    $("refreshBrowsersButton").disabled =
+        !administrator || browserLoading || browserBusy;
+
+    $("excludeBrowserButton").disabled =
+        !administrator ||
+        !browserListReady ||
+        browserLoading ||
+        browserBusy ||
+        resetBusy;
+
+    $("browserName").disabled =
+        browserLoading || browserBusy || resetBusy;
+
+    document.querySelectorAll(".remove-button").forEach(button => {
+
+        button.disabled =
+            !administrator ||
+            browserLoading ||
+            browserBusy ||
+            resetBusy;
+
+    });
+
+}
 
 function clearDashboard() {
 
     dailyStatistics = [];
-
     pageStatistics = [];
+    excludedBrowsers = [];
+
+    periodStart = null;
+    lastReset = null;
 
     loaded = false;
-
+    browserListReady = false;
     selectedChartIndex = null;
 
     $("dashboard").hidden = true;
+    $("resetConfirmation").hidden = true;
 
-    renderDigitalCounter(
-
-        "visitorsToday",
-
-        null,
-
-        "Besucher heute"
-
-    );
-
-    renderDigitalCounter(
-
-        "visitorsYesterday",
-
-        null,
-
-        "Besucher gestern"
-
-    );
-
-    renderDigitalCounter(
-
-        "visitorsTotal",
-
-        null,
-
-        "Besucher gesamt"
-
-    );
-
-    renderDigitalCounter(
-
-        "pageViewsTotal",
-
-        null,
-
-        "Seitenaufrufe"
-
-    );
+    renderDigitalCounter("visitorsToday", null, "Besucher heute");
+    renderDigitalCounter("visitorsYesterday", null, "Besucher gestern");
+    renderDigitalCounter("visitorsTotal", null, "Besucher gesamt");
+    renderDigitalCounter("pageViewsTotal", null, "Seitenaufrufe");
 
     $("periodVisitors").textContent = "—";
-
     $("periodViews").textContent = "—";
 
-    $("todayDate").replaceChildren();
-
-    $("yesterdayDate").replaceChildren();
+    $("todayDate").textContent = "";
+    $("yesterdayDate").textContent = "";
+    $("viewsSince").textContent = "Seit Beginn";
 
     $("visitorChart").replaceChildren();
-
     $("visitorChart").style.minWidth = "0";
 
     $("pageStatistics").replaceChildren();
+    $("excludedBrowserList").replaceChildren();
 
     $("currentDeviceInfo").textContent = "";
-
     $("periodDescription").textContent = "";
-
     $("chartSelection").textContent = "";
 
-}
+    $("livePeriodInfo").textContent = "";
+    $("lastResetInfo").textContent = "";
 
+    $("browserName").value = "";
+    $("deviceForm").hidden = false;
+
+    $("browserExclusionStatus").className =
+        "browser-exclusion-status";
+
+    $("browserExclusionStatus").textContent =
+        "Browserstatus wird geprüft …";
+
+    setMessage("managementMessage");
+    setMessage("browserMessage");
+
+    updateActionButtons();
+
+}
 
 function finishAccessCheck() {
 
     window.RMBStatisticsReady = true;
 
-    clearTimeout(
-
-        window.RMBStatisticsWatchdog
-
-    );
+    clearTimeout(window.RMBStatisticsWatchdog);
 
 }
 
 
 /* =====================================================
-   FIREBASE INITIALISIERUNG
+   05 – FIREBASE INITIALISIERUNG
    ===================================================== */
 
 async function start() {
@@ -1980,19 +2311,11 @@ async function start() {
     try {
 
         $("statusMessage").textContent =
-
             "Verbindung zur Besucherstatistik wird hergestellt …";
 
-        const [
-
-            firebaseApp,
-
-            authModule
-
-        ] = await Promise.all([
+        const [firebaseApp, authModule] = await Promise.all([
 
             import(SDK + "firebase-app.js"),
-
             import(SDK + "firebase-auth.js")
 
         ]);
@@ -2004,23 +2327,16 @@ async function start() {
         if (!window.RMBStatistics) {
 
             throw new Error(
-
-                "Das Modul zur Besuchererfassung " +
-
-                "konnte nicht geladen werden."
-
+                "Das Modul zur Besuchererfassung konnte nicht geladen werden."
             );
 
         }
 
         await window.RMBStatistics.initialize();
 
-        const app = firebaseApp.getApp();
-
-        auth = firebaseAuth.getAuth(app);
+        auth = firebaseAuth.getAuth(firebaseApp.getApp());
 
         $("statusMessage").textContent =
-
             "Administratorzugang wird geprüft …";
 
         firebaseAuth.onAuthStateChanged(
@@ -2032,13 +2348,11 @@ async function start() {
                 const generation = ++authGeneration;
 
                 finishAccessCheck();
-
                 clearDashboard();
 
                 if (!user || user.uid !== ADMIN_UID) {
 
                     $("accessDenied").hidden = false;
-
                     $("statusMessage").textContent = "";
 
                     return;
@@ -2046,38 +2360,49 @@ async function start() {
                 }
 
                 $("accessDenied").hidden = true;
-
                 $("dashboard").hidden = false;
 
-                try {
+                $("statusMessage").textContent =
+                    "Statistik wird geladen …";
 
-                    if (activeLoad) {
+                renderCurrentDevice();
 
-                        await activeLoad.catch(() => {});
+                await Promise.allSettled([
 
-                    }
+                    activeLoad,
+                    activeBrowserLoad
 
-                    if (
+                ].filter(Boolean));
 
-                        generation === authGeneration &&
-
-                        isAdmin()
-
-                    ) {
-
-                        await loadStatistics(generation);
-
-                    }
-
-                } catch (error) {
-
-                    if (generation === authGeneration) {
-
-                        showError(error);
-
-                    }
-
+                if (!isCurrentAdministrator(generation)) {
+                    return;
                 }
+
+                await Promise.allSettled([
+
+                    loadStatistics(generation).catch(error => {
+
+                        if (isCurrentAdministrator(generation)) {
+                            showError(error);
+                        }
+
+                    }),
+
+                    loadExcludedBrowsers(generation).catch(error => {
+
+                        if (isCurrentAdministrator(generation)) {
+
+                            setMessage(
+                                "browserMessage",
+                                errorMessage(error),
+                                "error"
+                            );
+
+                        }
+
+                    })
+
+                ]);
 
             },
 
@@ -2086,16 +2411,9 @@ async function start() {
                 ++authGeneration;
 
                 finishAccessCheck();
-
                 clearDashboard();
 
-                showError(
-
-                    error,
-
-                    "Administratorprüfung fehlgeschlagen."
-
-                );
+                showError(error, "Administratorprüfung fehlgeschlagen.");
 
             }
 
@@ -2106,11 +2424,8 @@ async function start() {
         finishAccessCheck();
 
         showError(
-
             error,
-
             "Die Besucherstatistik konnte nicht gestartet werden."
-
         );
 
     }
@@ -2119,190 +2434,104 @@ async function start() {
 
 
 /* =====================================================
-   STATISTIKDATEN VON CLOUDFLARE LADEN
+   06 – LIVE-STATISTIK VON CLOUDFLARE LADEN
    ===================================================== */
 
-function loadStatistics(
+function loadStatistics(generation = authGeneration) {
 
-    generation = authGeneration
-
-) {
-
-    if (!isAdmin()) {
-
+    if (!isCurrentAdministrator(generation)) {
         return Promise.resolve();
-
     }
 
     if (activeLoad) {
-
         return activeLoad;
-
     }
 
     loading = true;
+    updateActionButtons();
 
-    $("refreshButton").disabled = true;
-
-    $("statusMessage").textContent =
-
-        "Statistik wird geladen …";
+    $("statusMessage").textContent = "Statistik wird geladen …";
 
     activeLoad = (async () => {
 
-        const data = await window.RMBStatistics
+        const data = await window.RMBStatistics.readStatistics();
 
-            .readStatistics();
-
-        if (
-
-            !isAdmin() ||
-
-            generation !== authGeneration
-
-        ) {
-
+        if (!isCurrentAdministrator(generation)) {
             return;
-
         }
 
         if (
 
             data?.success !== true ||
-
             !Array.isArray(data.daily) ||
-
             !Array.isArray(data.pages)
 
         ) {
 
             throw new Error(
-
-                "Die Statistikdaten haben ein " +
-
-                "unerwartetes Format."
-
+                "Die Statistikdaten haben ein unerwartetes Format."
             );
 
         }
 
-        const validPages = new Set(
+        const validPages = new Set(PAGES.map(([key]) => key));
 
-            PAGES.map(([key]) => key)
+        const newDaily = data.daily.map(item => {
 
-        );
-
-        const newDailyStatistics = data.daily.map(
-
-            item => {
-
-                if (!validDay(item.day)) {
-
-                    throw new Error(
-
-                        "Ungültiges Statistikdatum."
-
-                    );
-
-                }
-
-                return {
-
-                    day: item.day,
-
-                    visitors: validCount(
-
-                        item.visitors
-
-                    ),
-
-                    page_views: validCount(
-
-                        item.page_views
-
-                    )
-
-                };
-
+            if (!validDay(item.day)) {
+                throw new Error("Ungültiges Statistikdatum.");
             }
 
-        ).sort(
+            return {
+                day: item.day,
+                visitors: validCount(item.visitors),
+                page_views: validCount(item.page_views)
+            };
 
-            (a, b) => a.day.localeCompare(b.day)
+        }).sort((a, b) => a.day.localeCompare(b.day));
 
-        );
+        const newPages = data.pages.map(item => {
 
-        const newPageStatistics = data.pages.map(
-
-            item => {
-
-                if (
-
-                    !validDay(item.day) ||
-
-                    !validPages.has(item.page)
-
-                ) {
-
-                    throw new Error(
-
-                        "Ungültige Seitenstatistik."
-
-                    );
-
-                }
-
-                return {
-
-                    day: item.day,
-
-                    page: item.page,
-
-                    page_views: validCount(
-
-                        item.page_views
-
-                    )
-
-                };
-
+            if (!validDay(item.day) || !validPages.has(item.page)) {
+                throw new Error("Ungültige Seitenstatistik.");
             }
 
-        );
+            return {
+                day: item.day,
+                page: item.page,
+                page_views: validCount(item.page_views)
+            };
 
-        dailyStatistics = newDailyStatistics;
+        });
 
-        pageStatistics = newPageStatistics;
+        dailyStatistics = newDaily;
+        pageStatistics = newPages;
+
+        periodStart =
+            typeof data.periodStart === "string"
+                ? data.periodStart
+                : null;
+
+        lastReset =
+            typeof data.lastReset === "string"
+                ? data.lastReset
+                : null;
 
         loaded = true;
 
         renderDashboard();
 
         $("statusMessage").textContent =
-
-            "Zuletzt aktualisiert: " +
-
-            new Date().toLocaleString(
-
-                "de-DE",
-
-                {
-
-                    timeZone: TIME_ZONE
-
-                }
-
-            ) +
-
-            " Uhr";
+            "Zuletzt aktualisiert: " + formatTimestamp(
+                new Date().toISOString()
+            );
 
     })().finally(() => {
 
         loading = false;
-
         activeLoad = null;
 
-        $("refreshButton").disabled = false;
+        updateActionButtons();
 
     });
 
@@ -2312,132 +2541,87 @@ function loadStatistics(
 
 
 /* =====================================================
-   VIER DIGITALE HAUPTZÄHLER
+   07 – VIER DIGITALE HAUPTZÄHLER
    ===================================================== */
 
 function renderCounters() {
 
     const today = dateKey();
-
     const yesterday = shiftDay(today, -1);
 
-    const todayRecords = dailyStatistics.filter(
+    const todayRecords =
+        dailyStatistics.filter(item => item.day === today);
 
-        item => item.day === today
-
-    );
-
-    const yesterdayRecords = dailyStatistics.filter(
-
-        item => item.day === yesterday
-
-    );
+    const yesterdayRecords =
+        dailyStatistics.filter(item => item.day === yesterday);
 
     renderDigitalCounter(
-
         "visitorsToday",
-
         sumVisitors(todayRecords),
-
         "Besucher heute"
-
     );
 
     renderDigitalCounter(
-
         "visitorsYesterday",
-
         sumVisitors(yesterdayRecords),
-
         "Besucher gestern"
-
     );
 
     renderDigitalCounter(
-
         "visitorsTotal",
-
         sumVisitors(dailyStatistics),
-
         "Besucher gesamt"
-
     );
 
     renderDigitalCounter(
-
         "pageViewsTotal",
-
         sumPageViews(dailyStatistics),
-
         "Seitenaufrufe"
-
     );
 
-    renderCounterDate(
+    renderCounterDate("todayDate", today);
+    renderCounterDate("yesterdayDate", yesterday);
 
-        "todayDate",
-
-        today
-
-    );
-
-    renderCounterDate(
-
-        "yesterdayDate",
-
-        yesterday
-
-    );
+    $("viewsSince").textContent =
+        lastReset ? "Seit letzter Nullstellung" : "Seit Beginn";
 
 }
 
 
 /* =====================================================
-   AUSWERTUNGSZEITRAUM
+   08 – AUSWERTUNGSZEITRAUM
    ===================================================== */
 
 function getSelectedRange() {
 
     const today = dateKey();
 
-    const selection = $("periodSelect").value;
-
     let start = shiftDay(today, -6);
-
     let end = today;
 
-    switch (selection) {
+    switch ($("periodSelect").value) {
 
         case "30":
-
             start = shiftDay(today, -29);
-
             break;
 
         case "month":
-
             start = today.slice(0, 7) + "-01";
-
             break;
 
         case "year":
-
             start = today.slice(0, 4) + "-01-01";
-
             break;
 
         case "all":
-
-            start = dailyStatistics[0]?.day || today;
-
+            start = getPeriodStartDay() ||
+                dailyStatistics[0]?.day ||
+                today;
             break;
 
         case "custom":
-
             start = $("startDate").value;
-
             end = $("endDate").value;
-
             break;
 
     }
@@ -2445,151 +2629,75 @@ function getSelectedRange() {
     if (
 
         !validDay(start) ||
-
         !validDay(end) ||
-
         start > end ||
-
         end > today
 
     ) {
-
         return null;
-
     }
 
-    return {
-
-        start,
-
-        end
-
-    };
+    return { start, end };
 
 }
 
 
 /* =====================================================
-   DATEN FÜR DAS LINIENDIAGRAMM AUFBEREITEN
+   09 – DIAGRAMMDATEN AUFBEREITEN
    ===================================================== */
 
 function createChartGroups(records, range) {
 
     const dayCount = Math.round(
 
-        (
-
-            Date.parse(range.end) -
-
-            Date.parse(range.start)
-
-        ) / 86400000
+        (Date.parse(range.end) - Date.parse(range.start)) /
+        86400000
 
     ) + 1;
 
-    const groupSize = Math.max(
-
-        1,
-
-        Math.ceil(dayCount / 60)
-
-    );
+    const groupSize = Math.max(1, Math.ceil(dayCount / 60));
 
     const groups = [];
 
-    for (
+    for (let offset = 0; offset < dayCount; offset += groupSize) {
 
-        let offset = 0;
-
-        offset < dayCount;
-
-        offset += groupSize
-
-    ) {
-
-        const start = shiftDay(
-
-            range.start,
-
-            offset
-
-        );
+        const start = shiftDay(range.start, offset);
 
         const end = shiftDay(
 
             range.start,
-
-            Math.min(
-
-                offset + groupSize - 1,
-
-                dayCount - 1
-
-            )
+            Math.min(offset + groupSize - 1, dayCount - 1)
 
         );
 
         const groupRecords = records.filter(
 
-            item =>
-
-                item.day >= start &&
-
-                item.day <= end
+            item => item.day >= start && item.day <= end
 
         );
 
         groups.push({
 
             start,
-
             end,
-
             visitors: sumVisitors(groupRecords),
-
             views: sumPageViews(groupRecords)
 
         });
 
     }
 
-    return {
-
-        groups,
-
-        groupSize
-
-    };
+    return { groups, groupSize };
 
 }
 
-
-/* =====================================================
-   DIAGRAMM-HILFSFUNKTIONEN
-   ===================================================== */
-
-function chartText(
-
-    x,
-
-    y,
-
-    content,
-
-    className,
-
-    anchor = "middle"
-
-) {
+function chartText(x, y, content, className, anchor = "middle") {
 
     const text = svgElement("text", {
 
         x,
-
         y,
-
         class: className,
-
         "text-anchor": anchor
 
     });
@@ -2600,86 +2708,42 @@ function chartText(
 
 }
 
-
 function calculateAxis(maxValue) {
 
-    const rawStep = Math.max(
-
-        1,
-
-        maxValue / 5
-
-    );
+    const rawStep = Math.max(1, maxValue / 5);
 
     const power = Math.pow(
-
         10,
-
         Math.floor(Math.log10(rawStep))
-
     );
 
     const fraction = rawStep / power;
 
-    let niceFraction;
+    const niceFraction =
+        fraction <= 1 ? 1 :
+        fraction <= 2 ? 2 :
+        fraction <= 5 ? 5 : 10;
 
-    if (fraction <= 1) {
-
-        niceFraction = 1;
-
-    } else if (fraction <= 2) {
-
-        niceFraction = 2;
-
-    } else if (fraction <= 5) {
-
-        niceFraction = 5;
-
-    } else {
-
-        niceFraction = 10;
-
-    }
-
-    const step = Math.max(
-
-        1,
-
-        niceFraction * power
-
-    );
+    const step = Math.max(1, niceFraction * power);
 
     return {
 
         step,
 
         maximum: Math.max(
-
             step * 5,
-
             Math.ceil(maxValue / step) * step
-
         )
 
     };
 
 }
 
-
 function shortChartDate(key) {
 
-    return formatDate(key, {
-
-        year: undefined
-
-    });
+    return formatDate(key, { year: undefined });
 
 }
-
-
-/* =====================================================
-   KURVENPUNKT ANZEIGEN
-   ===================================================== */
 
 function showChartPoint(group) {
 
@@ -2705,9 +2769,7 @@ function showChartPoint(group) {
 
         visitors.className = "selected-visitors";
 
-        visitors.textContent =
-
-            `● Besucher: ${group.visitors}`;
+        visitors.textContent = `● Besucher: ${group.visitors}`;
 
         container.appendChild(visitors);
 
@@ -2719,9 +2781,7 @@ function showChartPoint(group) {
 
         views.className = "selected-views";
 
-        views.textContent =
-
-            `● Seitenaufrufe: ${group.views}`;
+        views.textContent = `● Seitenaufrufe: ${group.views}`;
 
         container.appendChild(views);
 
@@ -2731,13 +2791,12 @@ function showChartPoint(group) {
 
 
 /* =====================================================
-   BREITES, FLACHES UND INTERAKTIVES LINIENDIAGRAMM
+   10 – INTERAKTIVES LINIENDIAGRAMM
    ===================================================== */
 
 function renderChart(records, range) {
 
     const chart = $("visitorChart");
-
     const scroll = $("chartScroll");
 
     chart.replaceChildren();
@@ -2751,7 +2810,6 @@ function renderChart(records, range) {
         message.className = "chart-empty";
 
         message.textContent =
-
             "Bitte Besucher oder Seitenaufrufe auswählen.";
 
         chart.appendChild(message);
@@ -2762,18 +2820,11 @@ function renderChart(records, range) {
 
     }
 
-    const {
-
-        groups,
-
-        groupSize
-
-    } = createChartGroups(records, range);
+    const { groups, groupSize } = createChartGroups(records, range);
 
     if (groupSize > 1) {
 
         $("periodDescription").textContent +=
-
             " · Zusammengefasste Zeitabschnitte";
 
     }
@@ -2783,74 +2834,38 @@ function renderChart(records, range) {
     for (const group of groups) {
 
         if (showVisitors) {
-
             visibleValues.push(group.visitors);
-
         }
 
         if (showViews) {
-
             visibleValues.push(group.views);
-
         }
 
     }
 
-    const maxValue = Math.max(
+    const axis = calculateAxis(Math.max(1, ...visibleValues));
 
-        1,
-
-        ...visibleValues
-
-    );
-
-    const axis = calculateAxis(maxValue);
-
-    const availableWidth = Math.max(
-
-        280,
-
-        scroll.clientWidth
-
-    );
+    const availableWidth = Math.max(280, scroll.clientWidth);
 
     const mobile = window.innerWidth <= 600;
 
-    const pointSpacing = mobile ? 65 : 90;
-
     const minimumWidth =
+        groups.length * (mobile ? 65 : 90) + 30;
 
-        groups.length * pointSpacing + 30;
-
-    const width = Math.max(
-
-        availableWidth,
-
-        minimumWidth
-
-    );
-
-
-    /* KOMPAKTE DIAGRAMMHÖHE */
+    const width = Math.max(availableWidth, minimumWidth);
 
     const height = mobile ? 175 : 185;
 
     const left = Math.max(
-
         42,
-
         String(axis.maximum).length * 8 + 14
-
     );
 
     const right = 18;
-
     const top = 12;
-
     const bottom = height - 40;
 
     const plotWidth = width - left - right;
-
     const plotHeight = bottom - top;
 
     chart.style.minWidth = `${width}px`;
@@ -2858,126 +2873,72 @@ function renderChart(records, range) {
     const svg = svgElement("svg", {
 
         width,
-
         height,
 
         viewBox: `0 0 ${width} ${height}`,
 
         role: "group",
 
-        "aria-label":
-
-            "Diagramm für Besucher und Seitenaufrufe"
+        "aria-label": "Diagramm für Besucher und Seitenaufrufe"
 
     });
 
     const pointX = index =>
-
-        left +
-
-        plotWidth *
-
-        (
-
-            (index + .5) /
-
-            Math.max(1, groups.length)
-
-        );
+        left + plotWidth * ((index + .5) / groups.length);
 
     const pointY = value =>
-
-        bottom -
-
-        (value / axis.maximum) * plotHeight;
+        bottom - (value / axis.maximum) * plotHeight;
 
 
-    /* WAAGERECHTES RASTER */
+    /* Waagerechtes Raster */
 
-    for (
-
-        let value = 0;
-
-        value <= axis.maximum;
-
-        value += axis.step
-
-    ) {
+    for (let value = 0; value <= axis.maximum; value += axis.step) {
 
         const y = pointY(value);
 
-        svg.appendChild(
+        svg.appendChild(svgElement("line", {
 
-            svgElement("line", {
+            x1: left,
+            y1: y,
+            x2: width - right,
+            y2: y,
+            class: "chart-grid-line"
 
-                x1: left,
+        }));
 
-                y1: y,
+        svg.appendChild(chartText(
 
-                x2: width - right,
+            left - 10,
+            y + 3,
+            String(value),
+            "chart-axis-label",
+            "end"
 
-                y2: y,
-
-                class: "chart-grid-line"
-
-            })
-
-        );
-
-        svg.appendChild(
-
-            chartText(
-
-                left - 10,
-
-                y + 3,
-
-                String(value),
-
-                "chart-axis-label",
-
-                "end"
-
-            )
-
-        );
+        ));
 
     }
 
 
-    /* SENKRECHTES RASTER UND DATUM */
+    /* Senkrechtes Raster und Beschriftung */
 
     groups.forEach((group, index) => {
 
         const x = pointX(index);
 
-        svg.appendChild(
+        svg.appendChild(svgElement("line", {
 
-            svgElement("line", {
+            x1: x,
+            y1: top,
+            x2: x,
+            y2: bottom,
+            class: "chart-grid-line"
 
-                x1: x,
-
-                y1: top,
-
-                x2: x,
-
-                y2: bottom,
-
-                class: "chart-grid-line"
-
-            })
-
-        );
+        }));
 
         const actualDays = Math.round(
 
-            (
-
-                Date.parse(group.end) -
-
-                Date.parse(group.start)
-
-            ) / 86400000
+            (Date.parse(group.end) - Date.parse(group.start)) /
+            86400000
 
         ) + 1;
 
@@ -2993,190 +2954,113 @@ function renderChart(records, range) {
 
             : `${shortChartDate(group.start)}–${shortChartDate(group.end)}`;
 
-        svg.appendChild(
+        svg.appendChild(chartText(
 
-            chartText(
+            x,
+            bottom + 16,
+            dayLabel,
+            "chart-day-label"
 
-                x,
+        ));
 
-                bottom + 16,
+        svg.appendChild(chartText(
 
-                dayLabel,
+            x,
+            bottom + 29,
+            dateLabel,
+            "chart-date-label"
 
-                "chart-day-label"
-
-            )
-
-        );
-
-        svg.appendChild(
-
-            chartText(
-
-                x,
-
-                bottom + 29,
-
-                dateLabel,
-
-                "chart-date-label"
-
-            )
-
-        );
+        ));
 
     });
 
 
-    /* DIAGRAMM-ACHSEN */
+    /* Diagrammachsen */
 
-    svg.appendChild(
+    svg.appendChild(svgElement("line", {
 
-        svgElement("line", {
+        x1: left,
+        y1: top,
+        x2: left,
+        y2: bottom,
+        class: "chart-axis-line"
 
-            x1: left,
+    }));
 
-            y1: top,
+    svg.appendChild(svgElement("line", {
 
-            x2: left,
+        x1: left,
+        y1: bottom,
+        x2: width - right,
+        y2: bottom,
+        class: "chart-axis-line"
 
-            y2: bottom,
-
-            class: "chart-axis-line"
-
-        })
-
-    );
-
-    svg.appendChild(
-
-        svgElement("line", {
-
-            x1: left,
-
-            y1: bottom,
-
-            x2: width - right,
-
-            y2: bottom,
-
-            class: "chart-axis-line"
-
-        })
-
-    );
+    }));
 
 
-    /* KURVEN ZEICHNEN */
+    /* Kurven zeichnen */
 
-    function drawSeries(
+    function drawSeries(key, lineClass, pointClass, color, label) {
 
-        key,
+        const points = groups.map((group, index) => ({
 
-        lineClass,
+            x: pointX(index),
+            y: pointY(group[key]),
+            value: group[key]
 
-        pointClass,
-
-        color,
-
-        label
-
-    ) {
-
-        const points = groups.map(
-
-            (group, index) => ({
-
-                x: pointX(index),
-
-                y: pointY(group[key]),
-
-                value: group[key]
-
-            })
-
-        );
+        }));
 
         if (points.length > 1) {
 
-            const linePath = points.map(
+            const linePath = points.map((point, index) =>
 
-                (point, index) =>
-
-                    `${index === 0 ? "M" : "L"}${point.x},${point.y}`
+                `${index === 0 ? "M" : "L"}${point.x},${point.y}`
 
             ).join(" ");
 
             const areaPath =
-
                 `M${points[0].x},${bottom} ` +
+                points.map(point =>
 
-                points.map(
-
-                    point =>
-
-                        `L${point.x},${point.y}`
+                    `L${point.x},${point.y}`
 
                 ).join(" ") +
-
                 ` L${points[points.length - 1].x},${bottom} Z`;
 
-            svg.appendChild(
+            svg.appendChild(svgElement("path", {
 
-                svgElement("path", {
+                d: areaPath,
+                fill: color,
+                opacity: ".035"
 
-                    d: areaPath,
+            }));
 
-                    fill: color,
+            svg.appendChild(svgElement("path", {
 
-                    opacity: ".035"
+                d: linePath,
+                class: lineClass
 
-                })
-
-            );
-
-            svg.appendChild(
-
-                svgElement("path", {
-
-                    d: linePath,
-
-                    class: lineClass
-
-                })
-
-            );
+            }));
 
         }
 
         points.forEach((point, index) => {
 
-            svg.appendChild(
+            svg.appendChild(svgElement("circle", {
 
-                svgElement("circle", {
+                cx: point.x,
+                cy: point.y,
+                r: 7,
+                fill: color,
+                opacity: ".12"
 
-                    cx: point.x,
-
-                    cy: point.y,
-
-                    r: 7,
-
-                    fill: color,
-
-                    opacity: ".12"
-
-                })
-
-            );
+            }));
 
             const circle = svgElement("circle", {
 
                 cx: point.x,
-
                 cy: point.y,
-
                 r: 3.8,
-
                 class: pointClass
 
             });
@@ -3184,9 +3068,7 @@ function renderChart(records, range) {
             const title = svgElement("title");
 
             title.textContent =
-
                 `${formatDate(groups[index].start)}: ` +
-
                 `${label} ${point.value}`;
 
             circle.appendChild(title);
@@ -3197,65 +3079,43 @@ function renderChart(records, range) {
 
     }
 
-
-    /* GRÜNE KURVE – SEITENAUFRUFE */
-
     if (showViews) {
 
         drawSeries(
-
             "views",
-
             "views-line",
-
             "views-point",
-
             "#75ffad",
-
             "Seitenaufrufe"
-
         );
 
     }
-
-
-    /* BLAUE KURVE – BESUCHER */
 
     if (showVisitors) {
 
         drawSeries(
-
             "visitors",
-
             "visitor-line",
-
             "visitor-point",
-
             "#a8d7ff",
-
             "Besucher"
-
         );
 
     }
 
 
-    /* SENKRECHTE AUSWAHLLINIE */
+    /* Auswahllinie */
 
     const crosshair = svgElement("line", {
 
         y1: top,
-
         y2: bottom,
-
         class: "chart-crosshair",
-
         visibility: "hidden"
 
     });
 
     svg.appendChild(crosshair);
-
 
     function selectPoint(index) {
 
@@ -3264,90 +3124,55 @@ function renderChart(records, range) {
         const x = pointX(index);
 
         crosshair.setAttribute("x1", x);
-
         crosshair.setAttribute("x2", x);
-
-        crosshair.setAttribute(
-
-            "visibility",
-
-            "visible"
-
-        );
+        crosshair.setAttribute("visibility", "visible");
 
         showChartPoint(groups[index]);
 
     }
 
 
-    /* ANKLICKBARE DIAGRAMMBEREICHE */
+    /* Anklickbare Bereiche */
 
-    const hitWidth =
-
-        plotWidth / Math.max(1, groups.length);
+    const hitWidth = plotWidth / groups.length;
 
     groups.forEach((group, index) => {
 
         const hit = svgElement("rect", {
 
             x: pointX(index) - hitWidth / 2,
-
             y: top,
-
             width: hitWidth,
-
             height: plotHeight,
 
             class: "chart-hit-area",
-
             tabindex: "0",
-
             role: "button",
 
             "aria-label":
-
                 `${formatDate(group.start)}, ` +
-
                 `Besucher ${group.visitors}, ` +
-
                 `Seitenaufrufe ${group.views}`
 
         });
 
-        hit.addEventListener("click", () => {
-
-            selectPoint(index);
-
-        });
+        hit.addEventListener("click", () => selectPoint(index));
 
         hit.addEventListener("pointerenter", event => {
 
             if (event.pointerType === "mouse") {
-
                 selectPoint(index);
-
             }
 
         });
 
-        hit.addEventListener("focus", () => {
-
-            selectPoint(index);
-
-        });
+        hit.addEventListener("focus", () => selectPoint(index));
 
         hit.addEventListener("keydown", event => {
 
-            if (
-
-                event.key === "Enter" ||
-
-                event.key === " "
-
-            ) {
+            if (event.key === "Enter" || event.key === " ") {
 
                 event.preventDefault();
-
                 selectPoint(index);
 
             }
@@ -3363,7 +3188,6 @@ function renderChart(records, range) {
     if (
 
         selectedChartIndex !== null &&
-
         selectedChartIndex < groups.length
 
     ) {
@@ -3373,10 +3197,7 @@ function renderChart(records, range) {
     } else {
 
         $("chartSelection").textContent =
-
-            "Tippe auf einen Kurvenpunkt, " +
-
-            "um die Werte anzuzeigen.";
+            "Tippe auf einen Kurvenpunkt, um die Werte anzuzeigen.";
 
     }
 
@@ -3384,7 +3205,7 @@ function renderChart(records, range) {
 
 
 /* =====================================================
-   WAAGERECHTE SEITENSTATISTIK
+   11 – SCHLANKE SEITENSTATISTIK
    ===================================================== */
 
 function renderPageStatistics(records) {
@@ -3398,24 +3219,12 @@ function renderPageStatistics(records) {
         label,
 
         count: sumPageViews(
-
-            records.filter(
-
-                item => item.page === key
-
-            )
-
+            records.filter(item => item.page === key)
         )
 
     }));
 
-    const max = Math.max(
-
-        1,
-
-        ...counts.map(item => item.count)
-
-    );
+    const max = Math.max(1, ...counts.map(item => item.count));
 
     for (const item of counts) {
 
@@ -3426,7 +3235,6 @@ function renderPageStatistics(records) {
         const name = document.createElement("div");
 
         name.className = "page-name";
-
         name.textContent = item.label;
 
         const track = document.createElement("div");
@@ -3436,38 +3244,28 @@ function renderPageStatistics(records) {
         track.setAttribute("role", "img");
 
         track.setAttribute(
-
             "aria-label",
-
             `${item.label}: ${item.count} Seitenaufrufe`
-
         );
 
         const fill = document.createElement("div");
 
-        fill.className = "page-fill";
+        fill.className = item.count === 0
 
-        fill.style.width =
+            ? "page-fill zero"
 
-            `${item.count / max * 100}%`;
+            : "page-fill";
+
+        fill.style.width = `${item.count / max * 100}%`;
 
         track.appendChild(fill);
 
         const count = document.createElement("div");
 
         count.className = "page-count";
-
         count.textContent = item.count;
 
-        row.append(
-
-            name,
-
-            track,
-
-            count
-
-        );
+        row.append(name, track, count);
 
         container.appendChild(row);
 
@@ -3477,129 +3275,668 @@ function renderPageStatistics(records) {
 
 
 /* =====================================================
-   AKTUELLEN ADMINISTRATOR-BROWSER ERKENNEN
+   12 – AKTUELLEN BROWSER ERKENNEN
    ===================================================== */
 
-function renderDevices() {
+function renderCurrentDevice() {
 
-    const ua = navigator.userAgent || "";
-
-    let browser = "Unbekannt";
-
-    let device = "Computer";
-
-    let operatingSystem = "Unbekannt";
-
-    if (/Edg|EdgiOS|EdgA/i.test(ua)) {
-
-        browser = "Microsoft Edge";
-
-    } else if (/OPR|Opera/i.test(ua)) {
-
-        browser = "Opera";
-
-    } else if (/Firefox|FxiOS/i.test(ua)) {
-
-        browser = "Firefox";
-
-    } else if (/Chrome|CriOS/i.test(ua)) {
-
-        browser = "Chrome";
-
-    } else if (/Safari/i.test(ua)) {
-
-        browser = "Safari";
-
-    }
-
-    if (
-
-        /iPad/i.test(ua) ||
-
-        (
-
-            navigator.platform === "MacIntel" &&
-
-            navigator.maxTouchPoints > 1
-
-        )
-
-    ) {
-
-        device = "iPad";
-
-        operatingSystem = "iPadOS";
-
-    } else if (/iPhone/i.test(ua)) {
-
-        device = "iPhone";
-
-        operatingSystem = "iOS";
-
-    } else if (/Android/i.test(ua)) {
-
-        device = /Mobile/i.test(ua)
-
-            ? "Smartphone"
-
-            : "Tablet";
-
-        operatingSystem = "Android";
-
-    } else if (/Windows/i.test(ua)) {
-
-        operatingSystem = "Windows";
-
-    } else if (/Macintosh|Mac OS/i.test(ua)) {
-
-        operatingSystem = "macOS";
-
-    } else if (/CrOS/i.test(ua)) {
-
-        operatingSystem = "ChromeOS";
-
-    } else if (/Linux/i.test(ua)) {
-
-        operatingSystem = "Linux";
-
-    }
+    const info = window.RMBStatistics.getBrowserInformation();
 
     $("currentDeviceInfo").textContent =
+        `Aktueller Browser: ${info.label}`;
 
-        "Aktueller Browser: " +
+    $("browserName").placeholder = info.label;
 
-        `${device} · ${browser} · ${operatingSystem}`;
+}
+
+function renderBrowserStatus() {
+
+    const status = $("browserExclusionStatus");
+
+    const currentId =
+        window.RMBStatistics.getCurrentExcludedBrowserId();
+
+    const current = excludedBrowsers.find(
+
+        browser => browser.id === currentId
+
+    );
+
+    status.className = "browser-exclusion-status";
+
+    if (!browserListReady) {
+
+        status.textContent =
+            "Der dauerhafte Browserstatus ist noch nicht bestätigt.";
+
+        $("deviceForm").hidden = false;
+
+        return;
+
+    }
+
+    if (current) {
+
+        status.classList.add("excluded");
+
+        status.textContent =
+            "● Dieser Browser ist dauerhaft ausgeschlossen.";
+
+        $("deviceForm").hidden = true;
+
+    } else {
+
+        status.textContent =
+            "○ Dieser Browser ist noch nicht dauerhaft ausgeschlossen.";
+
+        $("deviceForm").hidden = false;
+
+    }
 
 }
 
 
 /* =====================================================
-   STATISTIK DARSTELLEN
+   13 – AUSGESCHLOSSENE BROWSER DARSTELLEN
    ===================================================== */
 
-function renderDashboard() {
+function renderExcludedBrowsers() {
 
-    if (!isAdmin() || !loaded) {
+    const container = $("excludedBrowserList");
+
+    container.replaceChildren();
+
+    if (!excludedBrowsers.length) {
+
+        const empty = document.createElement("div");
+
+        empty.className = "empty-list";
+
+        empty.textContent =
+            "Es wurden noch keine Browser dauerhaft ausgeschlossen.";
+
+        container.appendChild(empty);
+
+        renderBrowserStatus();
+
+        updateActionButtons();
 
         return;
 
     }
 
-    renderCounters();
+    const currentId =
+        window.RMBStatistics.getCurrentExcludedBrowserId();
 
-    renderDevices();
+    for (const browser of excludedBrowsers) {
 
-    renderSelectedPeriod();
+        const entry = document.createElement("div");
+
+        entry.className = "device-entry";
+
+        const information = document.createElement("div");
+
+        const name = document.createElement("div");
+
+        name.className = "device-name";
+        name.textContent = browser.name || "Unbenannter Browser";
+
+        const details = document.createElement("div");
+
+        details.className = "device-details";
+
+        const deviceDescription = document.createElement("div");
+
+        deviceDescription.textContent = [
+
+            browser.device,
+            browser.browser,
+            browser.operatingSystem
+
+        ].filter(Boolean).join(" · ");
+
+        const created = document.createElement("div");
+
+        created.textContent =
+            "Ausgeschlossen seit: " +
+            formatTimestamp(browser.createdAt);
+
+        details.append(deviceDescription, created);
+
+        const status = document.createElement("div");
+
+        status.className = "device-active";
+
+        status.textContent = browser.id === currentId
+
+            ? "● DAUERHAFT AUSGESCHLOSSEN · AKTUELLER BROWSER"
+
+            : "● DAUERHAFT AUSGESCHLOSSEN";
+
+        information.append(name, details, status);
+
+        const remove = document.createElement("button");
+
+        remove.type = "button";
+        remove.className = "remove-button";
+        remove.textContent = "AUSSCHLUSS AUFHEBEN";
+
+        remove.addEventListener("click", () => {
+
+            removeBrowser(browser);
+
+        });
+
+        entry.append(information, remove);
+
+        container.appendChild(entry);
+
+    }
+
+    renderBrowserStatus();
+
+    updateActionButtons();
 
 }
 
 
+/* =====================================================
+   14 – BROWSERLISTE VON CLOUDFLARE LADEN
+   ===================================================== */
+
+function loadExcludedBrowsers(generation = authGeneration) {
+
+    if (!isCurrentAdministrator(generation)) {
+        return Promise.resolve();
+    }
+
+    if (activeBrowserLoad) {
+        return activeBrowserLoad;
+    }
+
+    browserLoading = true;
+
+    updateActionButtons();
+
+    activeBrowserLoad = (async () => {
+
+        const browsers =
+            await window.RMBStatistics.readExcludedBrowsers();
+
+        if (!isCurrentAdministrator(generation)) {
+            return;
+        }
+
+        if (!Array.isArray(browsers)) {
+
+            throw new Error(
+                "Die Browserliste konnte nicht geladen werden."
+            );
+
+        }
+
+        excludedBrowsers = browsers;
+
+        browserListReady = true;
+
+        renderExcludedBrowsers();
+
+    })().catch(error => {
+
+        if (isCurrentAdministrator(generation)) {
+
+            browserListReady = false;
+
+            renderBrowserStatus();
+
+            if (!excludedBrowsers.length) {
+
+                $("excludedBrowserList").textContent =
+                    "Die Browserliste konnte nicht geladen werden.";
+
+            }
+
+        }
+
+        throw error;
+
+    }).finally(() => {
+
+        browserLoading = false;
+        activeBrowserLoad = null;
+
+        updateActionButtons();
+
+    });
+
+    return activeBrowserLoad;
+
+}
+
+
+/* =====================================================
+   15 – AKTUELLEN BROWSER DAUERHAFT AUSSCHLIESSEN
+   ===================================================== */
+
+async function excludeCurrentBrowser() {
+
+    if (
+
+        !isAdmin() ||
+        !browserListReady ||
+        browserLoading ||
+        browserBusy ||
+        resetBusy
+
+    ) {
+        return;
+    }
+
+    const generation = authGeneration;
+
+    browserBusy = true;
+
+    updateActionButtons();
+
+    setMessage(
+        "browserMessage",
+        "Browserausschluss wird gespeichert …",
+        "warning"
+    );
+
+    let saved = false;
+
+    try {
+
+        await window.RMBStatistics.excludeCurrentBrowser(
+
+            $("browserName").value.trim()
+
+        );
+
+        saved = true;
+
+        if (!isCurrentAdministrator(generation)) {
+            return;
+        }
+
+        $("browserName").value = "";
+
+        await loadExcludedBrowsers(generation);
+
+        if (!isCurrentAdministrator(generation)) {
+            return;
+        }
+
+        setMessage(
+
+            "browserMessage",
+
+            "Dieser Browser ist jetzt dauerhaft von der " +
+            "Besucherzählung ausgeschlossen."
+
+        );
+
+    } catch (error) {
+
+        if (isCurrentAdministrator(generation)) {
+
+            setMessage(
+
+                "browserMessage",
+
+                saved
+
+                    ? "Der Ausschluss wurde gespeichert. " +
+                      "Die Browserliste konnte jedoch nicht " +
+                      "aktualisiert werden."
+
+                    : errorMessage(error),
+
+                saved ? "warning" : "error"
+
+            );
+
+        }
+
+    } finally {
+
+        browserBusy = false;
+
+        updateActionButtons();
+
+    }
+
+}
+
+
+/* =====================================================
+   16 – BROWSER-AUSSCHLUSS WIEDER AUFHEBEN
+   ===================================================== */
+
+async function removeBrowser(browser) {
+
+    if (!isAdmin() || browserBusy || browserLoading || resetBusy) {
+        return;
+    }
+
+    const confirmed = window.confirm(
+
+        `Möchtest du den Ausschluss von „${browser.name}“ aufheben?\n\n` +
+
+        "Dieser Browser wird nach der Administratorabmeldung " +
+        "wieder regulär in der Besucherstatistik berücksichtigt."
+
+    );
+
+    if (!confirmed) {
+        return;
+    }
+
+    const generation = authGeneration;
+
+    browserBusy = true;
+
+    updateActionButtons();
+
+    setMessage(
+        "browserMessage",
+        "Browserausschluss wird aufgehoben …",
+        "warning"
+    );
+
+    let removed = false;
+
+    try {
+
+        await window.RMBStatistics.removeExcludedBrowser(browser.id);
+
+        removed = true;
+
+        if (!isCurrentAdministrator(generation)) {
+            return;
+        }
+
+        await loadExcludedBrowsers(generation);
+
+        if (!isCurrentAdministrator(generation)) {
+            return;
+        }
+
+        setMessage(
+
+            "browserMessage",
+
+            `Der Ausschluss von „${browser.name}“ wurde aufgehoben.`
+
+        );
+
+    } catch (error) {
+
+        if (isCurrentAdministrator(generation)) {
+
+            setMessage(
+
+                "browserMessage",
+
+                removed
+
+                    ? "Der Ausschluss wurde aufgehoben. " +
+                      "Bitte aktualisiere die Browserliste."
+
+                    : errorMessage(error),
+
+                removed ? "warning" : "error"
+
+            );
+
+        }
+
+    } finally {
+
+        browserBusy = false;
+
+        updateActionButtons();
+
+    }
+
+}
+
+
+/* =====================================================
+   17 – AKTUELLEN ZÄHLZEITRAUM ANZEIGEN
+   ===================================================== */
+
+function renderManagementInfo() {
+
+    $("livePeriodInfo").textContent =
+
+        "Aktueller Zählzeitraum seit: " +
+
+        formatTimestamp(periodStart);
+
+    $("lastResetInfo").textContent = lastReset
+
+        ? "Letzte Nullstellung: " + formatTimestamp(lastReset)
+
+        : "Bisher wurde kein Zwischenstand zurückgesetzt.";
+
+    $("resetVisitors").textContent =
+        sumVisitors(dailyStatistics);
+
+    $("resetViews").textContent =
+        sumPageViews(dailyStatistics);
+
+}
+
+
+/* =====================================================
+   18 – ZWISCHENSTAND SPEICHERN UND ZURÜCKSETZEN
+   ===================================================== */
+
+function openResetConfirmation() {
+
+    if (!isAdmin() || !loaded || loading || resetBusy) {
+        return;
+    }
+
+    renderManagementInfo();
+
+    setMessage("managementMessage");
+
+    $("resetConfirmation").hidden = false;
+
+}
+
+function closeResetConfirmation() {
+
+    if (resetBusy) {
+        return;
+    }
+
+    $("resetConfirmation").hidden = true;
+
+}
+
+async function confirmResetStatistics() {
+
+    if (
+
+        !isAdmin() ||
+        !loaded ||
+        loading ||
+        resetBusy ||
+        browserBusy ||
+        $("resetConfirmation").hidden
+
+    ) {
+        return;
+    }
+
+    const generation = authGeneration;
+
+    resetBusy = true;
+
+    updateActionButtons();
+
+    setMessage(
+
+        "managementMessage",
+
+        "Zwischenstand wird archiviert und die Statistik zurückgesetzt …",
+
+        "warning"
+
+    );
+
+    let resetConfirmed = false;
+
+    try {
+
+        const result =
+            await window.RMBStatistics.saveAndResetStatistics();
+
+        if (result?.success !== true) {
+
+            throw new Error(
+                "Die Nullstellung wurde nicht bestätigt."
+            );
+
+        }
+
+        resetConfirmed = true;
+
+        if (!isCurrentAdministrator(generation)) {
+            return;
+        }
+
+        $("resetConfirmation").hidden = true;
+
+        loaded = false;
+
+        dailyStatistics = [];
+        pageStatistics = [];
+
+        renderDigitalCounter("visitorsToday", null, "Besucher heute");
+        renderDigitalCounter("visitorsYesterday", null, "Besucher gestern");
+        renderDigitalCounter("visitorsTotal", null, "Besucher gesamt");
+        renderDigitalCounter("pageViewsTotal", null, "Seitenaufrufe");
+
+        $("periodVisitors").textContent = "—";
+        $("periodViews").textContent = "—";
+
+        $("visitorChart").replaceChildren();
+        $("visitorChart").style.minWidth = "0";
+
+        $("pageStatistics").replaceChildren();
+
+        $("chartSelection").textContent = "";
+        $("periodDescription").textContent = "";
+
+        $("livePeriodInfo").textContent =
+            "Der neue Zählzeitraum wird geladen …";
+
+        $("lastResetInfo").textContent =
+            "Letzte Nullstellung: " +
+            formatTimestamp(result.resetAt);
+
+        selectedChartIndex = null;
+
+        $("periodSelect").value = "7";
+        $("customRange").hidden = true;
+        $("chartScroll").scrollLeft = 0;
+
+        setMessage(
+
+            "managementMessage",
+
+            "Der Zwischenstand wurde gespeichert. " +
+            "Ein neuer Zählzeitraum wurde gestartet."
+
+        );
+
+        await loadStatistics(generation);
+
+    } catch (error) {
+
+        if (isCurrentAdministrator(generation)) {
+
+            $("resetConfirmation").hidden = true;
+
+            setMessage(
+
+                "managementMessage",
+
+                resetConfirmed
+
+                    ? "Der Zwischenstand wurde gespeichert. " +
+                      "Bitte aktualisiere die Statistik, " +
+                      "um die neuen Zählerstände zu laden."
+
+                    : "Die Nullstellung konnte nicht eindeutig " +
+                      "bestätigt werden. Bitte aktualisiere die " +
+                      "Statistik und überprüfe den letzten " +
+                      "Zwischenstand im Archiv. " +
+                      "Nicht erneut zurücksetzen, bevor der " +
+                      "Zählzeitraum überprüft wurde.",
+
+                "warning"
+
+            );
+
+            if (!resetConfirmed) {
+
+                loaded = false;
+
+                try {
+
+                    await loadStatistics(generation);
+
+                } catch {
+
+                    showError(error);
+
+                }
+
+            }
+
+        }
+
+    } finally {
+
+        resetBusy = false;
+
+        updateActionButtons();
+
+    }
+
+}
+
+
+/* =====================================================
+   19 – GESAMTE STATISTIK DARSTELLEN
+   ===================================================== */
+
+function renderDashboard() {
+
+    if (!isAdmin() || !loaded) {
+        return;
+    }
+
+    renderCounters();
+
+    renderManagementInfo();
+
+    renderSelectedPeriod();
+
+    updateActionButtons();
+
+}
+
 function renderSelectedPeriod() {
 
     if (!isAdmin() || !loaded) {
-
         return;
-
     }
 
     const range = getSelectedRange();
@@ -3607,17 +3944,14 @@ function renderSelectedPeriod() {
     if (!range) {
 
         $("periodDescription").textContent =
-
             "Bitte einen gültigen Zeitraum auswählen.";
 
         $("visitorChart").replaceChildren();
-
         $("visitorChart").style.minWidth = "0";
 
         $("pageStatistics").replaceChildren();
 
         $("periodVisitors").textContent = "—";
-
         $("periodViews").textContent = "—";
 
         $("chartSelection").textContent = "";
@@ -3628,33 +3962,22 @@ function renderSelectedPeriod() {
 
     const records = dailyStatistics.filter(
 
-        item => item.day >= range.start &&
-
-                item.day <= range.end
+        item => item.day >= range.start && item.day <= range.end
 
     );
 
     const pageRecords = pageStatistics.filter(
 
-        item => item.day >= range.start &&
-
-                item.day <= range.end
+        item => item.day >= range.start && item.day <= range.end
 
     );
 
     $("periodDescription").textContent =
+        `${formatDate(range.start)} – ${formatDate(range.end)}`;
 
-        `${formatDate(range.start)} – ` +
+    $("periodVisitors").textContent = sumVisitors(records);
 
-        `${formatDate(range.end)}`;
-
-    $("periodVisitors").textContent =
-
-        sumVisitors(records);
-
-    $("periodViews").textContent =
-
-        sumPageViews(records);
+    $("periodViews").textContent = sumPageViews(records);
 
     renderChart(records, range);
 
@@ -3662,73 +3985,77 @@ function renderSelectedPeriod() {
 
 }
 
-
-/* =====================================================
-   DIAGRAMM-KURVEN EIN- UND AUSBLENDEN
-   ===================================================== */
-
 function updateChartToggles() {
 
-    $("toggleVisitors").classList.toggle(
-
-        "active",
-
-        showVisitors
-
-    );
+    $("toggleVisitors").classList.toggle("active", showVisitors);
 
     $("toggleVisitors").setAttribute(
-
         "aria-pressed",
-
         String(showVisitors)
-
     );
 
-    $("toggleViews").classList.toggle(
-
-        "active",
-
-        showViews
-
-    );
+    $("toggleViews").classList.toggle("active", showViews);
 
     $("toggleViews").setAttribute(
-
         "aria-pressed",
-
         String(showViews)
-
     );
 
 }
 
 
-$("toggleVisitors").addEventListener("click", () => {
-
-    showVisitors = !showVisitors;
-
-    updateChartToggles();
-
-    renderSelectedPeriod();
-
-});
-
-
-$("toggleViews").addEventListener("click", () => {
-
-    showViews = !showViews;
-
-    updateChartToggles();
-
-    renderSelectedPeriod();
-
-});
-
-
 /* =====================================================
-   AUSSCHLIESSLICH DEUTSCHE FEHLERMELDUNGEN
+   20 – DEUTSCHE FEHLERMELDUNGEN
    ===================================================== */
+
+function errorMessage(error) {
+
+    switch (error?.code) {
+
+        case "auth/network-request-failed":
+
+            return "Die Verbindung zur Anmeldung ist fehlgeschlagen.";
+
+        case "auth/too-many-requests":
+
+            return "Es wurden zu viele Anfragen gestellt.";
+
+        case "auth/user-disabled":
+
+            return "Dieses Benutzerkonto wurde deaktiviert.";
+
+        case "auth/invalid-credential":
+
+            return "Die Anmeldedaten sind ungültig.";
+
+        case "auth/user-token-expired":
+
+            return "Die Anmeldung ist abgelaufen. Bitte melde dich erneut an.";
+
+    }
+
+    if (error instanceof TypeError) {
+
+        return "Die Verbindung zum Statistikserver ist fehlgeschlagen.";
+
+    }
+
+    const message = error?.message;
+
+    if (
+
+        typeof message === "string" &&
+        message.length <= 350 &&
+        !/https?:\/\//i.test(message) &&
+        !/failed to|undefined|unexpected|cannot read|networkerror/i.test(message)
+
+    ) {
+        return message;
+    }
+
+    return "Ein technischer Fehler ist aufgetreten.";
+
+}
 
 function showError(
 
@@ -3746,134 +4073,79 @@ function showError(
 
     );
 
-    const errorCode = error?.code || "";
+    const explanation = errorMessage(error);
 
-    let explanation = "";
+    $("statusMessage").textContent = message === explanation
 
-    switch (errorCode) {
+        ? message
 
-        case "auth/network-request-failed":
-
-            explanation =
-
-                "Die Verbindung zur Anmeldung ist fehlgeschlagen.";
-
-            break;
-
-        case "auth/too-many-requests":
-
-            explanation =
-
-                "Es wurden zu viele Anfragen gestellt.";
-
-            break;
-
-        case "auth/user-disabled":
-
-            explanation =
-
-                "Dieses Benutzerkonto wurde deaktiviert.";
-
-            break;
-
-        case "auth/invalid-credential":
-
-            explanation =
-
-                "Die Anmeldedaten sind ungültig.";
-
-            break;
-
-        case "auth/user-token-expired":
-
-            explanation =
-
-                "Die Anmeldung ist abgelaufen. Bitte melde dich erneut an.";
-
-            break;
-
-        default:
-
-            const knownMessages = [
-
-                "Administratoranmeldung erforderlich.",
-
-                "Die Administratoranmeldung ist ungültig.",
-
-                "Der Zugriff auf die Statistik wurde verweigert.",
-
-                "Die Statistik konnte nicht geladen werden.",
-
-                "Die Statistikdaten haben ein unerwartetes Format.",
-
-                "Ungültiger Statistikwert.",
-
-                "Ungültiges Statistikdatum.",
-
-                "Ungültige Seitenstatistik.",
-
-                "Das Modul zur Besuchererfassung konnte nicht geladen werden."
-
-            ];
-
-            explanation = knownMessages.includes(error?.message)
-
-                ? error.message
-
-                : "Ein technischer Fehler ist aufgetreten.";
-
-            break;
-
-    }
-
-    $("statusMessage").textContent =
-
-        message === explanation
-
-            ? message
-
-            : `${message} ${explanation}`;
+        : `${message} ${explanation}`;
 
 }
 
 
 /* =====================================================
-   BEDIENELEMENTE
+   21 – STATISTIK UND BROWSERLISTE AKTUALISIEREN
    ===================================================== */
 
-$("refreshButton").addEventListener("click", () => {
+async function refreshDashboard() {
+
+    if (!isAdmin() || resetBusy) {
+        return;
+    }
 
     const generation = authGeneration;
 
-    loadStatistics(generation).catch(error => {
+    await Promise.allSettled([
 
-        if (
+        loadStatistics(generation).catch(error => {
 
-            generation === authGeneration &&
+            if (isCurrentAdministrator(generation)) {
+                showError(error);
+            }
 
-            isAdmin()
+        }),
 
-        ) {
+        loadExcludedBrowsers(generation).catch(error => {
 
-            showError(error);
+            if (isCurrentAdministrator(generation)) {
 
-        }
+                setMessage(
+                    "browserMessage",
+                    errorMessage(error),
+                    "error"
+                );
 
-    });
+            }
 
-});
+        })
 
+    ]);
+
+}
+
+
+/* =====================================================
+   22 – BEDIENELEMENTE
+   ===================================================== */
+
+$("refreshButton").addEventListener("click", refreshDashboard);
 
 $("backButton").addEventListener("click", () => {
 
-    window.location.href =
+    if (!resetBusy && !browserBusy) {
 
-        "contact.html#guestbook";
+        window.location.href = "contact.html#guestbook";
+
+    }
 
 });
 
-
 $("logoutButton").addEventListener("click", async () => {
+
+    if (resetBusy || browserBusy) {
+        return;
+    }
 
     try {
 
@@ -3881,49 +4153,36 @@ $("logoutButton").addEventListener("click", async () => {
 
         await firebaseAuth.signOut(auth);
 
+        ++authGeneration;
+
         clearDashboard();
 
-        window.location.href =
-
-            "contact.html#guestbook";
+        window.location.href = "contact.html#guestbook";
 
     } catch (error) {
 
         $("logoutButton").disabled = false;
 
-        showError(
-
-            error,
-
-            "Die Abmeldung ist fehlgeschlagen."
-
-        );
+        showError(error, "Die Abmeldung ist fehlgeschlagen.");
 
     }
 
 });
 
-
 $("periodSelect").addEventListener("change", () => {
 
     selectedChartIndex = null;
 
-    const custom =
-
-        $("periodSelect").value === "custom";
+    const custom = $("periodSelect").value === "custom";
 
     $("customRange").hidden = !custom;
 
     if (custom) {
 
-        $("startDate").value =
-
-            shiftDay(dateKey(), -6);
-
+        $("startDate").value = shiftDay(dateKey(), -6);
         $("endDate").value = dateKey();
 
         $("startDate").max = dateKey();
-
         $("endDate").max = dateKey();
 
     }
@@ -3933,7 +4192,6 @@ $("periodSelect").addEventListener("change", () => {
     renderSelectedPeriod();
 
 });
-
 
 $("applyRange").addEventListener("click", () => {
 
@@ -3945,9 +4203,84 @@ $("applyRange").addEventListener("click", () => {
 
 });
 
+$("toggleVisitors").addEventListener("click", () => {
+
+    showVisitors = !showVisitors;
+
+    updateChartToggles();
+
+    renderSelectedPeriod();
+
+});
+
+$("toggleViews").addEventListener("click", () => {
+
+    showViews = !showViews;
+
+    updateChartToggles();
+
+    renderSelectedPeriod();
+
+});
+
+$("resetButton").addEventListener("click", openResetConfirmation);
+
+$("cancelReset").addEventListener("click", closeResetConfirmation);
+
+$("confirmReset").addEventListener("click", confirmResetStatistics);
+
+$("excludeBrowserButton").addEventListener("click", excludeCurrentBrowser);
+
+$("refreshBrowsersButton").addEventListener("click", async () => {
+
+    if (!isAdmin() || browserBusy) {
+        return;
+    }
+
+    const generation = authGeneration;
+
+    setMessage("browserMessage");
+
+    try {
+
+        await loadExcludedBrowsers(generation);
+
+    } catch (error) {
+
+        if (isCurrentAdministrator(generation)) {
+
+            setMessage(
+                "browserMessage",
+                errorMessage(error),
+                "error"
+            );
+
+        }
+
+    }
+
+});
+
+$("browserName").addEventListener("keydown", event => {
+
+    if (
+
+        event.key === "Enter" &&
+        !$("excludeBrowserButton").disabled
+
+    ) {
+
+        event.preventDefault();
+
+        excludeCurrentBrowser();
+
+    }
+
+});
+
 
 /* =====================================================
-   DIAGRAMM AN BILDSCHIRMBREITE ANPASSEN
+   23 – DIAGRAMM AN BILDSCHIRMBREITE ANPASSEN
    ===================================================== */
 
 window.addEventListener("resize", () => {
@@ -3956,13 +4289,7 @@ window.addEventListener("resize", () => {
 
     resizeTimer = setTimeout(() => {
 
-        if (
-
-            isAdmin() &&
-
-            loaded
-
-        ) {
+        if (isAdmin() && loaded) {
 
             renderSelectedPeriod();
 
@@ -3974,8 +4301,7 @@ window.addEventListener("resize", () => {
 
 
 /* =====================================================
-   AUTOMATISCHE AKTUALISIERUNG
-   ALLE FÜNF MINUTEN
+   24 – AUTOMATISCHE AKTUALISIERUNG
    ===================================================== */
 
 setInterval(() => {
@@ -3983,65 +4309,68 @@ setInterval(() => {
     if (
 
         isAdmin() &&
-
         !document.hidden &&
-
-        !loading
+        !loading &&
+        !resetBusy &&
+        !browserBusy
 
     ) {
 
-        const generation = authGeneration;
-
-        loadStatistics(generation).catch(error => {
-
-            if (
-
-                generation === authGeneration &&
-
-                isAdmin()
-
-            ) {
-
-                showError(error);
-
-            }
-
-        });
+        refreshDashboard();
 
     }
 
 }, 300000);
-
-
-/* =====================================================
-   AKTUALISIERUNG BEIM ZURÜCKKEHREN ZUR STATISTIK
-   ===================================================== */
 
 document.addEventListener("visibilitychange", () => {
 
     if (
 
         !document.hidden &&
+        isAdmin() &&
+        !loading &&
+        !resetBusy &&
+        !browserBusy
+
+    ) {
+
+        refreshDashboard();
+
+    }
+
+});
+
+
+/* =====================================================
+   25 – BROWSER-AUSSCHLUSS IN ANDEREN TABS ERKENNEN
+   ===================================================== */
+
+window.addEventListener("storage", event => {
+
+    if (
 
         isAdmin() &&
+        !browserBusy &&
+        !resetBusy &&
 
-        !loading
+        (
+            event.key === "rmbStatisticsExcludedBrowser" ||
+            event.key === null
+        )
 
     ) {
 
         const generation = authGeneration;
 
-        loadStatistics(generation).catch(error => {
+        loadExcludedBrowsers(generation).catch(error => {
 
-            if (
+            if (isCurrentAdministrator(generation)) {
 
-                generation === authGeneration &&
-
-                isAdmin()
-
-            ) {
-
-                showError(error);
+                setMessage(
+                    "browserMessage",
+                    errorMessage(error),
+                    "error"
+                );
 
             }
 
@@ -4053,7 +4382,7 @@ document.addEventListener("visibilitychange", () => {
 
 
 /* =====================================================
-   ANWENDUNG STARTEN
+   26 – ANWENDUNG STARTEN
    ===================================================== */
 
 updateChartToggles();
