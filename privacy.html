@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Datenschutz und Privacy auf der offiziellen R.M.B. Homepage.">
+<title>Datenschutz | Privacy | R.M.B.</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Michroma&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+box-sizing:border-box;
+}
+
+body{
+margin:0;
+background:#121820;
+color:#f2f4f8;
+font-family:'Michroma',sans-serif;
+}
+
+[hidden]{
+display:none!important;
+}
+
+/* BANNER */
+
+.banner{
+width:100%;
+background:#fff;
+}
+
+.banner img{
+display:block;
+width:100%;
+height:auto;
+}
+
+/* HAUPTNAVIGATION */
+
+nav{
+display:flex;
+justify-content:center;
+align-items:center;
+flex-wrap:wrap;
+gap:28px;
+background:#262b35;
+padding:22px 12px;
+border-bottom:1px solid #48515f;
+position:relative;
+z-index:20;
+}
+
+nav a,
+.contact-toggle{
+color:#cbd2dd;
+text-decoration:none;
+font-size:13px;
+font-weight:bold;
+letter-spacing:1px;
+font-family:inherit;
+transition:color .2s,text-shadow .2s;
+}
+
+nav a:hover,
+nav a:focus-visible,
+.contact-toggle:hover{
+color:#fff;
+text-shadow:0 0 5px #fff,0 0 10px #dcebff;
+}
+
+.contact-menu{
+position:relative;
+}
+
+.contact-toggle{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:7px;
+padding:0;
+background:none;
+border:none;
+cursor:pointer;
+}
+
+.menu-chevron{
+display:inline-block;
+width:6px;
+height:6px;
+border-right:1px solid currentColor;
+border-bottom:1px solid currentColor;
+transform:rotate(45deg);
+margin-top:-3px;
+}
+
+.contact-menu.open .menu-chevron{
+transform:rotate(225deg);
+margin-top:3px;
+}
+
+.contact-submenu{
+position:absolute;
+top:calc(100% + 15px);
+right:0;
+width:210px;
+padding:8px;
+background:#262b35;
+border:1px solid #48515f;
+border-radius:7px;
+box-shadow:0 8px 25px #0007;
+z-index:50;
+}
+
+.contact-submenu a{
+display:block;
+padding:16px 12px;
+text-align:center;
+white-space:nowrap;
+font-size:11px;
+border-radius:4px;
+}
+
+.contact-submenu a+a{
+border-top:1px solid #48515f;
+}
+
+.contact-submenu a:hover{
+background:#344255;
+color:#fff;
+}
+
+/* SEITENINHALT */
+
+main{
+width:min(100%,950px);
+margin:auto;
+padding:32px 22px 42px;
+}
+
+/* SPRACHUMSCHALTUNG */
+
+.language-switch{
+display:flex;
+justify-content:flex-end;
+align-items:center;
+gap:10px;
+margin-bottom:20px;
+}
+
+.language-button{
+padding:7px 9px;
+background:transparent;
+border:none;
+color:#8998aa;
+font-family:inherit;
+font-size:11px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.language-button:hover,
+.language-button.active{
+color:#fff;
+text-shadow:0 0 5px #fff,0 0 10px #dcebff;
+}
+
+.language-divider{
+color:#48515f;
+font-size:12px;
+}
+
+/* DATENSCHUTZERKLAERUNG */
+
+.privacy-container{
+padding:28px;
+background:#1c2530;
+border:1px solid #364252;
+border-radius:9px;
+}
+
+.privacy-container h1{
+margin:0 0 25px;
+text-align:center;
+font-size:clamp(15px,3vw,23px);
+letter-spacing:1px;
+line-height:1.8;
+color:#f2f4f8;
+}
+
+.privacy-container h2{
+margin:26px 0 12px;
+font-size:12px;
+line-height:1.9;
+color:#e1e7ef;
+}
+
+.privacy-container p{
+font-size:11px;
+line-height:2.3;
+color:#b9c5d4;
+margin:0 0 15px;
+overflow-wrap:anywhere;
+}
+
+.privacy-container a{
+color:#9db5d4;
+text-decoration:none;
+overflow-wrap:anywhere;
+}
+
+.privacy-container a:hover{
+color:#fff;
+text-shadow:0 0 5px #fff;
+}
+
+.guestbook-notice{
+padding:14px 16px;
+margin:18px 0;
+background:#17212c;
+border-left:2px solid #788ba3;
+border-radius:0 5px 5px 0;
+}
+
+.guestbook-notice p{
+margin:0;
+color:#d2deeb;
+}
+
+.contact-details{
+margin-top:22px;
+padding-top:16px;
+border-top:1px solid #364252;
+}
+
+.contact-details p{
+margin-bottom:8px;
+}
+
+/* FUSSZEILE */
+
+footer{
+margin-top:25px;
+padding:25px 14px;
+text-align:center;
+background:#252a34;
+color:#b9c2cf;
+font-size:11px;
+line-height:2;
+}
+
+.footer-privacy{
+display:inline-block;
+margin-top:8px;
+font-size:10px;
+color:#9db5d4;
+text-decoration:none;
+}
+
+.footer-privacy:hover{
+color:#fff;
+text-shadow:0 0 6px #fff;
+}
+
+a:focus-visible,
+button:focus-visible{
+outline:2px solid #d4e4ff;
+outline-offset:3px;
+}
+
+/* MOBILE DARSTELLUNG */
+
+@media(max-width:650px){
+
+nav{
+gap:15px;
+padding:18px 10px;
+}
+
+nav a,
+.contact-toggle{
+font-size:10px;
+}
+
+.contact-submenu{
+width:175px;
+}
+
+.contact-submenu a{
+font-size:10px;
+padding:14px 9px;
+}
+
+main{
+padding:25px 14px 32px;
+}
+
+.privacy-container{
+padding:20px 17px;
+}
+
+.privacy-container p{
+font-size:11px;
+line-height:2.2;
+}
+
+.language-switch{
+margin-bottom:18px;
+}
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+*,
+*::before,
+*::after{
+transition:none!important;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- R.M.B. BANNER -->
+
+<header class="banner">
+<a href="index.html" aria-label="R.M.B.">
+<img src="rmb-banner.png" alt="R.M.B. Diamond Logo">
+</a>
+</header>
+
+<!-- HAUPTNAVIGATION -->
+
+<nav aria-label="Main navigation">
+
+<a href="index.html">HOME</a>
+
+<a href="music.html">MUSIC</a>
+
+<a href="upcoming.html">UPCOMING</a>
+
+<a href="about.html">ABOUT</a>
+
+<div class="contact-menu" id="contactMenu">
+
+<button
+class="contact-toggle"
+id="contactToggle"
+type="button"
+aria-expanded="false"
+aria-controls="contactSubmenu">
+
+CONTACT
+<span class="menu-chevron" aria-hidden="true"></span>
+
+</button>
+
+<div
+class="contact-submenu"
+id="contactSubmenu"
+hidden>
+
+<a href="contact.html#social-media">SOCIAL MEDIA</a>
+
+<a href="contact.html#guestbook">GUESTBOOK</a>
+
+</div>
+
+</div>
+
+</nav>
+
+<main>
+
+<!-- SPRACHUMSCHALTUNG -->
+
+<div class="language-switch" aria-label="Language selection">
+
+<button
+class="language-button active"
+id="languageDE"
+type="button"
+aria-label="Deutsch"
+aria-pressed="true">
+
+DE
+
+</button>
+
+<span class="language-divider">|</span>
+
+<button
+class="language-button"
+id="languageEN"
+type="button"
+aria-label="English"
+aria-pressed="false">
+
+EN
+
+</button>
+
+</div>
+
+<!-- DEUTSCHE DATENSCHUTZERKLAERUNG -->
+
+<article class="privacy-container" id="privacyDE" lang="de">
+
+<h1>DATENSCHUTZERKLÄRUNG</h1>
+
+<p>
+Meine Homepage bietet dir die Möglichkeit, meine Musik zu entdecken, dich über aktuelle Veröffentlichungen zu informieren und mit mir in Kontakt zu treten.
+</p>
+
+<p>
+Für den Betrieb und die Weiterentwicklung meiner Homepage werden technische Dienste genutzt. Im Hintergrund werden Besucher und Seitenaufrufe gezählt, um mir einen Überblick darüber zu verschaffen, wie meine Homepage angenommen wird. Dafür wird vorübergehend eine aus der IP-Adresse erzeugte technische Kennung verwendet, die am folgenden Tag gelöscht wird.
+</p>
+
+<h2>Gästebuch</h2>
+
+<p>
+Für einen Eintrag in meinem Gästebuch ist keine Registrierung erforderlich. Ob du deinen richtigen Namen, einen Künstlernamen oder ein Pseudonym verwendest, bleibt dir selbst überlassen.
+</p>
+
+<p>
+Viel wichtiger als dein Name ist mir ein ehrliches Feedback. Über persönliche Eindrücke, Anregungen, Musikwünsche und konstruktive Kritik freue ich mich gleichermaßen.
+</p>
+
+<div class="guestbook-notice">
+
+<p>
+Bitte beachte, dass das Gästebuch ein öffentlicher Bereich ist und sämtliche veröffentlichten Einträge von anderen Besuchern gelesen werden können. Verzichte daher zu deinem eigenen Schutz und zum Schutz Dritter auf vertrauliche oder sensible persönliche Angaben.
+</p>
+
+</div>
+
+<p>
+Dein Eintrag bleibt bis zu seiner Löschung sichtbar. Solltest du einen Eintrag nachträglich entfernen lassen wollen, kannst du dich jederzeit per E-Mail an mich wenden.
+</p>
+
+<p>
+Für den Betrieb und den Schutz des Gästebuchs vor Spam werden Google Firebase und Google reCAPTCHA eingesetzt. Zum Schutz vor Missbrauch wird eine technische Benutzerkennung gespeichert. Bei Bedarf können Gästebucheinträge durch mich mithilfe von MyMemory übersetzt werden.
+</p>
+
+<p>
+Meine Homepage wird über GitHub Pages bereitgestellt. Für die Besucherzählung wird Cloudflare eingesetzt. Schriftarten werden über Google Fonts geladen. Bei der Nutzung dieser Dienste können technisch erforderliche Verbindungsdaten verarbeitet werden.
+</p>
+
+<p>
+Die Verarbeitung technischer Daten für den Betrieb und die Verbesserung der Homepage sowie zum Schutz vor Missbrauch erfolgt, soweit rechtlich zulässig, auf Grundlage berechtigter Interessen gemäß Artikel 6 Absatz 1 Buchstabe f DSGVO. Soweit eine Einwilligung erforderlich ist, gilt Artikel 6 Absatz 1 Buchstabe a DSGVO.
+</p>
+
+<p>
+Verlinkungen zu sozialen Netzwerken und Musikplattformen führen zu externen Angeboten, für die die jeweiligen Datenschutzbestimmungen der Anbieter gelten.
+</p>
+
+<p>
+Persönliche Nachrichten per E-Mail verwende ich zur Bearbeitung deines Anliegens. Die Nachrichten werden nur so lange aufbewahrt, wie dies für die Bearbeitung oder aufgrund gesetzlicher Pflichten erforderlich ist. Ein Verkauf personenbezogener Daten findet durch mich nicht statt.
+</p>
+
+<p>
+Du kannst Auskunft über deine personenbezogenen Daten sowie deren Berichtigung, Löschung oder Einschränkung der Verarbeitung verlangen. Außerdem stehen dir unter den gesetzlichen Voraussetzungen ein Widerspruchsrecht, das Recht auf Datenübertragbarkeit und ein Beschwerderecht bei der zuständigen Datenschutzaufsicht zu. Eine erteilte Einwilligung kannst du jederzeit mit Wirkung für die Zukunft widerrufen.
+</p>
+
+<div class="contact-details">
+
+<h2>Kontakt und Datenschutz</h2>
+
+<p>
+Bei Fragen oder Anliegen zum Datenschutz erreichst du mich unter:
+</p>
+
+<p>
+R.M.B.<br>
+<a href="mailto:R1XLMB@aol.com">R1XLMB@aol.com</a>
+</p>
+
+</div>
+
+</article>
+
+<!-- ENGLISCHE DATENSCHUTZERKLAERUNG -->
+
+<article class="privacy-container" id="privacyEN" lang="en" hidden>
+
+<h1>PRIVACY POLICY</h1>
+
+<p>
+My website gives you the opportunity to discover my music, find out about current releases and get in touch with me.
+</p>
+
+<p>
+Technical services are used to operate and develop my website. Visitors and page views are counted in the background to give me an overview of how my website is received. A temporary technical identifier derived from the IP address is used for this purpose and deleted on the following day.
+</p>
+
+<h2>Guestbook</h2>
+
+<p>
+No registration is required to leave an entry in my guestbook. Whether you use your real name, an artist name or a pseudonym is entirely up to you.
+</p>
+
+<p>
+Honest feedback is much more important to me than your name. I equally welcome your personal impressions, suggestions, music requests and constructive criticism.
+</p>
+
+<div class="guestbook-notice">
+
+<p>
+Please remember that the guestbook is a public area and that all published entries can be read by other visitors. For your own protection and the protection of others, please refrain from sharing confidential or sensitive personal information.
+</p>
+
+</div>
+
+<p>
+Your entry remains visible until it is deleted. If you would like to have an entry removed at a later date, you can contact me by email at any time.
+</p>
+
+<p>
+Google Firebase and Google reCAPTCHA are used to operate the guestbook and protect it from spam. A technical user identifier is stored to prevent misuse. If necessary, guestbook entries may be translated by me using MyMemory.
+</p>
+
+<p>
+My website is hosted through GitHub Pages. Cloudflare is used to count visits. Fonts are loaded through Google Fonts. Technically necessary connection data may be processed when using these services.
+</p>
+
+<p>
+Where legally permitted, technical data is processed for the operation and improvement of the website and for the prevention of misuse on the basis of legitimate interests under Article 6(1)(f) GDPR. Where consent is required, Article 6(1)(a) GDPR applies.
+</p>
+
+<p>
+Links to social networks and music platforms lead to external services that are subject to the respective providers' privacy policies.
+</p>
+
+<p>
+Personal messages sent by email are used to respond to your enquiry. Messages are retained only for as long as necessary to handle your enquiry or comply with legal obligations. I do not sell personal data.
+</p>
+
+<p>
+You may request access to your personal data, its correction or deletion, or restriction of its processing. Subject to the applicable legal requirements, you also have the right to object, the right to data portability and the right to lodge a complaint with the competent data protection authority. Any consent you have given may be withdrawn at any time with effect for the future.
+</p>
+
+<div class="contact-details">
+
+<h2>Contact and Privacy</h2>
+
+<p>
+If you have any questions or concerns regarding privacy, you can contact me at:
+</p>
+
+<p>
+R.M.B.<br>
+<a href="mailto:R1XLMB@aol.com">R1XLMB@aol.com</a>
+</p>
+
+</div>
+
+</article>
+
+</main>
+
+<!-- FUSSZEILE -->
+
+<footer>
+
+<div>
+R.M.B. · Independent Electronic Music
+</div>
+
+<a
+class="footer-privacy"
+href="privacy.html"
+aria-current="page">
+
+Datenschutz | Privacy
+
+</a>
+
+</footer>
+
+<script>
+
+(function(){
+
+"use strict";
+
+/* ELEMENTE */
+
+const languageDE=document.getElementById("languageDE");
+const languageEN=document.getElementById("languageEN");
+
+const privacyDE=document.getElementById("privacyDE");
+const privacyEN=document.getElementById("privacyEN");
+
+const contactMenu=document.getElementById("contactMenu");
+const contactToggle=document.getElementById("contactToggle");
+const contactSubmenu=document.getElementById("contactSubmenu");
+
+let currentLanguage="de";
+
+
+/* SPRACHUMSCHALTUNG */
+
+function setLanguage(language){
+
+currentLanguage=language==="en"?"en":"de";
+
+const german=currentLanguage==="de";
+
+privacyDE.hidden=!german;
+privacyEN.hidden=german;
+
+languageDE.classList.toggle("active",german);
+languageEN.classList.toggle("active",!german);
+
+languageDE.setAttribute(
+"aria-pressed",
+String(german)
+);
+
+languageEN.setAttribute(
+"aria-pressed",
+String(!german)
+);
+
+document.documentElement.lang=currentLanguage;
+
+document.title=german
+?"Datenschutz | R.M.B."
+:"Privacy Policy | R.M.B.";
+
+try{
+
+localStorage.setItem(
+"rmbGuestbookLanguage",
+currentLanguage
+);
+
+}catch(error){}
+
+}
+
+languageDE.addEventListener("click",()=>{
+
+setLanguage("de");
+
+});
+
+languageEN.addEventListener("click",()=>{
+
+setLanguage("en");
+
+});
+
+
+/* CONTACT UNTERMENUE */
+
+function openMenu(){
+
+contactMenu.classList.add("open");
+
+contactSubmenu.hidden=false;
+
+contactToggle.setAttribute(
+"aria-expanded",
+"true"
+);
+
+}
+
+function closeMenu(){
+
+contactMenu.classList.remove("open");
+
+contactSubmenu.hidden=true;
+
+contactToggle.setAttribute(
+"aria-expanded",
+"false"
+);
+
+}
+
+contactToggle.addEventListener("click",()=>{
+
+if(contactMenu.classList.contains("open")){
+
+closeMenu();
+
+}else{
+
+openMenu();
+
+}
+
+});
+
+document.addEventListener("click",event=>{
+
+if(!contactMenu.contains(event.target)){
+
+closeMenu();
+
+}
+
+});
+
+document.addEventListener("keydown",event=>{
+
+if(
+event.key==="Escape" &&
+contactMenu.classList.contains("open")
+){
+
+closeMenu();
+
+contactToggle.focus();
+
+}
+
+});
+
+
+/* GESPEICHERTE SPRACHE LADEN */
+
+try{
+
+const savedLanguage=localStorage.getItem(
+"rmbGuestbookLanguage"
+);
+
+if(["de","en"].includes(savedLanguage)){
+
+currentLanguage=savedLanguage;
+
+}else{
+
+currentLanguage=navigator.language
+.toLowerCase()
+.startsWith("de")
+?"de"
+:"en";
+
+}
+
+}catch(error){
+
+currentLanguage="de";
+
+}
+
+
+/* INITIALISIERUNG */
+
+setLanguage(currentLanguage);
+
+})();
+
+</script>
+
+</body>
+</html>
