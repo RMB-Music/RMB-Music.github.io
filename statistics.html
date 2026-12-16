@@ -25,6 +25,8 @@
     --text: #c6d7eb;
     --muted: #8e9eb1;
     --green: #75ffad;
+    --blue: #a8d7ff;
+    --digital: #c2e6ff;
 }
 
 * {
@@ -74,6 +76,7 @@ nav a {
 
 nav a:hover {
     color: white;
+    text-shadow: 0 0 7px #c2e6ff;
 }
 
 main {
@@ -111,9 +114,11 @@ input {
 
 button {
     cursor: pointer;
+    transition: background .2s, border-color .2s,
+                color .2s, box-shadow .2s;
 }
 
-button:hover {
+button:hover:not(:disabled) {
     border-color: var(--light);
     background: #354150;
 }
@@ -121,6 +126,14 @@ button:hover {
 button:disabled {
     opacity: .5;
     cursor: default;
+}
+
+button:focus-visible,
+a:focus-visible,
+select:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
 }
 
 input {
@@ -146,7 +159,7 @@ input {
 
 
 /* =====================================================
-   VIER BÜNDIGE ZÄHLER MIT DREI DIAMANTEN
+   VIER DIGITALE 7-SEGMENT-ZÄHLER
    ===================================================== */
 
 .counter-grid {
@@ -180,11 +193,15 @@ input {
 .counter-inner {
     position: relative;
     height: 100%;
-    background: var(--background);
+    background: linear-gradient(
+        180deg,
+        #121820,
+        #10171e
+    );
     border: 1px solid #384759;
     border-radius: 2px;
     text-align: center;
-    padding: 11px 5px 10px;
+    padding: 13px 10px 12px;
 }
 
 .corner {
@@ -229,30 +246,57 @@ input {
     color: #b9c5d4;
     font-size: 9px;
     letter-spacing: .5px;
-    margin-bottom: 7px;
+    margin-bottom: 12px;
+    line-height: 1.8;
 }
 
 .counter-value {
-    font-family: monospace;
-    font-size: clamp(20px, 3vw, 28px);
-    font-weight: normal;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: .08em;
-    color: var(--text);
-    overflow-wrap: anywhere;
-    line-height: 1.2;
+    width: 100%;
+    max-width: 235px;
+    margin: 0 auto;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--digital);
+}
+
+.counter-value svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 56px;
+    overflow: visible;
+}
+
+.digital-segment {
+    fill: #24303b;
+    opacity: .44;
+}
+
+.digital-segment.active {
+    fill: var(--digital);
+    opacity: 1;
+    filter:
+        drop-shadow(0 0 2px #8acbff88)
+        drop-shadow(0 0 4px #8acbff44);
 }
 
 .counter-date {
     color: var(--muted);
     font-size: 8px;
-    margin-top: 6px;
-    line-height: 1.5;
+    margin-top: 13px;
+    line-height: 1.9;
+    min-height: 30px;
+}
+
+.counter-date span {
+    display: block;
 }
 
 
 /* =====================================================
-   DREI DIAMANTEN IN DEN ZWISCHENRÄUMEN
+   DIAMANTEN
    ===================================================== */
 
 .diamond-definitions {
@@ -272,8 +316,8 @@ input {
 
 .counter-diamond svg {
     display: block;
-    width: 17px;
-    height: 17px;
+    width: 19px;
+    height: 19px;
     filter: drop-shadow(0 0 4px #a9b9cd66);
 }
 
@@ -303,6 +347,15 @@ input {
     margin-bottom: 16px;
 }
 
+#logoutButton {
+    color: #ff9393;
+    border-color: #805757;
+}
+
+#logoutButton:hover:not(:disabled) {
+    background: #47272b;
+}
+
 .custom-range {
     display: flex;
     flex-wrap: wrap;
@@ -321,11 +374,11 @@ input {
 
 
 /* =====================================================
-   KOMPAKTER BESUCHERVERLAUF
+   BESUCHERVERLAUF
    ===================================================== */
 
 .visitor-history {
-    padding: 18px 24px;
+    padding: 20px 24px 24px;
 }
 
 .visitor-history h2 {
@@ -341,21 +394,22 @@ input {
 }
 
 .visitor-history .period-description {
-    margin: 8px 0 12px;
+    margin: 8px 0 14px;
 }
 
 .period-totals {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 15px;
-    margin-bottom: 12px;
+    margin-bottom: 18px;
     text-align: center;
 }
 
 .period-totals div {
     background: var(--background);
-    padding: 9px 8px;
+    padding: 10px 8px;
     border: 1px solid #384759;
+    border-radius: 3px;
 }
 
 .period-totals span {
@@ -365,72 +419,257 @@ input {
 .period-totals strong {
     display: block;
     font-family: monospace;
-    font-size: 20px;
+    font-size: 21px;
     font-weight: normal;
     margin-top: 6px;
 }
 
+#periodVisitors {
+    color: var(--blue);
+}
+
+#periodViews {
+    color: var(--green);
+}
+
 
 /* =====================================================
-   SENKRECHTES BESUCHERDIAGRAMM
+   ANKLICKBARE DIAGRAMM-AUSWAHL
    ===================================================== */
 
+.chart-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 18px 0 20px;
+}
+
+.chart-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-width: 155px;
+    padding: 10px 14px;
+    font-size: 9px;
+    background: #151d26;
+    border: 1px solid #48576a;
+    color: #8998aa;
+    border-radius: 5px;
+}
+
+.chart-toggle .indicator {
+    width: 9px;
+    height: 9px;
+    flex: 0 0 9px;
+    border-radius: 50%;
+    background: #48576a;
+}
+
+.chart-toggle .check-indicator {
+    display: inline-flex;
+    width: 13px;
+    height: 13px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    line-height: 1;
+}
+
+.chart-toggle .check-indicator::after {
+    content: "";
+}
+
+.chart-toggle.active .check-indicator::after {
+    content: "✓";
+}
+
+.chart-toggle.visitors.active {
+    color: var(--blue);
+    border-color: var(--blue);
+    background: #203548;
+    box-shadow: 0 0 8px #9ecdf526;
+}
+
+.chart-toggle.visitors.active .indicator {
+    background: var(--blue);
+    box-shadow: 0 0 7px #9ecdf588;
+}
+
+.chart-toggle.views.active {
+    color: var(--green);
+    border-color: var(--green);
+    background: #19352a;
+    box-shadow: 0 0 8px #75ffad26;
+}
+
+.chart-toggle.views.active .indicator {
+    background: var(--green);
+    box-shadow: 0 0 7px #75ffad88;
+}
+
+
+/* =====================================================
+   INTERAKTIVES LINIENDIAGRAMM
+   ===================================================== */
+
+.chart-frame {
+    position: relative;
+    width: 100%;
+    padding: 12px 8px 8px;
+    background: #121820;
+    border: 1px solid #384759;
+    border-radius: 5px;
+}
+
 .chart-scroll {
+    width: 100%;
     overflow-x: auto;
-    padding-bottom: 4px;
+    overflow-y: hidden;
+    padding-bottom: 6px;
+    scrollbar-color: #536173 #121820;
 }
 
 .chart {
-    display: flex;
-    align-items: stretch;
-    justify-content: space-around;
-    min-height: 130px;
-    gap: 10px;
-    border-bottom: 1px solid #536173;
+    position: relative;
+    width: 100%;
+    min-height: 280px;
 }
 
-.chart-column {
+.chart svg {
+    display: block;
+}
+
+.chart-grid-line {
+    stroke: #344255;
+    stroke-width: .8;
+}
+
+.chart-axis-line {
+    stroke: #65758a;
+    stroke-width: 1;
+}
+
+.chart-axis-label {
+    fill: #8e9eb1;
+    font-family: "Michroma", sans-serif;
+    font-size: 9px;
+}
+
+.chart-day-label {
+    fill: #c6d7eb;
+    font-family: "Michroma", sans-serif;
+    font-size: 8px;
+}
+
+.chart-date-label {
+    fill: #8e9eb1;
+    font-family: "Michroma", sans-serif;
+    font-size: 8px;
+}
+
+.visitor-line {
+    fill: none;
+    stroke: var(--blue);
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 3px #a8d7ff55);
+}
+
+.views-line {
+    fill: none;
+    stroke: var(--green);
+    stroke-width: 2.2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    filter: drop-shadow(0 0 3px #75ffad55);
+}
+
+.visitor-point {
+    fill: var(--blue);
+    stroke: #121820;
+    stroke-width: 1.3;
+}
+
+.views-point {
+    fill: var(--green);
+    stroke: #121820;
+    stroke-width: 1.3;
+}
+
+.chart-hit-area {
+    fill: transparent;
+    cursor: pointer;
+}
+
+.chart-hit-area:focus {
+    outline: none;
+    stroke: #a9b9cd;
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+}
+
+.chart-crosshair {
+    stroke: #a9b9cd;
+    stroke-width: 1;
+    stroke-dasharray: 4 4;
+    pointer-events: none;
+}
+
+.chart-selection {
+    min-height: 45px;
     display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    flex: 1;
-    min-width: 46px;
-    max-width: 90px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 10px 5px 5px;
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.8;
     text-align: center;
 }
 
-.chart-number {
-    font-family: monospace;
-    font-size: 14px;
-    margin-bottom: 5px;
+.chart-selection .selected-date {
+    color: var(--text);
 }
 
-.chart-bar {
-    width: 65%;
-    margin: 0 auto;
-    background: linear-gradient(
-        to top,
-        #426b87,
-        #c6d7eb
-    );
-    border: 1px solid #a9b9cd;
-    border-radius: 3px 3px 0 0;
+.chart-selection .selected-visitors {
+    color: var(--blue);
 }
 
-.chart-day {
-    font-size: 9px;
-    margin-top: 8px;
+.chart-selection .selected-views {
+    color: var(--green);
 }
 
-.chart-date {
-    font-size: 9px;
+.chart-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    min-height: 280px;
     color: var(--muted);
-    margin: 5px 0 8px;
+    font-size: 11px;
+    line-height: 2;
+}
+
+.chart-note {
+    text-align: center;
+    color: var(--muted);
+    font-size: 8px;
+    line-height: 1.9;
+    margin-top: 12px;
 }
 
 
 /* =====================================================
-   SEITENSTATISTIK
+   WAAGERECHTE SEITENSTATISTIK
    ===================================================== */
 
 .page-row {
@@ -460,6 +699,7 @@ input {
         #426b87,
         #c6d7eb
     );
+    border-radius: 2px;
 }
 
 .page-count {
@@ -473,45 +713,10 @@ input {
    BROWSER- UND GERÄTEVERWALTUNG
    ===================================================== */
 
-.device-form {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 20px 0;
-}
-
-.device-form input {
-    flex: 1;
-    min-width: 180px;
-}
-
 .device-info {
     color: var(--muted);
     font-size: 10px;
     line-height: 2;
-}
-
-.device-entry {
-    padding: 18px 0;
-    border-bottom: 1px solid #384759;
-}
-
-.device-name {
-    color: var(--light);
-    margin-bottom: 10px;
-    overflow-wrap: anywhere;
-}
-
-.device-details {
-    font-size: 10px;
-    color: var(--muted);
-    line-height: 1.9;
-    margin-bottom: 12px;
-}
-
-.remove-button {
-    color: #e5a5a5;
-    border-color: #805757;
 }
 
 .current-device {
@@ -603,7 +808,7 @@ footer {
     }
 
     .counter-inner {
-        padding: 11px 4px;
+        padding: 12px 9px 10px;
     }
 
     .counter-label {
@@ -611,12 +816,16 @@ footer {
     }
 
     .counter-value {
-        font-size: clamp(20px, 5vw, 28px);
+        max-width: 225px;
+    }
+
+    .counter-value svg {
+        max-height: 58px;
     }
 
     .counter-diamond svg {
-        width: 15px;
-        height: 15px;
+        width: 16px;
+        height: 16px;
     }
 }
 
@@ -627,7 +836,14 @@ footer {
     }
 
     .visitor-history {
-        padding: 14px 16px;
+        padding: 14px 10px 16px;
+    }
+
+    .visitor-history h2,
+    .visitor-history .toolbar,
+    .visitor-history .custom-range {
+        margin-left: 6px;
+        margin-right: 6px;
     }
 
     .period-totals {
@@ -638,6 +854,26 @@ footer {
         font-size: 8px;
     }
 
+    .chart-controls {
+        gap: 7px;
+    }
+
+    .chart-toggle {
+        min-width: 0;
+        padding: 9px;
+        font-size: 8px;
+        gap: 6px;
+    }
+
+    .chart-frame {
+        padding: 8px 3px 4px;
+    }
+
+    .chart-selection {
+        gap: 7px;
+        font-size: 8px;
+    }
+
     .page-row {
         grid-template-columns: 85px 1fr 40px;
         gap: 8px;
@@ -645,6 +881,20 @@ footer {
 
     .page-name {
         font-size: 8px;
+    }
+
+    .admin-toolbar button {
+        font-size: 8px;
+        padding: 10px 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
     }
 }
 
@@ -710,7 +960,9 @@ footer {
 <header>
 
     <a href="index.html">
+
         <img src="rmb-banner.png" alt="R.M.B.">
+
     </a>
 
 </header>
@@ -751,8 +1003,10 @@ footer {
     <h2>GESCHÜTZTER BEREICH</h2>
 
     <p>
+
         Diese Statistik steht ausschließlich
         dem Administrator zur Verfügung.
+
     </p>
 
     <a href="contact.html#guestbook">
@@ -800,10 +1054,12 @@ footer {
 
 
     <!-- ==============================================
-         ZÄHLER 1 – BESUCHER HEUTE
+         VIER DIGITALE HAUPTZÄHLER
          ============================================== -->
 
     <section class="counter-grid">
+
+        <!-- ZÄHLER 1 -->
 
         <div class="counter counter-today">
 
@@ -821,10 +1077,9 @@ footer {
                 </div>
 
                 <div id="visitorsToday"
-                     class="counter-value">
-
-                    ——————
-
+                     class="counter-value"
+                     role="img"
+                     aria-label="Besucher heute: noch nicht geladen">
                 </div>
 
                 <div id="todayDate"
@@ -850,9 +1105,7 @@ footer {
         </div>
 
 
-        <!-- ==========================================
-             ZÄHLER 2 – BESUCHER GESTERN
-             ========================================== -->
+        <!-- ZÄHLER 2 -->
 
         <div class="counter counter-yesterday">
 
@@ -870,10 +1123,9 @@ footer {
                 </div>
 
                 <div id="visitorsYesterday"
-                     class="counter-value">
-
-                    ——————
-
+                     class="counter-value"
+                     role="img"
+                     aria-label="Besucher gestern: noch nicht geladen">
                 </div>
 
                 <div id="yesterdayDate"
@@ -899,9 +1151,7 @@ footer {
         </div>
 
 
-        <!-- ==========================================
-             ZÄHLER 3 – BESUCHER GESAMT
-             ========================================== -->
+        <!-- ZÄHLER 3 -->
 
         <div class="counter counter-total">
 
@@ -919,10 +1169,9 @@ footer {
                 </div>
 
                 <div id="visitorsTotal"
-                     class="counter-value">
-
-                    ——————
-
+                     class="counter-value"
+                     role="img"
+                     aria-label="Besucher gesamt: noch nicht geladen">
                 </div>
 
                 <div class="counter-date">
@@ -950,9 +1199,7 @@ footer {
         </div>
 
 
-        <!-- ==========================================
-             ZÄHLER 4 – SEITENAUFRUFE
-             ========================================== -->
+        <!-- ZÄHLER 4 -->
 
         <div class="counter counter-views">
 
@@ -970,10 +1217,9 @@ footer {
                 </div>
 
                 <div id="pageViewsTotal"
-                     class="counter-value">
-
-                    ——————
-
+                     class="counter-value"
+                     role="img"
+                     aria-label="Seitenaufrufe: noch nicht geladen">
                 </div>
 
                 <div class="counter-date">
@@ -1002,41 +1248,17 @@ footer {
             <select id="periodSelect"
                     aria-label="Auswertungszeitraum">
 
-                <option value="7">
+                <option value="7">Letzte 7 Tage</option>
 
-                    Letzte 7 Tage
+                <option value="30">Letzte 30 Tage</option>
 
-                </option>
+                <option value="month">Aktueller Monat</option>
 
-                <option value="30">
+                <option value="year">Aktuelles Jahr</option>
 
-                    Letzte 30 Tage
+                <option value="all">Gesamter Zeitraum</option>
 
-                </option>
-
-                <option value="month">
-
-                    Aktueller Monat
-
-                </option>
-
-                <option value="year">
-
-                    Aktuelles Jahr
-
-                </option>
-
-                <option value="all">
-
-                    Gesamter Zeitraum
-
-                </option>
-
-                <option value="custom">
-
-                    Individueller Zeitraum
-
-                </option>
+                <option value="custom">Individueller Zeitraum</option>
 
             </select>
 
@@ -1070,11 +1292,7 @@ footer {
 
             <div>
 
-                <span>
-
-                    BESUCHER IM ZEITRAUM
-
-                </span>
+                <span>BESUCHER IM ZEITRAUM</span>
 
                 <strong id="periodVisitors">—</strong>
 
@@ -1082,11 +1300,7 @@ footer {
 
             <div>
 
-                <span>
-
-                    AUFRUFE IM ZEITRAUM
-
-                </span>
+                <span>AUFRUFE IM ZEITRAUM</span>
 
                 <strong id="periodViews">—</strong>
 
@@ -1094,11 +1308,71 @@ footer {
 
         </div>
 
-        <div class="chart-scroll">
 
-            <div id="visitorChart"
-                 class="chart">
+        <!-- ANKLICKBARE KURVENAUSWAHL -->
+
+        <div class="chart-controls">
+
+            <button id="toggleVisitors"
+                    class="chart-toggle visitors active"
+                    type="button"
+                    aria-pressed="true">
+
+                <span class="indicator"></span>
+
+                BESUCHER
+
+                <span class="check-indicator"
+                      aria-hidden="true"></span>
+
+            </button>
+
+            <button id="toggleViews"
+                    class="chart-toggle views active"
+                    type="button"
+                    aria-pressed="true">
+
+                <span class="indicator"></span>
+
+                SEITENAUFRUFE
+
+                <span class="check-indicator"
+                      aria-hidden="true"></span>
+
+            </button>
+
+        </div>
+
+
+        <!-- LINIENDIAGRAMM -->
+
+        <div class="chart-frame">
+
+            <div class="chart-scroll"
+                 id="chartScroll">
+
+                <div id="visitorChart"
+                     class="chart">
+                </div>
+
             </div>
+
+            <div id="chartSelection"
+                 class="chart-selection"
+                 aria-live="polite">
+
+                Tippe auf einen Kurvenpunkt,
+                um die Werte anzuzeigen.
+
+            </div>
+
+        </div>
+
+        <div class="chart-note">
+
+            Besucher und Seitenaufrufe können
+            unabhängig voneinander ein- und
+            ausgeblendet werden.
 
         </div>
 
@@ -1160,11 +1434,10 @@ footer {
 
     <div class="status">
 
-        Die Besucherzahlen beruhen auf täglich wechselnden,
-        serverseitigen Besucherkennungen.
-        Besucherzahlen über mehrere Tage sind die Summe
-        der jeweiligen Tagesbesucher und entsprechen
-        nicht zwingend der Anzahl unterschiedlicher Personen.
+        Besucherzahlen über mehrere Tage sind
+        die Summe der jeweiligen Tagesbesucher
+        und entsprechen nicht zwingend der Anzahl
+        unterschiedlicher Personen.
 
     </div>
 
@@ -1220,6 +1493,9 @@ const TIME_ZONE = "Europe/Berlin";
 const SDK =
     "https://www.gstatic.com/firebasejs/13.5.1/";
 
+const SVG_NS =
+    "http://www.w3.org/2000/svg";
+
 const PAGES = [
 
     ["home", "STARTSEITE"],
@@ -1244,6 +1520,169 @@ let loaded = false;
 let authGeneration = 0;
 let activeLoad = null;
 
+let showVisitors = true;
+let showViews = true;
+
+let selectedChartIndex = null;
+let resizeTimer = null;
+
+
+/* =====================================================
+   DIGITALE 7-SEGMENT-ANZEIGE
+   ===================================================== */
+
+const DIGITAL_SEGMENTS = [
+
+    "7,2 25,2 29,6 25,10 7,10 3,6",
+
+    "26,11 30,7 34,11 34,27 30,31 26,27",
+
+    "26,35 30,31 34,35 34,51 30,55 26,51",
+
+    "7,52 25,52 29,56 25,60 7,60 3,56",
+
+    "2,35 6,31 10,35 10,51 6,55 2,51",
+
+    "2,11 6,7 10,11 10,27 6,31 2,27",
+
+    "11,27 25,27 29,31 25,35 11,35 7,31"
+
+];
+
+const DIGITAL_NUMBERS = {
+
+    "0": [0,1,2,3,4,5],
+
+    "1": [1,2],
+
+    "2": [0,1,6,4,3],
+
+    "3": [0,1,6,2,3],
+
+    "4": [5,6,1,2],
+
+    "5": [0,5,6,2,3],
+
+    "6": [0,5,6,4,2,3],
+
+    "7": [0,1,2],
+
+    "8": [0,1,2,3,4,5,6],
+
+    "9": [0,1,2,3,5,6],
+
+    "-": [6]
+
+};
+
+
+function svgElement(tag, attributes = {}) {
+
+    const node = document.createElementNS(
+        SVG_NS,
+        tag
+    );
+
+    for (const [key, value] of Object.entries(attributes)) {
+
+        node.setAttribute(
+            key,
+            String(value)
+        );
+
+    }
+
+    return node;
+
+}
+
+
+function renderDigitalCounter(id, value, label) {
+
+    const container = $(id);
+
+    container.replaceChildren();
+
+    const digits = value === null
+
+        ? "------"
+
+        : String(value).padStart(6, "0");
+
+    const digitWidth = 36;
+
+    const digitGap = 7;
+
+    const totalWidth =
+
+        digits.length * digitWidth +
+
+        (digits.length - 1) * digitGap;
+
+    const svg = svgElement("svg", {
+
+        viewBox: `-3 -3 ${totalWidth + 6} 68`,
+
+        "aria-hidden": "true"
+
+    });
+
+    Array.from(digits).forEach((digit, index) => {
+
+        const group = svgElement("g", {
+
+            transform:
+
+                `translate(${index * (digitWidth + digitGap)},0)`
+
+        });
+
+        const activeSegments = DIGITAL_NUMBERS[digit] || [];
+
+        DIGITAL_SEGMENTS.forEach((points, segmentIndex) => {
+
+            const active =
+
+                activeSegments.includes(segmentIndex);
+
+            const polygon = svgElement("polygon", {
+
+                points,
+
+                class:
+
+                    active
+
+                    ? "digital-segment active"
+
+                    : "digital-segment"
+
+            });
+
+            group.appendChild(polygon);
+
+        });
+
+        svg.appendChild(group);
+
+    });
+
+    container.appendChild(svg);
+
+    container.setAttribute(
+
+        "aria-label",
+
+        value === null
+
+            ? `${label}: noch nicht geladen`
+
+            : `${label}: ${value}`
+
+    );
+
+}
+
 
 /* =====================================================
    DATUM UND UHRZEIT
@@ -1254,13 +1693,17 @@ function dateKey(date = new Date()) {
     const parts = new Intl.DateTimeFormat("de-DE", {
 
         timeZone: TIME_ZONE,
+
         year: "numeric",
+
         month: "2-digit",
+
         day: "2-digit"
 
     }).formatToParts(date);
 
     const get = type =>
+
         parts.find(part => part.type === type).value;
 
     return `${get("year")}-${get("month")}-${get("day")}`;
@@ -1273,7 +1716,9 @@ function shiftDay(key, amount) {
     const date = new Date(`${key}T12:00:00Z`);
 
     date.setUTCDate(
+
         date.getUTCDate() + amount
+
     );
 
     return date.toISOString().slice(0, 10);
@@ -1286,8 +1731,11 @@ function formatDate(key, options = {}) {
     return new Intl.DateTimeFormat("de-DE", {
 
         timeZone: TIME_ZONE,
+
         day: "2-digit",
+
         month: "2-digit",
+
         year: "numeric",
 
         ...options
@@ -1295,6 +1743,44 @@ function formatDate(key, options = {}) {
     }).format(
 
         new Date(`${key}T12:00:00Z`)
+
+    );
+
+}
+
+
+function weekdayName(key) {
+
+    return new Intl.DateTimeFormat("de-DE", {
+
+        timeZone: TIME_ZONE,
+
+        weekday: "long"
+
+    }).format(
+
+        new Date(`${key}T12:00:00Z`)
+
+    );
+
+}
+
+
+function renderCounterDate(id, key) {
+
+    const weekday = document.createElement("span");
+
+    weekday.textContent = weekdayName(key);
+
+    const date = document.createElement("span");
+
+    date.textContent = formatDate(key);
+
+    $(id).replaceChildren(
+
+        weekday,
+
+        date
 
     );
 
@@ -1337,19 +1823,14 @@ function validCount(value) {
     ) {
 
         throw new Error(
+
             "Ungültiger Statistikwert."
+
         );
 
     }
 
     return number;
-
-}
-
-
-function counterNumber(number) {
-
-    return String(number).padStart(6, "0");
 
 }
 
@@ -1394,31 +1875,72 @@ function isAdmin() {
 function clearDashboard() {
 
     dailyStatistics = [];
+
     pageStatistics = [];
 
     loaded = false;
 
+    selectedChartIndex = null;
+
     $("dashboard").hidden = true;
 
-    [
+    renderDigitalCounter(
 
         "visitorsToday",
+
+        null,
+
+        "Besucher heute"
+
+    );
+
+    renderDigitalCounter(
+
         "visitorsYesterday",
+
+        null,
+
+        "Besucher gestern"
+
+    );
+
+    renderDigitalCounter(
+
         "visitorsTotal",
+
+        null,
+
+        "Besucher gesamt"
+
+    );
+
+    renderDigitalCounter(
+
         "pageViewsTotal",
-        "periodVisitors",
-        "periodViews"
 
-    ].forEach(id => {
+        null,
 
-        $(id).textContent = "—";
+        "Seitenaufrufe"
 
-    });
+    );
+
+    $("periodVisitors").textContent = "—";
+
+    $("periodViews").textContent = "—";
+
+    $("todayDate").replaceChildren();
+
+    $("yesterdayDate").replaceChildren();
 
     $("visitorChart").replaceChildren();
+
     $("pageStatistics").replaceChildren();
 
     $("currentDeviceInfo").textContent = "";
+
+    $("periodDescription").textContent = "";
+
+    $("chartSelection").textContent = "";
 
 }
 
@@ -1428,7 +1950,9 @@ function finishAccessCheck() {
     window.RMBStatisticsReady = true;
 
     clearTimeout(
+
         window.RMBStatisticsWatchdog
+
     );
 
 }
@@ -1436,11 +1960,6 @@ function finishAccessCheck() {
 
 /* =====================================================
    FIREBASE INITIALISIERUNG
-
-   Firebase wird ausschließlich für den bestehenden
-   Administratorzugang benötigt.
-
-   Die Statistikdaten werden von Cloudflare geladen.
    ===================================================== */
 
 async function start() {
@@ -1454,6 +1973,7 @@ async function start() {
         const [
 
             firebaseApp,
+
             authModule
 
         ] = await Promise.all([
@@ -1473,6 +1993,7 @@ async function start() {
             throw new Error(
 
                 "Das Modul zur Besuchererfassung " +
+
                 "konnte nicht geladen werden."
 
             );
@@ -1526,6 +2047,7 @@ async function start() {
                     if (
 
                         generation === authGeneration &&
+
                         isAdmin()
 
                     ) {
@@ -1585,17 +2107,6 @@ async function start() {
 
 /* =====================================================
    STATISTIKDATEN VON CLOUDFLARE LADEN
-
-   Worker-Schnittstelle:
-
-   GET /statistics
-
-   Antwort:
-   {
-       success: true,
-       daily: [...],
-       pages: [...]
-   }
    ===================================================== */
 
 function loadStatistics(
@@ -1655,6 +2166,7 @@ function loadStatistics(
             throw new Error(
 
                 "Die Statistikdaten haben ein " +
+
                 "unerwartetes Format."
 
             );
@@ -1674,7 +2186,9 @@ function loadStatistics(
                 if (!validDay(item.day)) {
 
                     throw new Error(
+
                         "Ungültiges Statistikdatum."
+
                     );
 
                 }
@@ -1684,11 +2198,15 @@ function loadStatistics(
                     day: item.day,
 
                     visitors: validCount(
+
                         item.visitors
+
                     ),
 
                     page_views: validCount(
+
                         item.page_views
+
                     )
 
                 };
@@ -1728,7 +2246,9 @@ function loadStatistics(
                     page: item.page,
 
                     page_views: validCount(
+
                         item.page_views
+
                     )
 
                 };
@@ -1779,7 +2299,7 @@ function loadStatistics(
 
 
 /* =====================================================
-   VIER HAUPTZÄHLER
+   VIER DIGITALE HAUPTZÄHLER
    ===================================================== */
 
 function renderCounters() {
@@ -1800,45 +2320,61 @@ function renderCounters() {
 
     );
 
-    $("visitorsToday").textContent =
+    renderDigitalCounter(
 
-        counterNumber(
-            sumVisitors(todayRecords)
-        );
+        "visitorsToday",
 
-    $("visitorsYesterday").textContent =
+        sumVisitors(todayRecords),
 
-        counterNumber(
-            sumVisitors(yesterdayRecords)
-        );
+        "Besucher heute"
 
-    $("visitorsTotal").textContent =
+    );
 
-        counterNumber(
-            sumVisitors(dailyStatistics)
-        );
+    renderDigitalCounter(
 
-    $("pageViewsTotal").textContent =
+        "visitorsYesterday",
 
-        counterNumber(
-            sumPageViews(dailyStatistics)
-        );
+        sumVisitors(yesterdayRecords),
 
-    $("todayDate").textContent =
+        "Besucher gestern"
 
-        formatDate(today, {
+    );
 
-            weekday: "long"
+    renderDigitalCounter(
 
-        });
+        "visitorsTotal",
 
-    $("yesterdayDate").textContent =
+        sumVisitors(dailyStatistics),
 
-        formatDate(yesterday, {
+        "Besucher gesamt"
 
-            weekday: "long"
+    );
 
-        });
+    renderDigitalCounter(
+
+        "pageViewsTotal",
+
+        sumPageViews(dailyStatistics),
+
+        "Seitenaufrufe"
+
+    );
+
+    renderCounterDate(
+
+        "todayDate",
+
+        today
+
+    );
+
+    renderCounterDate(
+
+        "yesterdayDate",
+
+        yesterday
+
+    );
 
 }
 
@@ -1921,14 +2457,10 @@ function getSelectedRange() {
 
 
 /* =====================================================
-   SENKRECHTES BESUCHERDIAGRAMM
+   DATEN FÜR DAS LINIENDIAGRAMM AUFBEREITEN
    ===================================================== */
 
-function renderChart(records, range) {
-
-    const chart = $("visitorChart");
-
-    chart.replaceChildren();
+function createChartGroups(records, range) {
 
     const dayCount = Math.round(
 
@@ -1986,9 +2518,11 @@ function renderChart(records, range) {
 
         const groupRecords = records.filter(
 
-            item => item.day >= start &&
+            item =>
 
-                    item.day <= end
+                item.day >= start &&
+
+                item.day <= end
 
         );
 
@@ -1998,67 +2532,432 @@ function renderChart(records, range) {
 
             end,
 
-            count: sumVisitors(groupRecords)
+            visitors: sumVisitors(groupRecords),
+
+            views: sumPageViews(groupRecords)
 
         });
 
     }
 
-    const max = Math.max(
+    return {
+
+        groups,
+
+        groupSize
+
+    };
+
+}
+
+
+/* =====================================================
+   DIAGRAMM-HILFSFUNKTIONEN
+   ===================================================== */
+
+function chartText(
+
+    x,
+
+    y,
+
+    content,
+
+    className,
+
+    anchor = "middle"
+
+) {
+
+    const text = svgElement("text", {
+
+        x,
+
+        y,
+
+        class: className,
+
+        "text-anchor": anchor
+
+    });
+
+    text.textContent = content;
+
+    return text;
+
+}
+
+
+function calculateAxis(maxValue) {
+
+    const rawStep = Math.max(
 
         1,
 
-        ...groups.map(group => group.count)
+        maxValue / 5
 
     );
 
-    chart.style.minWidth =
+    const power = Math.pow(
 
-        `${Math.max(280, groups.length * 55)}px`;
+        10,
+
+        Math.floor(Math.log10(rawStep))
+
+    );
+
+    const fraction = rawStep / power;
+
+    let niceFraction;
+
+    if (fraction <= 1) {
+
+        niceFraction = 1;
+
+    } else if (fraction <= 2) {
+
+        niceFraction = 2;
+
+    } else if (fraction <= 5) {
+
+        niceFraction = 5;
+
+    } else {
+
+        niceFraction = 10;
+
+    }
+
+    const step = Math.max(
+
+        1,
+
+        niceFraction * power
+
+    );
+
+    return {
+
+        step,
+
+        maximum: Math.max(
+
+            step * 5,
+
+            Math.ceil(maxValue / step) * step
+
+        )
+
+    };
+
+}
+
+
+function shortChartDate(key) {
+
+    return formatDate(key, {
+
+        year: undefined
+
+    });
+
+}
+
+
+/* =====================================================
+   KURVENPUNKT ANZEIGEN
+   ===================================================== */
+
+function showChartPoint(group) {
+
+    const container = $("chartSelection");
+
+    container.replaceChildren();
+
+    const date = document.createElement("span");
+
+    date.className = "selected-date";
+
+    date.textContent = group.start === group.end
+
+        ? `${weekdayName(group.start)}, ${formatDate(group.start)}`
+
+        : `${formatDate(group.start)} – ${formatDate(group.end)}`;
+
+    container.appendChild(date);
+
+    if (showVisitors) {
+
+        const visitors = document.createElement("span");
+
+        visitors.className = "selected-visitors";
+
+        visitors.textContent =
+
+            `● Besucher: ${group.visitors}`;
+
+        container.appendChild(visitors);
+
+    }
+
+    if (showViews) {
+
+        const views = document.createElement("span");
+
+        views.className = "selected-views";
+
+        views.textContent =
+
+            `● Seitenaufrufe: ${group.views}`;
+
+        container.appendChild(views);
+
+    }
+
+}
+
+
+/* =====================================================
+   BREITES INTERAKTIVES LINIENDIAGRAMM
+   ===================================================== */
+
+function renderChart(records, range) {
+
+    const chart = $("visitorChart");
+
+    const scroll = $("chartScroll");
+
+    chart.replaceChildren();
+
+    if (!showVisitors && !showViews) {
+
+        chart.style.minWidth = "0";
+
+        const message = document.createElement("div");
+
+        message.className = "chart-empty";
+
+        message.textContent =
+
+            "Bitte Besucher oder Seitenaufrufe auswählen.";
+
+        chart.appendChild(message);
+
+        $("chartSelection").textContent = "";
+
+        return;
+
+    }
+
+    const {
+
+        groups,
+
+        groupSize
+
+    } = createChartGroups(records, range);
+
+    if (groupSize > 1) {
+
+        $("periodDescription").textContent +=
+
+            " · Zusammengefasste Zeitabschnitte";
+
+    }
+
+    const visibleValues = [];
 
     for (const group of groups) {
 
-        const column = document.createElement("div");
+        if (showVisitors) {
 
-        column.className = "chart-column";
+            visibleValues.push(group.visitors);
 
-        const number = document.createElement("div");
+        }
 
-        number.className = "chart-number";
+        if (showViews) {
 
-        number.textContent = group.count;
+            visibleValues.push(group.views);
 
-        const bar = document.createElement("div");
+        }
 
-        bar.className = "chart-bar";
+    }
 
-        bar.style.height =
+    const maxValue = Math.max(
 
-            `${Math.max(2, group.count / max * 85)}px`;
+        1,
 
-        const dayLabel = document.createElement("div");
+        ...visibleValues
 
-        dayLabel.className = "chart-day";
+    );
 
-        if (groupSize === 1) {
+    const axis = calculateAxis(maxValue);
 
-            dayLabel.textContent =
+    const availableWidth = Math.max(
 
-                new Intl.DateTimeFormat("de-DE", {
+        280,
 
-                    weekday: "short",
+        scroll.clientWidth
 
-                    timeZone: TIME_ZONE
+    );
 
-                }).format(
+    const mobile = window.innerWidth <= 600;
 
-                    new Date(`${group.start}T12:00:00Z`)
+    const pointSpacing = mobile ? 65 : 90;
 
-                );
+    const minimumWidth =
 
-        } else {
+        groups.length * pointSpacing + 30;
 
-            const actualDays = Math.round(
+    const width = Math.max(
+
+        availableWidth,
+
+        minimumWidth
+
+    );
+
+    const height = mobile ? 280 : 310;
+
+    const left = Math.max(
+
+        42,
+
+        String(axis.maximum).length * 8 + 14
+
+    );
+
+    const right = 18;
+
+    const top = 18;
+
+    const bottom = height - 58;
+
+    const plotWidth = width - left - right;
+
+    const plotHeight = bottom - top;
+
+    chart.style.minWidth = `${width}px`;
+
+    const svg = svgElement("svg", {
+
+        width,
+
+        height,
+
+        viewBox: `0 0 ${width} ${height}`,
+
+        role: "group",
+
+        "aria-label":
+
+            "Diagramm für Besucher und Seitenaufrufe"
+
+    });
+
+    const pointX = index =>
+
+        left +
+
+        plotWidth *
+
+        (
+
+            (index + .5) /
+
+            Math.max(1, groups.length)
+
+        );
+
+    const pointY = value =>
+
+        bottom -
+
+        (value / axis.maximum) * plotHeight;
+
+
+    /* WAAGERECHTES RASTER */
+
+    for (
+
+        let value = 0;
+
+        value <= axis.maximum;
+
+        value += axis.step
+
+    ) {
+
+        const y = pointY(value);
+
+        svg.appendChild(
+
+            svgElement("line", {
+
+                x1: left,
+
+                y1: y,
+
+                x2: width - right,
+
+                y2: y,
+
+                class: "chart-grid-line"
+
+            })
+
+        );
+
+        svg.appendChild(
+
+            chartText(
+
+                left - 10,
+
+                y + 3,
+
+                String(value),
+
+                "chart-axis-label",
+
+                "end"
+
+            )
+
+        );
+
+    }
+
+
+    /* SENKRECHTES RASTER UND DATUM */
+
+    groups.forEach((group, index) => {
+
+        const x = pointX(index);
+
+        svg.appendChild(
+
+            svgElement("line", {
+
+                x1: x,
+
+                y1: top,
+
+                x2: x,
+
+                y2: bottom,
+
+                class: "chart-grid-line"
+
+            })
+
+        );
+
+        const dayLabel = groupSize === 1
+
+            ? weekdayName(group.start)
+
+            : `${Math.round(
 
                 (
 
@@ -2068,59 +2967,398 @@ function renderChart(records, range) {
 
                 ) / 86400000
 
-            ) + 1;
+              ) + 1} Tage`;
 
-            dayLabel.textContent =
+        const dateLabel = groupSize === 1
 
-                `${actualDays} ${actualDays === 1 ? "Tag" : "Tage"}`;
+            ? formatDate(group.start)
 
-        }
+            : `${shortChartDate(group.start)}–${shortChartDate(group.end)}`;
 
-        const dateLabel = document.createElement("div");
+        svg.appendChild(
 
-        dateLabel.className = "chart-date";
+            chartText(
 
-        const shortDate = key =>
+                x,
 
-            formatDate(key, {
+                bottom + 21,
 
-                year: undefined
+                dayLabel,
 
-            });
+                "chart-day-label"
 
-        dateLabel.textContent = groupSize === 1
-
-            ? shortDate(group.start)
-
-            : `${shortDate(group.start)} – ${shortDate(group.end)}`;
-
-        column.title =
-
-            `${formatDate(group.start)} – ` +
-
-            `${formatDate(group.end)}: ${group.count}`;
-
-        column.append(
-
-            number,
-
-            bar,
-
-            dayLabel,
-
-            dateLabel
+            )
 
         );
 
-        chart.append(column);
+        svg.appendChild(
+
+            chartText(
+
+                x,
+
+                bottom + 37,
+
+                dateLabel,
+
+                "chart-date-label"
+
+            )
+
+        );
+
+    });
+
+
+    /* DIAGRAMM-ACHSEN */
+
+    svg.appendChild(
+
+        svgElement("line", {
+
+            x1: left,
+
+            y1: top,
+
+            x2: left,
+
+            y2: bottom,
+
+            class: "chart-axis-line"
+
+        })
+
+    );
+
+    svg.appendChild(
+
+        svgElement("line", {
+
+            x1: left,
+
+            y1: bottom,
+
+            x2: width - right,
+
+            y2: bottom,
+
+            class: "chart-axis-line"
+
+        })
+
+    );
+
+
+    /* KURVEN ZEICHNEN */
+
+    function drawSeries(
+
+        key,
+
+        lineClass,
+
+        pointClass,
+
+        color,
+
+        label
+
+    ) {
+
+        const points = groups.map(
+
+            (group, index) => ({
+
+                x: pointX(index),
+
+                y: pointY(group[key]),
+
+                value: group[key]
+
+            })
+
+        );
+
+        if (points.length > 1) {
+
+            const linePath = points.map(
+
+                (point, index) =>
+
+                    `${index === 0 ? "M" : "L"}${point.x},${point.y}`
+
+            ).join(" ");
+
+            const areaPath =
+
+                `M${points[0].x},${bottom} ` +
+
+                points.map(
+
+                    point =>
+
+                        `L${point.x},${point.y}`
+
+                ).join(" ") +
+
+                ` L${points[points.length - 1].x},${bottom} Z`;
+
+            svg.appendChild(
+
+                svgElement("path", {
+
+                    d: areaPath,
+
+                    fill: color,
+
+                    opacity: ".035"
+
+                })
+
+            );
+
+            svg.appendChild(
+
+                svgElement("path", {
+
+                    d: linePath,
+
+                    class: lineClass
+
+                })
+
+            );
+
+        }
+
+        points.forEach((point, index) => {
+
+            svg.appendChild(
+
+                svgElement("circle", {
+
+                    cx: point.x,
+
+                    cy: point.y,
+
+                    r: 7,
+
+                    fill: color,
+
+                    opacity: ".12"
+
+                })
+
+            );
+
+            const circle = svgElement("circle", {
+
+                cx: point.x,
+
+                cy: point.y,
+
+                r: 3.8,
+
+                class: pointClass
+
+            });
+
+            const title = svgElement("title");
+
+            title.textContent =
+
+                `${formatDate(groups[index].start)}: ` +
+
+                `${label} ${point.value}`;
+
+            circle.appendChild(title);
+
+            svg.appendChild(circle);
+
+        });
 
     }
 
-    if (groupSize > 1) {
 
-        $("periodDescription").textContent +=
+    /* GRÜNE KURVE – SEITENAUFRUFE */
 
-            " · Darstellung in zusammengefassten Zeitabschnitten";
+    if (showViews) {
+
+        drawSeries(
+
+            "views",
+
+            "views-line",
+
+            "views-point",
+
+            "#75ffad",
+
+            "Seitenaufrufe"
+
+        );
+
+    }
+
+
+    /* BLAUE KURVE – BESUCHER */
+
+    if (showVisitors) {
+
+        drawSeries(
+
+            "visitors",
+
+            "visitor-line",
+
+            "visitor-point",
+
+            "#a8d7ff",
+
+            "Besucher"
+
+        );
+
+    }
+
+
+    /* SENKRECHTE AUSWAHLLINIE */
+
+    const crosshair = svgElement("line", {
+
+        y1: top,
+
+        y2: bottom,
+
+        class: "chart-crosshair",
+
+        visibility: "hidden"
+
+    });
+
+    svg.appendChild(crosshair);
+
+
+    function selectPoint(index) {
+
+        selectedChartIndex = index;
+
+        const x = pointX(index);
+
+        crosshair.setAttribute("x1", x);
+
+        crosshair.setAttribute("x2", x);
+
+        crosshair.setAttribute(
+
+            "visibility",
+
+            "visible"
+
+        );
+
+        showChartPoint(groups[index]);
+
+    }
+
+
+    /* ANKLICKBARE DIAGRAMMBEREICHE */
+
+    const hitWidth =
+
+        plotWidth / Math.max(1, groups.length);
+
+    groups.forEach((group, index) => {
+
+        const hit = svgElement("rect", {
+
+            x: pointX(index) - hitWidth / 2,
+
+            y: top,
+
+            width: hitWidth,
+
+            height: plotHeight,
+
+            class: "chart-hit-area",
+
+            tabindex: "0",
+
+            role: "button",
+
+            "aria-label":
+
+                `${formatDate(group.start)}, ` +
+
+                `Besucher ${group.visitors}, ` +
+
+                `Seitenaufrufe ${group.views}`
+
+        });
+
+        hit.addEventListener("click", () => {
+
+            selectPoint(index);
+
+        });
+
+        hit.addEventListener("pointerenter", event => {
+
+            if (event.pointerType === "mouse") {
+
+                selectPoint(index);
+
+            }
+
+        });
+
+        hit.addEventListener("focus", () => {
+
+            selectPoint(index);
+
+        });
+
+        hit.addEventListener("keydown", event => {
+
+            if (
+
+                event.key === "Enter" ||
+
+                event.key === " "
+
+            ) {
+
+                event.preventDefault();
+
+                selectPoint(index);
+
+            }
+
+        });
+
+        svg.appendChild(hit);
+
+    });
+
+    chart.appendChild(svg);
+
+    if (
+
+        selectedChartIndex !== null &&
+
+        selectedChartIndex < groups.length
+
+    ) {
+
+        selectPoint(selectedChartIndex);
+
+    } else {
+
+        $("chartSelection").textContent =
+
+            "Tippe auf einen Kurvenpunkt, " +
+
+            "um die Werte anzuzeigen.";
 
     }
 
@@ -2128,7 +3366,7 @@ function renderChart(records, range) {
 
 
 /* =====================================================
-   SEITENBEZOGENE AUSWERTUNG
+   WAAGERECHTE SEITENSTATISTIK
    ===================================================== */
 
 function renderPageStatistics(records) {
@@ -2177,6 +3415,16 @@ function renderPageStatistics(records) {
 
         track.className = "page-track";
 
+        track.setAttribute("role", "img");
+
+        track.setAttribute(
+
+            "aria-label",
+
+            `${item.label}: ${item.count} Seitenaufrufe`
+
+        );
+
         const fill = document.createElement("div");
 
         fill.className = "page-fill";
@@ -2185,7 +3433,7 @@ function renderPageStatistics(records) {
 
             `${item.count / max * 100}%`;
 
-        track.append(fill);
+        track.appendChild(fill);
 
         const count = document.createElement("div");
 
@@ -2203,7 +3451,7 @@ function renderPageStatistics(records) {
 
         );
 
-        container.append(row);
+        container.appendChild(row);
 
     }
 
@@ -2212,9 +3460,6 @@ function renderPageStatistics(records) {
 
 /* =====================================================
    AKTUELLEN ADMINISTRATOR-BROWSER ERKENNEN
-
-   Die Geräteinformationen werden ausschließlich
-   lokal auf der Statistikseite angezeigt.
    ===================================================== */
 
 function renderDevices() {
@@ -2355,6 +3600,8 @@ function renderSelectedPeriod() {
 
         $("periodViews").textContent = "—";
 
+        $("chartSelection").textContent = "";
+
         return;
 
     }
@@ -2394,6 +3641,69 @@ function renderSelectedPeriod() {
     renderPageStatistics(pageRecords);
 
 }
+
+
+/* =====================================================
+   DIAGRAMM-KURVEN EIN- UND AUSBLENDEN
+   ===================================================== */
+
+function updateChartToggles() {
+
+    $("toggleVisitors").classList.toggle(
+
+        "active",
+
+        showVisitors
+
+    );
+
+    $("toggleVisitors").setAttribute(
+
+        "aria-pressed",
+
+        String(showVisitors)
+
+    );
+
+    $("toggleViews").classList.toggle(
+
+        "active",
+
+        showViews
+
+    );
+
+    $("toggleViews").setAttribute(
+
+        "aria-pressed",
+
+        String(showViews)
+
+    );
+
+}
+
+
+$("toggleVisitors").addEventListener("click", () => {
+
+    showVisitors = !showVisitors;
+
+    updateChartToggles();
+
+    renderSelectedPeriod();
+
+});
+
+
+$("toggleViews").addEventListener("click", () => {
+
+    showViews = !showViews;
+
+    updateChartToggles();
+
+    renderSelectedPeriod();
+
+});
 
 
 /* =====================================================
@@ -2576,6 +3886,8 @@ $("logoutButton").addEventListener("click", async () => {
 
 $("periodSelect").addEventListener("change", () => {
 
+    selectedChartIndex = null;
+
     const custom =
 
         $("periodSelect").value === "custom";
@@ -2596,6 +3908,8 @@ $("periodSelect").addEventListener("change", () => {
 
     }
 
+    $("chartScroll").scrollLeft = 0;
+
     renderSelectedPeriod();
 
 });
@@ -2603,7 +3917,38 @@ $("periodSelect").addEventListener("change", () => {
 
 $("applyRange").addEventListener("click", () => {
 
+    selectedChartIndex = null;
+
+    $("chartScroll").scrollLeft = 0;
+
     renderSelectedPeriod();
+
+});
+
+
+/* =====================================================
+   DIAGRAMM AN BILDSCHIRMBREITE ANPASSEN
+   ===================================================== */
+
+window.addEventListener("resize", () => {
+
+    clearTimeout(resizeTimer);
+
+    resizeTimer = setTimeout(() => {
+
+        if (
+
+            isAdmin() &&
+
+            loaded
+
+        ) {
+
+            renderSelectedPeriod();
+
+        }
+
+    }, 150);
 
 });
 
@@ -2649,8 +3994,49 @@ setInterval(() => {
 
 
 /* =====================================================
+   AKTUALISIERUNG BEIM ZURÜCKKEHREN ZUR STATISTIK
+   ===================================================== */
+
+document.addEventListener("visibilitychange", () => {
+
+    if (
+
+        !document.hidden &&
+
+        isAdmin() &&
+
+        !loading
+
+    ) {
+
+        const generation = authGeneration;
+
+        loadStatistics(generation).catch(error => {
+
+            if (
+
+                generation === authGeneration &&
+
+                isAdmin()
+
+            ) {
+
+                showError(error);
+
+            }
+
+        });
+
+    }
+
+});
+
+
+/* =====================================================
    ANWENDUNG STARTEN
    ===================================================== */
+
+updateChartToggles();
 
 start();
 
