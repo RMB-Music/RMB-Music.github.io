@@ -116,6 +116,10 @@ button:disabled{opacity:.5;cursor:default}
 .goto-button{height:38px;padding:0 14px;background:#252e3b;color:#cbd2dd;border:1px solid #48515f;border-radius:5px;font-family:inherit;font-size:10px;cursor:pointer}
 .goto-error{margin:12px 0 0;text-align:center;color:#ffcc75;font-size:10px;line-height:1.9}
 
+/* BESUCHERSTATISTIK */
+
+.statistics-access{margin-top:12px}
+
 /* FUSSZEILE UND DATENSCHUTZ */
 
 footer{margin-top:25px;padding:25px 14px;text-align:center;background:#252a34;color:#b9c2cf;font-size:11px;line-height:1.9}
@@ -341,7 +345,15 @@ CONTACT <span class="menu-chevron" aria-hidden="true"></span>
 <button class="admin-button" id="blockedToggle" type="button" data-i18n="blockedUsers">Gesperrte Benutzer</button>
 <button class="admin-button red" id="logoutButton" type="button" data-i18n="logout">Abmelden</button>
 </div>
+
 <div class="blocked-list" id="blockedList" hidden></div>
+
+<!-- BESUCHERSTATISTIK – NUR FUER ADMINISTRATOR -->
+
+<div class="statistics-access">
+<button class="admin-button" id="statisticsButton" type="button" lang="de">BESUCHERSTATISTIK</button>
+</div>
+
 </div>
 
 <p class="admin-message" id="adminMessage" role="status" aria-live="polite" hidden></p>
@@ -782,6 +794,15 @@ socialMediaLink.setAttribute("aria-current","location");
 guestbookLink.removeAttribute("aria-current");
 document.title="Contact & Social Media | R.M.B.";
 }
+
+/* INTERNEN SEITENWECHSEL AN BESUCHERSTATISTIK MELDEN */
+
+window.dispatchEvent(new CustomEvent("rmb:statistics:page",{
+detail:{
+page:showGuestbook?"guestbook":"social"
+}
+}));
+
 }
 
 function updateFromHash(){
@@ -1672,6 +1693,17 @@ blockedList.hidden=false;
 }catch(error){
 showAdminMessage("adminError");
 }
+});
+
+/* BESUCHERSTATISTIK */
+
+$("statisticsButton").addEventListener("click",()=>{
+if(!isAdmin()){
+showAdminMessage("adminRequired");
+return;
+}
+
+window.location.href="statistics.html";
 });
 
 /* SEITENNAVIGATION */
