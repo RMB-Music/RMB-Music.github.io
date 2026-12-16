@@ -80,9 +80,9 @@ nav a:hover {
 }
 
 main {
-    width: 94%;
-    max-width: 1100px;
-    margin: 35px auto;
+    width: 96%;
+    max-width: 1500px;
+    margin: 25px auto;
 }
 
 h1 {
@@ -90,14 +90,14 @@ h1 {
     font-size: clamp(16px, 3vw, 25px);
     font-weight: normal;
     letter-spacing: 3px;
-    margin: 30px 0;
+    margin: 25px 0;
 }
 
 h2 {
     font-size: 14px;
     font-weight: normal;
     letter-spacing: 1px;
-    margin: 0 0 22px;
+    margin: 0 0 18px;
 }
 
 button,
@@ -109,7 +109,7 @@ input {
     background: var(--panel);
     border: 1px solid #65758a;
     border-radius: 4px;
-    padding: 12px;
+    padding: 10px 12px;
 }
 
 button {
@@ -146,7 +146,7 @@ input {
     text-align: center;
     color: var(--muted);
     line-height: 1.8;
-    margin: 20px 0;
+    margin: 16px 0;
     overflow-wrap: anywhere;
 }
 
@@ -154,12 +154,12 @@ input {
     color: var(--green);
     text-align: center;
     font-size: 10px;
-    margin-bottom: 25px;
+    margin-bottom: 18px;
 }
 
 
 /* =====================================================
-   VIER DIGITALE 7-SEGMENT-ZÄHLER
+   VIER FLACHE DIGITALE 7-SEGMENT-ZÄHLER
    ===================================================== */
 
 .counter-grid {
@@ -177,7 +177,7 @@ input {
 
     align-items: stretch;
     width: 100%;
-    margin: 22px 0 28px;
+    margin: 18px 0 22px;
     gap: 0;
 }
 
@@ -201,7 +201,7 @@ input {
     border: 1px solid #384759;
     border-radius: 2px;
     text-align: center;
-    padding: 13px 10px 12px;
+    padding: 8px 8px 7px;
 }
 
 .corner {
@@ -246,9 +246,14 @@ input {
     color: #b9c5d4;
     font-size: 9px;
     letter-spacing: .5px;
-    margin-bottom: 12px;
-    line-height: 1.8;
+    margin-bottom: 6px;
+    line-height: 1.5;
 }
+
+
+/* =====================================================
+   DIGITALZIFFERN – UNVERÄNDERTE GRÖSSE UND FORM
+   ===================================================== */
 
 .counter-value {
     width: 100%;
@@ -282,16 +287,19 @@ input {
         drop-shadow(0 0 4px #8acbff44);
 }
 
+
+/* =====================================================
+   WOCHENTAG UND DATUM IN EINER ZEILE
+   ===================================================== */
+
 .counter-date {
     color: var(--muted);
     font-size: 8px;
-    margin-top: 13px;
-    line-height: 1.9;
-    min-height: 30px;
-}
-
-.counter-date span {
-    display: block;
+    margin-top: 6px;
+    line-height: 1.5;
+    min-height: 12px;
+    white-space: normal;
+    text-align: center;
 }
 
 
@@ -323,15 +331,16 @@ input {
 
 
 /* =====================================================
-   STATISTIKBEREICHE
+   EINHEITLICHE BREITE ALLER STATISTIKBEREICHE
    ===================================================== */
 
 .panel {
+    width: 100%;
     background: #1c2530;
     border: 1px solid #65758a;
     border-radius: 5px;
-    padding: 24px;
-    margin-bottom: 28px;
+    padding: 20px;
+    margin-bottom: 22px;
 }
 
 .toolbar {
@@ -339,12 +348,12 @@ input {
     align-items: center;
     flex-wrap: wrap;
     gap: 10px;
-    margin-bottom: 25px;
+    margin-bottom: 18px;
 }
 
 .admin-toolbar {
     justify-content: center;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
 }
 
 #logoutButton {
@@ -361,53 +370,53 @@ input {
     flex-wrap: wrap;
     align-items: center;
     gap: 10px;
-    margin-bottom: 20px;
+    margin-bottom: 14px;
 }
 
 .period-description {
     text-align: center;
     color: var(--muted);
     font-size: 10px;
-    line-height: 1.8;
-    margin: 15px 0 25px;
+    line-height: 1.6;
+    margin: 12px 0 18px;
 }
 
 
 /* =====================================================
-   BESUCHERVERLAUF
+   KOMPAKTER BESUCHERVERLAUF
    ===================================================== */
 
 .visitor-history {
-    padding: 20px 24px 24px;
+    padding: 16px 20px 14px;
 }
 
 .visitor-history h2 {
-    margin-bottom: 14px;
+    margin-bottom: 10px;
 }
 
 .visitor-history .toolbar {
-    margin-bottom: 10px;
+    margin-bottom: 6px;
 }
 
 .visitor-history .custom-range {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 
 .visitor-history .period-description {
-    margin: 8px 0 14px;
+    margin: 5px 0 10px;
 }
 
 .period-totals {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 15px;
-    margin-bottom: 18px;
+    margin-bottom: 10px;
     text-align: center;
 }
 
 .period-totals div {
     background: var(--background);
-    padding: 10px 8px;
+    padding: 7px 8px;
     border: 1px solid #384759;
     border-radius: 3px;
 }
@@ -419,9 +428,9 @@ input {
 .period-totals strong {
     display: block;
     font-family: monospace;
-    font-size: 21px;
+    font-size: 20px;
     font-weight: normal;
-    margin-top: 6px;
+    margin-top: 4px;
 }
 
 #periodVisitors {
@@ -443,7 +452,7 @@ input {
     justify-content: center;
     flex-wrap: wrap;
     gap: 12px;
-    margin: 18px 0 20px;
+    margin: 10px 0 12px;
 }
 
 .chart-toggle {
@@ -452,7 +461,7 @@ input {
     justify-content: center;
     gap: 9px;
     min-width: 155px;
-    padding: 10px 14px;
+    padding: 8px 14px;
     font-size: 9px;
     background: #151d26;
     border: 1px solid #48576a;
@@ -515,13 +524,13 @@ input {
 
 
 /* =====================================================
-   INTERAKTIVES LINIENDIAGRAMM
+   BREITES UND FLACHES LINIENDIAGRAMM
    ===================================================== */
 
 .chart-frame {
     position: relative;
     width: 100%;
-    padding: 12px 8px 8px;
+    padding: 5px 6px 3px;
     background: #121820;
     border: 1px solid #384759;
     border-radius: 5px;
@@ -531,14 +540,14 @@ input {
     width: 100%;
     overflow-x: auto;
     overflow-y: hidden;
-    padding-bottom: 6px;
+    padding-bottom: 2px;
     scrollbar-color: #536173 #121820;
 }
 
 .chart {
     position: relative;
     width: 100%;
-    min-height: 280px;
+    min-height: 175px;
 }
 
 .chart svg {
@@ -623,16 +632,16 @@ input {
 }
 
 .chart-selection {
-    min-height: 45px;
+    min-height: 25px;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
     gap: 12px;
-    padding: 10px 5px 5px;
+    padding: 4px 5px;
     color: var(--muted);
     font-size: 9px;
-    line-height: 1.8;
+    line-height: 1.6;
     text-align: center;
 }
 
@@ -653,7 +662,7 @@ input {
     align-items: center;
     justify-content: center;
     text-align: center;
-    min-height: 280px;
+    min-height: 175px;
     color: var(--muted);
     font-size: 11px;
     line-height: 2;
@@ -663,8 +672,8 @@ input {
     text-align: center;
     color: var(--muted);
     font-size: 8px;
-    line-height: 1.9;
-    margin-top: 12px;
+    line-height: 1.6;
+    margin-top: 6px;
 }
 
 
@@ -677,7 +686,7 @@ input {
     grid-template-columns: 120px 1fr 65px;
     align-items: center;
     gap: 12px;
-    padding: 15px 0;
+    padding: 13px 0;
     border-bottom: 1px solid #384759;
 }
 
@@ -748,7 +757,7 @@ input {
 
 footer {
     border-top: 1px solid #536173;
-    padding: 25px 15px;
+    padding: 22px 15px;
     text-align: center;
     color: var(--muted);
     font-size: 10px;
@@ -762,6 +771,11 @@ footer {
 
 @media (max-width: 760px) {
 
+    main {
+        width: 96%;
+        margin: 20px auto;
+    }
+
     .counter-grid {
         grid-template-columns:
             minmax(0, 1fr)
@@ -773,10 +787,10 @@ footer {
             ". diamant2 ."
             "gesamt diamant3 aufrufe";
 
-        grid-template-rows: auto 22px auto;
+        grid-template-rows: auto 20px auto;
 
         width: 100%;
-        margin: 20px 0 25px;
+        margin: 16px 0 20px;
     }
 
     .counter-today {
@@ -808,7 +822,7 @@ footer {
     }
 
     .counter-inner {
-        padding: 12px 9px 10px;
+        padding: 8px 6px 7px;
     }
 
     .counter-label {
@@ -832,11 +846,11 @@ footer {
 @media (max-width: 600px) {
 
     .panel {
-        padding: 16px;
+        padding: 14px;
     }
 
     .visitor-history {
-        padding: 14px 10px 16px;
+        padding: 12px 8px 10px;
     }
 
     .visitor-history h2,
@@ -844,6 +858,10 @@ footer {
     .visitor-history .custom-range {
         margin-left: 6px;
         margin-right: 6px;
+    }
+
+    .counter-date {
+        font-size: 7px;
     }
 
     .period-totals {
@@ -860,13 +878,13 @@ footer {
 
     .chart-toggle {
         min-width: 0;
-        padding: 9px;
+        padding: 8px;
         font-size: 8px;
         gap: 6px;
     }
 
     .chart-frame {
-        padding: 8px 3px 4px;
+        padding: 4px 3px 2px;
     }
 
     .chart-selection {
@@ -885,7 +903,7 @@ footer {
 
     .admin-toolbar button {
         font-size: 8px;
-        padding: 10px 8px;
+        padding: 9px 8px;
     }
 }
 
@@ -1344,7 +1362,7 @@ footer {
         </div>
 
 
-        <!-- LINIENDIAGRAMM -->
+        <!-- FLACHES LINIENDIAGRAMM -->
 
         <div class="chart-frame">
 
@@ -1434,10 +1452,11 @@ footer {
 
     <div class="status">
 
-        Besucherzahlen über mehrere Tage sind
-        die Summe der jeweiligen Tagesbesucher
-        und entsprechen nicht zwingend der Anzahl
-        unterschiedlicher Personen.
+        Die Besucherzahlen beruhen auf täglich wechselnden,
+        serverseitigen Besucherkennungen.
+        Besucherzahlen über mehrere Tage sind die Summe
+        der jeweiligen Tagesbesucher und entsprechen
+        nicht zwingend der Anzahl unterschiedlicher Personen.
 
     </div>
 
@@ -1768,24 +1787,16 @@ function weekdayName(key) {
 
 function renderCounterDate(id, key) {
 
-    const weekday = document.createElement("span");
+    $(id).textContent =
 
-    weekday.textContent = weekdayName(key);
-
-    const date = document.createElement("span");
-
-    date.textContent = formatDate(key);
-
-    $(id).replaceChildren(
-
-        weekday,
-
-        date
-
-    );
+        `${weekdayName(key)}, ${formatDate(key)}`;
 
 }
 
+
+/* =====================================================
+   STATISTIKWERTE PRÜFEN
+   ===================================================== */
 
 function validDay(value) {
 
@@ -1933,6 +1944,8 @@ function clearDashboard() {
     $("yesterdayDate").replaceChildren();
 
     $("visitorChart").replaceChildren();
+
+    $("visitorChart").style.minWidth = "0";
 
     $("pageStatistics").replaceChildren();
 
@@ -2718,7 +2731,7 @@ function showChartPoint(group) {
 
 
 /* =====================================================
-   BREITES INTERAKTIVES LINIENDIAGRAMM
+   BREITES, FLACHES UND INTERAKTIVES LINIENDIAGRAMM
    ===================================================== */
 
 function renderChart(records, range) {
@@ -2817,7 +2830,10 @@ function renderChart(records, range) {
 
     );
 
-    const height = mobile ? 280 : 310;
+
+    /* KOMPAKTE DIAGRAMMHÖHE */
+
+    const height = mobile ? 175 : 185;
 
     const left = Math.max(
 
@@ -2829,9 +2845,9 @@ function renderChart(records, range) {
 
     const right = 18;
 
-    const top = 18;
+    const top = 12;
 
-    const bottom = height - 58;
+    const bottom = height - 40;
 
     const plotWidth = width - left - right;
 
@@ -2953,21 +2969,23 @@ function renderChart(records, range) {
 
         );
 
+        const actualDays = Math.round(
+
+            (
+
+                Date.parse(group.end) -
+
+                Date.parse(group.start)
+
+            ) / 86400000
+
+        ) + 1;
+
         const dayLabel = groupSize === 1
 
             ? weekdayName(group.start)
 
-            : `${Math.round(
-
-                (
-
-                    Date.parse(group.end) -
-
-                    Date.parse(group.start)
-
-                ) / 86400000
-
-              ) + 1} Tage`;
+            : `${actualDays} ${actualDays === 1 ? "Tag" : "Tage"}`;
 
         const dateLabel = groupSize === 1
 
@@ -2981,7 +2999,7 @@ function renderChart(records, range) {
 
                 x,
 
-                bottom + 21,
+                bottom + 16,
 
                 dayLabel,
 
@@ -2997,7 +3015,7 @@ function renderChart(records, range) {
 
                 x,
 
-                bottom + 37,
+                bottom + 29,
 
                 dateLabel,
 
@@ -3593,6 +3611,8 @@ function renderSelectedPeriod() {
             "Bitte einen gültigen Zeitraum auswählen.";
 
         $("visitorChart").replaceChildren();
+
+        $("visitorChart").style.minWidth = "0";
 
         $("pageStatistics").replaceChildren();
 
