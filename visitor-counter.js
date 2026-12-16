@@ -49,9 +49,6 @@ const VALID_PAGES = [
     "guestbook"
 ];
 
-const CONSENT_KEY =
-    "rmb_statistics_consent";
-
 let app;
 let auth;
 
@@ -63,74 +60,7 @@ let queue = Promise.resolve();
 
 
 /* ==========================================================
-   03 – DATENSCHUTZ
-   ========================================================== */
-
-function hasConsent() {
-
-    try {
-
-        return localStorage.getItem(
-            CONSENT_KEY
-        ) === "accepted";
-
-    } catch {
-
-        return false;
-
-    }
-
-}
-
-
-function acceptStatistics() {
-
-    try {
-
-        localStorage.setItem(
-            CONSENT_KEY,
-            "accepted"
-        );
-
-    } catch {
-
-        return Promise.resolve();
-
-    }
-
-    lastTrackedPage = null;
-
-    const page = currentPage || detectPage();
-
-    return page
-        ? trackPage(page)
-        : Promise.resolve();
-
-}
-
-
-function declineStatistics() {
-
-    try {
-
-        localStorage.setItem(
-            CONSENT_KEY,
-            "declined"
-        );
-
-    } catch {
-
-        // Browserspeicher nicht verfügbar.
-
-    }
-
-    lastTrackedPage = null;
-
-}
-
-
-/* ==========================================================
-   04 – SEITENERKENNUNG
+   03 – SEITENERKENNUNG
    ========================================================== */
 
 function detectPage() {
@@ -171,7 +101,7 @@ function detectPage() {
 
 
 /* ==========================================================
-   05 – FIREBASE-ANMELDUNG INITIALISIEREN
+   04 – FIREBASE-ANMELDUNG INITIALISIEREN
    ========================================================== */
 
 async function initializeStatistics() {
@@ -224,7 +154,7 @@ async function initializeStatistics() {
 
 
 /* ==========================================================
-   06 – ADMINISTRATOR ERKENNEN
+   05 – ADMINISTRATOR ERKENNEN
    ========================================================== */
 
 function isAdmin() {
@@ -237,7 +167,7 @@ function isAdmin() {
 
 
 /* ==========================================================
-   07 – ANMELDETOKEN ABRUFEN
+   06 – ADMINISTRATOR-ANMELDETOKEN ABRUFEN
    ========================================================== */
 
 async function getAdminToken() {
@@ -258,18 +188,18 @@ async function getAdminToken() {
 
 
 /* ==========================================================
-   08 – SEITENAUFRUF AN CLOUDFLARE SENDEN
+   07 – SEITENAUFRUF AN CLOUDFLARE SENDEN
+
+   Die Besucherkennung wird ausschließlich
+   serverseitig durch den Cloudflare Worker erzeugt.
+
+   Dieses Skript erzeugt keine Statistik-Cookies
+   und speichert keine Besucherkennungen im Browser.
    ========================================================== */
 
 async function recordPageView(page) {
 
     if (!VALID_PAGES.includes(page)) {
-
-        return;
-
-    }
-
-    if (!hasConsent()) {
 
         return;
 
@@ -289,12 +219,6 @@ async function recordPageView(page) {
 
     }
 
-    if (!hasConsent()) {
-
-        return;
-
-    }
-
     const result = await fetch(
         WORKER_URL + "/visit",
         {
@@ -307,6 +231,8 @@ async function recordPageView(page) {
             credentials: "omit",
 
             cache: "no-store",
+
+            referrerPolicy: "no-referrer",
 
             body: JSON.stringify({
                 page: page
@@ -329,7 +255,7 @@ async function recordPageView(page) {
 
 
 /* ==========================================================
-   09 – WARTESCHLANGE
+   08 – WARTESCHLANGE
    ========================================================== */
 
 function enqueue(task) {
@@ -374,7 +300,7 @@ function trackPage(page) {
 
 
 /* ==========================================================
-   10 – GESCHÜTZTE STATISTIK ABRUFEN
+   09 – GESCHÜTZTE STATISTIK ABRUFEN
    ========================================================== */
 
 async function readStatistics() {
@@ -393,7 +319,9 @@ async function readStatistics() {
 
             credentials: "omit",
 
-            cache: "no-store"
+            cache: "no-store",
+
+            referrerPolicy: "no-referrer"
         }
     );
 
@@ -427,7 +355,7 @@ async function readStatistics() {
 
 
 /* ==========================================================
-   11 – DEUTSCHE FEHLERMELDUNGEN
+   10 – DEUTSCHE FEHLERMELDUNGEN
    ========================================================== */
 
 function getGermanErrorMessage(error) {
@@ -461,7 +389,7 @@ function getGermanErrorMessage(error) {
 
 
 /* ==========================================================
-   12 – SCHNITTSTELLE ZUR STATISTIKSEITE
+   11 – SCHNITTSTELLE ZUR STATISTIKSEITE
    ========================================================== */
 
 window.RMBStatistics = {
@@ -476,19 +404,13 @@ window.RMBStatistics = {
 
     isAdmin,
 
-    hasConsent,
-
-    acceptStatistics,
-
-    declineStatistics,
-
     getGermanErrorMessage
 
 };
 
 
 /* ==========================================================
-   13 – AUTOMATISCHER START
+   12 – AUTOMATISCHER START
    ========================================================== */
 
 function startVisitorCounter() {
@@ -506,11 +428,10 @@ function startVisitorCounter() {
 
     }
 
-    if (hasConsent()) {
 
-        trackPage(currentPage).catch(() => {});
+    /* Automatische Besucherzählung. */
 
-    }
+    trackPage(currentPage).catch(() => {});
 
 
     /* Wechsel zwischen Kontakt und Gästebuch. */
@@ -552,7 +473,7 @@ function startVisitorCounter() {
 
 
 /* ==========================================================
-   14 – START NACH VOLLSTÄNDIGEM LADEN
+   13 – START NACH VOLLSTÄNDIGEM LADEN
    ========================================================== */
 
 if (document.readyState === "complete") {
