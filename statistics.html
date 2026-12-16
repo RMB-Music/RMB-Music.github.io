@@ -927,7 +927,7 @@ footer {
 
                 <div class="counter-date">
 
-                    Seit Beginn
+                    Summe der Tagesbesucher
 
                 </div>
 
@@ -1134,8 +1134,8 @@ footer {
 
         <div class="device-info">
 
-            Eigene Browser können dauerhaft von
-            der Besucherzählung ausgeschlossen werden.
+            Solange die Administratoranmeldung aktiv ist,
+            werden eigene Seitenaufrufe nicht gezählt.
 
         </div>
 
@@ -1143,35 +1143,28 @@ footer {
            class="device-info">
         </p>
 
-        <form id="excludeDeviceForm"
-              class="device-form">
+        <div class="current-device">
 
-            <input id="deviceLabel"
-                   type="text"
-                   maxlength="100"
-                   required
-                   aria-label="Gerätebezeichnung"
-                   placeholder="Gerätebezeichnung">
+            ● Administrator-Ausschluss aktiv
 
-            <button type="submit"
-                    id="excludeDeviceButton">
+        </div>
 
-                BROWSER AUSSCHLIESSEN
+        <p class="device-info">
 
-            </button>
+            Die dauerhafte Verwaltung eigener Browser
+            wird separat ergänzt.
 
-        </form>
-
-        <div id="deviceList"></div>
+        </p>
 
     </section>
 
     <div class="status">
 
-        Besucherzahlen basieren auf eindeutigen
-        Browserkennungen mit erteilter Einwilligung.
-        Sie entsprechen nicht zwingend der Anzahl
-        unterschiedlicher Personen.
+        Die Besucherzahlen beruhen auf täglich wechselnden,
+        serverseitigen Besucherkennungen.
+        Besucherzahlen über mehrere Tage sind die Summe
+        der jeweiligen Tagesbesucher und entsprechen
+        nicht zwingend der Anzahl unterschiedlicher Personen.
 
     </div>
 
@@ -1241,14 +1234,10 @@ const PAGES = [
 const $ = id => document.getElementById(id);
 
 let auth;
-let db;
-
 let firebaseAuth;
-let firebaseFirestore;
 
-let views = [];
-let excludedBrowsers = [];
-let excludedSessions = new Set();
+let dailyStatistics = [];
+let pageStatistics = [];
 
 let loading = false;
 let loaded = false;
@@ -1312,23 +1301,48 @@ function formatDate(key, options = {}) {
 }
 
 
-function formatTimestamp(timestamp) {
+function validDay(value) {
 
-    if (!timestamp?.toDate) {
+    if (
 
-        return "—";
+        typeof value !== "string" ||
+
+        !/^\d{4}-\d{2}-\d{2}$/.test(value)
+
+    ) {
+
+        return false;
 
     }
 
-    return timestamp.toDate().toLocaleString(
+    const date = new Date(`${value}T12:00:00Z`);
 
-        "de-DE",
+    return Number.isFinite(date.getTime()) &&
 
-        {
-            timeZone: TIME_ZONE
-        }
+        date.toISOString().slice(0, 10) === value;
 
-    );
+}
+
+
+function validCount(value) {
+
+    const number = Number(value);
+
+    if (
+
+        !Number.isSafeInteger(number) ||
+
+        number < 0
+
+    ) {
+
+        throw new Error(
+            "Ungültiger Statistikwert."
+        );
+
+    }
+
+    return number;
 
 }
 
@@ -1340,13 +1354,28 @@ function counterNumber(number) {
 }
 
 
-function uniqueVisitors(records) {
+function sumVisitors(records) {
 
-    return new Set(
+    return records.reduce(
 
-        records.map(record => record.browserId)
+        (total, item) => total + item.visitors,
 
-    ).size;
+        0
+
+    );
+
+}
+
+
+function sumPageViews(records) {
+
+    return records.reduce(
+
+        (total, item) => total + item.page_views,
+
+        0
+
+    );
 
 }
 
@@ -1364,9 +1393,8 @@ function isAdmin() {
 
 function clearDashboard() {
 
-    views = [];
-    excludedBrowsers = [];
-    excludedSessions = new Set();
+    dailyStatistics = [];
+    pageStatistics = [];
 
     loaded = false;
 
@@ -1389,9 +1417,7 @@ function clearDashboard() {
 
     $("visitorChart").replaceChildren();
     $("pageStatistics").replaceChildren();
-    $("deviceList").replaceChildren();
 
-    $("deviceLabel").value = "";
     $("currentDeviceInfo").textContent = "";
 
 }
@@ -1410,6 +1436,11 @@ function finishAccessCheck() {
 
 /* =====================================================
    FIREBASE INITIALISIERUNG
+
+   Firebase wird ausschließlich für den bestehenden
+   Administratorzugang benötigt.
+
+   Die Statistikdaten werden von Cloudflare geladen.
    ===================================================== */
 
 async function start() {
@@ -1423,22 +1454,17 @@ async function start() {
         const [
 
             firebaseApp,
-            authModule,
-            firestoreModule
+            authModule
 
         ] = await Promise.all([
 
             import(SDK + "firebase-app.js"),
 
-            import(SDK + "firebase-auth.js"),
-
-            import(SDK + "firebase-firestore.js")
+            import(SDK + "firebase-auth.js")
 
         ]);
 
         firebaseAuth = authModule;
-
-        firebaseFirestore = firestoreModule;
 
         await import("./visitor-counter.js");
 
@@ -1458,8 +1484,6 @@ async function start() {
         const app = firebaseApp.getApp();
 
         auth = firebaseAuth.getAuth(app);
-
-        db = firebaseFirestore.getFirestore(app);
 
         $("statusMessage").textContent =
 
@@ -1524,7 +1548,11 @@ async function start() {
 
             error => {
 
+                ++authGeneration;
+
                 finishAccessCheck();
+
+                clearDashboard();
 
                 showError(
 
@@ -1556,7 +1584,18 @@ async function start() {
 
 
 /* =====================================================
-   STATISTIKDATEN LADEN
+   STATISTIKDATEN VON CLOUDFLARE LADEN
+
+   Worker-Schnittstelle:
+
+   GET /statistics
+
+   Antwort:
+   {
+       success: true,
+       daily: [...],
+       pages: [...]
+   }
    ===================================================== */
 
 function loadStatistics(
@@ -1587,41 +1626,9 @@ function loadStatistics(
 
     activeLoad = (async () => {
 
-        const {
+        const data = await window.RMBStatistics
 
-            collection,
-
-            getDocsFromServer
-
-        } = firebaseFirestore;
-
-        const [
-
-            viewSnapshot,
-            browserSnapshot,
-            sessionSnapshot
-
-        ] = await Promise.all([
-
-            getDocsFromServer(
-
-                collection(db, "statisticsPageViews")
-
-            ),
-
-            getDocsFromServer(
-
-                collection(db, "statisticsExcludedBrowsers")
-
-            ),
-
-            getDocsFromServer(
-
-                collection(db, "statisticsExcludedSessions")
-
-            )
-
-        ]);
+            .readStatistics();
 
         if (
 
@@ -1635,55 +1642,104 @@ function loadStatistics(
 
         }
 
-        excludedBrowsers = browserSnapshot.docs.map(
+        if (
 
-            item => ({
+            data?.success !== true ||
 
-                id: item.id,
+            !Array.isArray(data.daily) ||
 
-                ...item.data()
+            !Array.isArray(data.pages)
 
-            })
+        ) {
 
-        );
+            throw new Error(
 
-        excludedSessions = new Set(
-
-            sessionSnapshot.docs.map(item => item.id)
-
-        );
-
-        views = viewSnapshot.docs
-
-            .map(item => item.data())
-
-            .filter(item => {
-
-                return item.createdAt?.toDate &&
-
-                    typeof item.browserId === "string" &&
-
-                    !excludedSessions.has(item.sessionId);
-
-            })
-
-            .map(item => ({
-
-                ...item,
-
-                day: dateKey(
-
-                    item.createdAt.toDate()
-
-                )
-
-            }))
-
-            .sort((a, b) =>
-
-                a.day.localeCompare(b.day)
+                "Die Statistikdaten haben ein " +
+                "unerwartetes Format."
 
             );
+
+        }
+
+        const validPages = new Set(
+
+            PAGES.map(([key]) => key)
+
+        );
+
+        const newDailyStatistics = data.daily.map(
+
+            item => {
+
+                if (!validDay(item.day)) {
+
+                    throw new Error(
+                        "Ungültiges Statistikdatum."
+                    );
+
+                }
+
+                return {
+
+                    day: item.day,
+
+                    visitors: validCount(
+                        item.visitors
+                    ),
+
+                    page_views: validCount(
+                        item.page_views
+                    )
+
+                };
+
+            }
+
+        ).sort(
+
+            (a, b) => a.day.localeCompare(b.day)
+
+        );
+
+        const newPageStatistics = data.pages.map(
+
+            item => {
+
+                if (
+
+                    !validDay(item.day) ||
+
+                    !validPages.has(item.page)
+
+                ) {
+
+                    throw new Error(
+
+                        "Ungültige Seitenstatistik."
+
+                    );
+
+                }
+
+                return {
+
+                    day: item.day,
+
+                    page: item.page,
+
+                    page_views: validCount(
+                        item.page_views
+                    )
+
+                };
+
+            }
+
+        );
+
+        dailyStatistics = newDailyStatistics;
+
+        pageStatistics = newPageStatistics;
 
         loaded = true;
 
@@ -1732,13 +1788,13 @@ function renderCounters() {
 
     const yesterday = shiftDay(today, -1);
 
-    const todayViews = views.filter(
+    const todayRecords = dailyStatistics.filter(
 
         item => item.day === today
 
     );
 
-    const yesterdayViews = views.filter(
+    const yesterdayRecords = dailyStatistics.filter(
 
         item => item.day === yesterday
 
@@ -1746,19 +1802,27 @@ function renderCounters() {
 
     $("visitorsToday").textContent =
 
-        counterNumber(uniqueVisitors(todayViews));
+        counterNumber(
+            sumVisitors(todayRecords)
+        );
 
     $("visitorsYesterday").textContent =
 
-        counterNumber(uniqueVisitors(yesterdayViews));
+        counterNumber(
+            sumVisitors(yesterdayRecords)
+        );
 
     $("visitorsTotal").textContent =
 
-        counterNumber(uniqueVisitors(views));
+        counterNumber(
+            sumVisitors(dailyStatistics)
+        );
 
     $("pageViewsTotal").textContent =
 
-        counterNumber(views.length);
+        counterNumber(
+            sumPageViews(dailyStatistics)
+        );
 
     $("todayDate").textContent =
 
@@ -1815,7 +1879,7 @@ function getSelectedRange() {
 
         case "all":
 
-            start = views[0]?.day || today;
+            start = dailyStatistics[0]?.day || today;
 
             break;
 
@@ -1831,9 +1895,9 @@ function getSelectedRange() {
 
     if (
 
-        !start ||
+        !validDay(start) ||
 
-        !end ||
+        !validDay(end) ||
 
         start > end ||
 
@@ -1934,7 +1998,7 @@ function renderChart(records, range) {
 
             end,
 
-            count: uniqueVisitors(groupRecords)
+            count: sumVisitors(groupRecords)
 
         });
 
@@ -2077,11 +2141,15 @@ function renderPageStatistics(records) {
 
         label,
 
-        count: records.filter(
+        count: sumPageViews(
 
-            item => item.page === key
+            records.filter(
 
-        ).length
+                item => item.page === key
+
+            )
+
+        )
 
     }));
 
@@ -2143,172 +2211,101 @@ function renderPageStatistics(records) {
 
 
 /* =====================================================
-   BROWSER- UND GERÄTEVERWALTUNG
+   AKTUELLEN ADMINISTRATOR-BROWSER ERKENNEN
+
+   Die Geräteinformationen werden ausschließlich
+   lokal auf der Statistikseite angezeigt.
    ===================================================== */
 
 function renderDevices() {
 
-    const container = $("deviceList");
+    const ua = navigator.userAgent || "";
 
-    container.replaceChildren();
+    let browser = "Unbekannt";
 
-    const information =
+    let device = "Computer";
 
-        window.RMBStatistics.detectDeviceInformation();
+    let operatingSystem = "Unbekannt";
 
-    const currentId =
+    if (/Edg|EdgiOS|EdgA/i.test(ua)) {
 
-        window.RMBStatistics.getCurrentBrowserId();
+        browser = "Microsoft Edge";
 
-    const currentExcluded = excludedBrowsers.some(
+    } else if (/OPR|Opera/i.test(ua)) {
 
-        item => item.id === currentId
+        browser = "Opera";
 
-    );
+    } else if (/Firefox|FxiOS/i.test(ua)) {
+
+        browser = "Firefox";
+
+    } else if (/Chrome|CriOS/i.test(ua)) {
+
+        browser = "Chrome";
+
+    } else if (/Safari/i.test(ua)) {
+
+        browser = "Safari";
+
+    }
+
+    if (
+
+        /iPad/i.test(ua) ||
+
+        (
+
+            navigator.platform === "MacIntel" &&
+
+            navigator.maxTouchPoints > 1
+
+        )
+
+    ) {
+
+        device = "iPad";
+
+        operatingSystem = "iPadOS";
+
+    } else if (/iPhone/i.test(ua)) {
+
+        device = "iPhone";
+
+        operatingSystem = "iOS";
+
+    } else if (/Android/i.test(ua)) {
+
+        device = /Mobile/i.test(ua)
+
+            ? "Smartphone"
+
+            : "Tablet";
+
+        operatingSystem = "Android";
+
+    } else if (/Windows/i.test(ua)) {
+
+        operatingSystem = "Windows";
+
+    } else if (/Macintosh|Mac OS/i.test(ua)) {
+
+        operatingSystem = "macOS";
+
+    } else if (/CrOS/i.test(ua)) {
+
+        operatingSystem = "ChromeOS";
+
+    } else if (/Linux/i.test(ua)) {
+
+        operatingSystem = "Linux";
+
+    }
 
     $("currentDeviceInfo").textContent =
 
         "Aktueller Browser: " +
 
-        `${information.device} · ` +
-
-        `${information.browser} · ` +
-
-        `${information.operatingSystem}`;
-
-    $("excludeDeviceButton").disabled =
-
-        currentExcluded;
-
-    $("deviceLabel").disabled =
-
-        currentExcluded;
-
-    if (!excludedBrowsers.length) {
-
-        const empty = document.createElement("p");
-
-        empty.className = "device-info";
-
-        empty.textContent =
-
-            "Keine Browser ausgeschlossen.";
-
-        container.append(empty);
-
-        return;
-
-    }
-
-    for (const item of excludedBrowsers) {
-
-        const entry = document.createElement("div");
-
-        entry.className = "device-entry";
-
-        const name = document.createElement("div");
-
-        name.className = "device-name";
-
-        name.textContent = item.label;
-
-        const details = document.createElement("div");
-
-        details.className = "device-details";
-
-        details.textContent =
-
-            `${item.device} · ` +
-
-            `${item.browser} · ` +
-
-            `${item.operatingSystem} · ` +
-
-            `${formatTimestamp(item.excludedAt)}`;
-
-        const remove = document.createElement("button");
-
-        remove.type = "button";
-
-        remove.className = "remove-button";
-
-        remove.textContent = "AUSSCHLUSS AUFHEBEN";
-
-        remove.addEventListener("click", async () => {
-
-            if (
-
-                !isAdmin() ||
-
-                !confirm(
-
-                    "Diesen Browser wieder für " +
-
-                    "zukünftige Besuche freigeben?"
-
-                )
-
-            ) {
-
-                return;
-
-            }
-
-            remove.disabled = true;
-
-            try {
-
-                await window.RMBStatistics
-
-                    .removeBrowserExclusion(item.id);
-
-                await loadStatistics();
-
-            } catch (error) {
-
-                showError(
-
-                    error,
-
-                    "Der Browser-Ausschluss konnte nicht aufgehoben werden."
-
-                );
-
-            } finally {
-
-                remove.disabled = false;
-
-            }
-
-        });
-
-        entry.append(
-
-            name,
-
-            details,
-
-            remove
-
-        );
-
-        if (item.id === currentId) {
-
-            const marker = document.createElement("div");
-
-            marker.className = "current-device";
-
-            marker.textContent =
-
-                "● Dieser Browser ist ausgeschlossen.";
-
-            entry.append(marker);
-
-        }
-
-        container.append(entry);
-
-    }
+        `${device} · ${browser} · ${operatingSystem}`;
 
 }
 
@@ -2362,7 +2359,15 @@ function renderSelectedPeriod() {
 
     }
 
-    const records = views.filter(
+    const records = dailyStatistics.filter(
+
+        item => item.day >= range.start &&
+
+                item.day <= range.end
+
+    );
+
+    const pageRecords = pageStatistics.filter(
 
         item => item.day >= range.start &&
 
@@ -2378,15 +2383,15 @@ function renderSelectedPeriod() {
 
     $("periodVisitors").textContent =
 
-        uniqueVisitors(records);
+        sumVisitors(records);
 
     $("periodViews").textContent =
 
-        records.length;
+        sumPageViews(records);
 
     renderChart(records, range);
 
-    renderPageStatistics(records);
+    renderPageStatistics(pageRecords);
 
 }
 
@@ -2417,43 +2422,11 @@ function showError(
 
     switch (errorCode) {
 
-        case "permission-denied":
-
-            explanation =
-
-                "Der Zugriff auf die Daten wurde verweigert.";
-
-            break;
-
-        case "unavailable":
-
-            explanation =
-
-                "Die Datenbank ist momentan nicht erreichbar.";
-
-            break;
-
-        case "resource-exhausted":
-
-            explanation =
-
-                "Das verfügbare Firebase-Kontingent ist erschöpft.";
-
-            break;
-
         case "auth/network-request-failed":
 
             explanation =
 
                 "Die Verbindung zur Anmeldung ist fehlgeschlagen.";
-
-            break;
-
-        case "auth/operation-not-allowed":
-
-            explanation =
-
-                "Die erforderliche Anmeldemethode ist nicht aktiviert.";
 
             break;
 
@@ -2481,27 +2454,43 @@ function showError(
 
             break;
 
-        case "appCheck/recaptcha-error":
+        case "auth/user-token-expired":
 
             explanation =
 
-                "Die Sicherheitsprüfung konnte nicht abgeschlossen werden.";
-
-            break;
-
-        case "appCheck/fetch-network-error":
-
-            explanation =
-
-                "Die Verbindung zur Sicherheitsprüfung ist fehlgeschlagen.";
+                "Die Anmeldung ist abgelaufen. Bitte melde dich erneut an.";
 
             break;
 
         default:
 
-            explanation =
+            const knownMessages = [
 
-                "Ein technischer Fehler ist aufgetreten.";
+                "Administratoranmeldung erforderlich.",
+
+                "Die Administratoranmeldung ist ungültig.",
+
+                "Der Zugriff auf die Statistik wurde verweigert.",
+
+                "Die Statistik konnte nicht geladen werden.",
+
+                "Die Statistikdaten haben ein unerwartetes Format.",
+
+                "Ungültiger Statistikwert.",
+
+                "Ungültiges Statistikdatum.",
+
+                "Ungültige Seitenstatistik.",
+
+                "Das Modul zur Besuchererfassung konnte nicht geladen werden."
+
+            ];
+
+            explanation = knownMessages.includes(error?.message)
+
+                ? error.message
+
+                : "Ein technischer Fehler ist aufgetreten.";
 
             break;
 
@@ -2509,7 +2498,11 @@ function showError(
 
     $("statusMessage").textContent =
 
-        `${message} ${explanation}`;
+        message === explanation
+
+            ? message
+
+            : `${message} ${explanation}`;
 
 }
 
@@ -2520,9 +2513,21 @@ function showError(
 
 $("refreshButton").addEventListener("click", () => {
 
-    loadStatistics().catch(error => {
+    const generation = authGeneration;
 
-        showError(error);
+    loadStatistics(generation).catch(error => {
+
+        if (
+
+            generation === authGeneration &&
+
+            isAdmin()
+
+        ) {
+
+            showError(error);
+
+        }
 
     });
 
@@ -2542,13 +2547,19 @@ $("logoutButton").addEventListener("click", async () => {
 
     try {
 
+        $("logoutButton").disabled = true;
+
         await firebaseAuth.signOut(auth);
+
+        clearDashboard();
 
         window.location.href =
 
             "contact.html#guestbook";
 
     } catch (error) {
+
+        $("logoutButton").disabled = false;
 
         showError(
 
@@ -2597,59 +2608,6 @@ $("applyRange").addEventListener("click", () => {
 });
 
 
-$("excludeDeviceForm").addEventListener(
-
-    "submit",
-
-    async event => {
-
-        event.preventDefault();
-
-        if (!isAdmin()) {
-
-            return;
-
-        }
-
-        const label = $("deviceLabel").value.trim();
-
-        if (!label) {
-
-            return;
-
-        }
-
-        $("excludeDeviceButton").disabled = true;
-
-        try {
-
-            await window.RMBStatistics
-
-                .excludeCurrentBrowser(label);
-
-            $("deviceLabel").value = "";
-
-            await loadStatistics();
-
-        } catch (error) {
-
-            showError(
-
-                error,
-
-                "Der Browser konnte nicht ausgeschlossen werden."
-
-            );
-
-            $("excludeDeviceButton").disabled = false;
-
-        }
-
-    }
-
-);
-
-
 /* =====================================================
    AUTOMATISCHE AKTUALISIERUNG
    ALLE FÜNF MINUTEN
@@ -2663,15 +2621,25 @@ setInterval(() => {
 
         !document.hidden &&
 
-        loaded &&
-
         !loading
 
     ) {
 
-        loadStatistics().catch(error => {
+        const generation = authGeneration;
 
-            showError(error);
+        loadStatistics(generation).catch(error => {
+
+            if (
+
+                generation === authGeneration &&
+
+                isAdmin()
+
+            ) {
+
+                showError(error);
+
+            }
 
         });
 
