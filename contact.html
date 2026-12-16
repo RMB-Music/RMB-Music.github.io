@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -83,11 +83,14 @@ button:disabled{opacity:.5;cursor:default}
 .artist-name{color:#75ffad;font-size:11px}
 .artist-badge{color:#aebfd2;font-size:9px;margin-left:8px}
 .artist-reply p{margin:12px 0 0;color:#d2deeb;font-size:11px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
-.admin-area{max-width:906px;margin:18px auto 0}
+
+/* ADMINISTRATORBEREICH */
+
+.admin-area{max-width:906px;margin:12px auto 0}
 .admin-access{display:flex;justify-content:center}
 .admin-link{background:#1c2530;border:1px solid #788ba3;border-radius:5px;color:#b9c5d4;font-family:inherit;font-size:9px;cursor:pointer;padding:9px 18px}
 .admin-link:hover,.admin-link:focus-visible,.admin-link:active{color:#fff;border-color:#d4e4ff;box-shadow:0 0 10px #d4e4ff70;text-shadow:0 0 6px #fff}
-.admin-panel{margin-top:15px;padding:22px;background:#1c2530;border:1px solid #48576a;border-radius:8px;text-align:left}
+.admin-panel{margin-top:10px;padding:14px 18px;background:#1c2530;border:1px solid #48576a;border-radius:8px;text-align:left}
 .admin-indicator{color:#75ffad;font-size:10px;line-height:2;margin-bottom:14px}
 .admin-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid #364252}
 .admin-button{padding:9px 11px;border:1px solid #48576a;border-radius:5px;background:#252e3b;color:#cbd2dd;font-family:inherit;font-size:9px;cursor:pointer}
@@ -95,10 +98,54 @@ button:disabled{opacity:.5;cursor:default}
 .admin-button.green{color:#75ffad;border-color:#386a50}
 .admin-button.red{color:#ff9393;border-color:#785050}
 .admin-button.red:hover:not(:disabled){background:#47272b}
+
+/* ZENTRIERTE ADMINISTRATOR-STEUERUNG */
+
+#adminDashboard .admin-indicator{
+text-align:center;
+margin:0 0 8px;
+}
+
+#adminDashboard>.admin-actions{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+align-items:stretch;
+gap:10px;
+width:100%;
+max-width:760px;
+margin:8px auto 0;
+padding-top:10px;
+}
+
+#adminDashboard>.admin-actions>.admin-button{
+display:flex;
+align-items:center;
+justify-content:center;
+width:100%;
+min-width:0;
+min-height:36px;
+padding:9px 8px;
+text-align:center;
+text-transform:uppercase;
+line-height:1.7;
+overflow-wrap:anywhere;
+}
+
+#adminLoginButton{
+width:100%;
+max-width:247px;
+align-self:center;
+}
+
+#adminMessage{
+text-align:center;
+margin:8px 0 0;
+}
+
 .reply-editor{margin-top:16px}
 .reply-editor .character-count{margin-top:7px}
 .reply-editor .admin-actions{border-top:none;padding-top:0}
-.blocked-list{margin-top:20px}
+.blocked-list{margin-top:12px}
 .blocked-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:12px;margin-top:8px;border:1px solid #48576a;border-radius:5px;font-size:9px;overflow-wrap:anywhere}
 .blocked-label{color:#ff9393;font-size:9px;line-height:2;margin-top:8px}
 .admin-message{color:#aebfd2;font-size:10px;line-height:2;margin:12px 0;overflow-wrap:anywhere}
@@ -115,10 +162,6 @@ button:disabled{opacity:.5;cursor:default}
 .goto-input{width:85px;height:38px;padding:5px 8px;background:#121820;color:#fff;border:1px solid #48515f;border-radius:5px;text-align:center;font-family:inherit;font-size:12px}
 .goto-button{height:38px;padding:0 14px;background:#252e3b;color:#cbd2dd;border:1px solid #48515f;border-radius:5px;font-family:inherit;font-size:10px;cursor:pointer}
 .goto-error{margin:12px 0 0;text-align:center;color:#ffcc75;font-size:10px;line-height:1.9}
-
-/* BESUCHERSTATISTIK */
-
-.statistics-access{margin-top:12px}
 
 /* FUSSZEILE UND DATENSCHUTZ */
 
@@ -157,6 +200,9 @@ main{padding:28px 14px 42px}
 .page-button{min-width:27px;height:34px;padding:0 5px;font-size:9px}
 .page-arrow{font-size:18px}
 .privacy-dialog{padding:22px 18px}
+.admin-panel{padding:12px 8px}
+#adminDashboard>.admin-actions{gap:5px}
+#adminDashboard>.admin-actions>.admin-button{font-size:8px;padding:8px 3px;min-height:40px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style>
@@ -340,19 +386,20 @@ CONTACT <span class="menu-chevron" aria-hidden="true"></span>
 </div>
 
 <div id="adminDashboard" hidden>
+
 <div class="admin-indicator" data-i18n="adminActive">● R.M.B. ADMINISTRATOR AKTIV</div>
+
 <div class="admin-actions">
+
 <button class="admin-button" id="blockedToggle" type="button" data-i18n="blockedUsers">Gesperrte Benutzer</button>
+
 <button class="admin-button red" id="logoutButton" type="button" data-i18n="logout">Abmelden</button>
+
+<button class="admin-button" id="statisticsButton" type="button" lang="de">BESUCHERSTATISTIK</button>
+
 </div>
 
 <div class="blocked-list" id="blockedList" hidden></div>
-
-<!-- BESUCHERSTATISTIK – NUR FUER ADMINISTRATOR -->
-
-<div class="statistics-access">
-<button class="admin-button" id="statisticsButton" type="button" lang="de">BESUCHERSTATISTIK</button>
-</div>
 
 </div>
 
