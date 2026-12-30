@@ -1,9 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="de">
 <head>
+
 <meta charset="UTF-8">
 <script type="module" src="visitor-counter.js"></script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <meta name="description" content="R.M.B. Upcoming – Vorschau auf kommende Musik, neue Songs und Mixe.">
@@ -22,6 +23,10 @@
 
 * {
   box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
 }
 
 html, body {
@@ -105,8 +110,6 @@ nav a:focus-visible {
 
 /* ====================================
    AKTIVER MENÜPUNKT
-
-   UPCOMING LEUCHTET WEISS
 ==================================== */
 
 nav a.active {
@@ -191,8 +194,19 @@ main {
   text-align: center;
 }
 
+.upcoming-status {
+  color: #aebfd2;
+  font-size: 11px;
+  text-align: center;
+  line-height: 2;
+  overflow-wrap: anywhere;
+}
+
 /* ====================================
-   VIDEOVORSCHAU IM FORMAT 9:16
+   VIDEOVORSCHAU
+
+   MUSIKVORSCHAU: 9:16 ODER 16:9
+   R.M.B.-JINGLE: 16:9
 ==================================== */
 
 .release-cover {
@@ -212,6 +226,11 @@ main {
     0 10px 35px rgba(0,0,0,.35);
 }
 
+.release-cover.landscape {
+  width: min(100%, 720px);
+  aspect-ratio: 16 / 9;
+}
+
 .release-cover video {
   display: block;
 
@@ -224,8 +243,6 @@ main {
 
 /* ====================================
    GROSSER GRUENER PLAY-BUTTON
-
-   NUR DER BUTTON IST ANKLICKBAR
 ==================================== */
 
 .release-play {
@@ -294,7 +311,7 @@ main {
 }
 
 /* ====================================
-   SONGTITEL
+   SONGTITEL UND VERÖFFENTLICHUNGSDATUM
 ==================================== */
 
 .release-title {
@@ -309,13 +326,18 @@ main {
   line-height: 1.8;
 }
 
-.release-artist {
+.release-artist,
+.release-date {
   margin: 0;
 
   color: #aebfd2;
 
   font-size: 11px;
   line-height: 2;
+}
+
+.release-date {
+  margin-top: 8px;
 }
 
 /* ====================================
@@ -365,6 +387,10 @@ main {
 
   box-shadow:
     0 20px 70px rgba(0,0,0,.65);
+}
+
+.video-dialog.landscape {
+  width: min(100%, 1000px);
 }
 
 .video-heading {
@@ -425,7 +451,7 @@ main {
 /* ====================================
    EINGEBETTETER MP4 PLAYER
 
-   HOCHFORMAT 9:16
+   AUTOMATISCHES HOCH- ODER QUERFORMAT
 ==================================== */
 
 .video-player {
@@ -443,6 +469,11 @@ main {
   background: #000000;
 
   border-radius: 6px;
+}
+
+.video-dialog.landscape .video-player {
+  width: min(100%, 124.444dvh);
+  aspect-ratio: 16 / 9;
 }
 
 /* ====================================
@@ -609,9 +640,11 @@ a:focus-visible {
   </div>
 
   <!-- ====================================
-       R-M-B … ARE HERE!
+       DYNAMISCHE VIDEOVORSCHAU
 
-       VIDEOVORSCHAU MIT PLAY-BUTTON
+       MUSIKVORSCHAU ODER R.M.B.-JINGLE
+
+       DATEN AUS UPCOMING.JSON
   ==================================== -->
 
   <section
@@ -619,28 +652,39 @@ a:focus-visible {
     aria-label="Upcoming Music"
   >
 
-    <article class="upcoming-release">
+    <p
+      id="upcomingStatus"
+      class="upcoming-status"
+      role="status"
+    >
+      Videovorschau wird geladen …
+    </p>
 
-      <div class="release-cover">
+    <article
+      id="releaseArticle"
+      class="upcoming-release"
+      hidden
+    >
+
+      <div
+        id="releaseCover"
+        class="release-cover"
+      >
 
         <video
           id="releasePreview"
           muted
           playsinline
           preload="metadata"
-          aria-label="R-M-B … Are here! – R.M.B. Videovorschau"
+          aria-label="R.M.B. Videovorschau"
         >
-          <source
-            src="videos/R-M-B-Are-Here-Upcoming.MP4#t=0.1"
-            type="video/mp4"
-          >
         </video>
 
         <button
           class="release-play"
           id="openVideo"
           type="button"
-          aria-label="Musikvideo R-M-B … Are here! abspielen"
+          aria-label="Video abspielen"
           aria-haspopup="dialog"
           aria-controls="videoModal"
         >
@@ -657,12 +701,21 @@ a:focus-visible {
 
       </div>
 
-      <h2 class="release-title">
-        R-M-B … Are here!
+      <h2
+        class="release-title"
+        id="releaseTitle"
+      >
       </h2>
 
       <p class="release-artist">
         R.M.B.
+      </p>
+
+      <p
+        class="release-date"
+        id="releaseDate"
+        hidden
+      >
       </p>
 
     </article>
@@ -705,7 +758,7 @@ a:focus-visible {
       class="video-heading"
       id="videoTitle"
     >
-      R.M.B. – R-M-B … Are here!
+      R.M.B.
     </h2>
 
     <video
@@ -714,12 +767,8 @@ a:focus-visible {
       controls
       playsinline
       preload="metadata"
+      tabindex="0"
     >
-
-      <source
-        src="videos/R-M-B-Are-Here-Upcoming.MP4"
-        type="video/mp4"
-      >
 
       Dein Browser unterstützt die
       Videowiedergabe leider nicht.
@@ -739,7 +788,8 @@ a:focus-visible {
 </footer>
 
 <!-- ====================================
-     VIDEO POPUP STEUERUNG
+     JSON-STEUERUNG,
+     JINGLE-BIBLIOTHEK UND VIDEO-PLAYER
 ==================================== -->
 
 <script>
@@ -748,127 +798,682 @@ a:focus-visible {
 
   "use strict";
 
-  const openButton =
-    document.getElementById("openVideo");
+  const $ = id => document.getElementById(id);
 
-  const closeButton =
-    document.getElementById("closeVideo");
-
-  const modal =
-    document.getElementById("videoModal");
+  const openButton = $("openVideo");
+  const closeButton = $("closeVideo");
+  const modal = $("videoModal");
 
   const dialog =
     modal.querySelector(".video-dialog");
 
-  const video =
-    document.getElementById("upcomingVideo");
+  const video = $("upcomingVideo");
+  const preview = $("releasePreview");
+  const status = $("upcomingStatus");
+
+  const ROTATION_KEY =
+    "rmbUpcomingLastJingle";
 
   let previousFocus = null;
+  let ready = false;
+
+
+  /* ====================================
+     01 – VIDEODATEI PRÜFEN
+  ==================================== */
+
+  function validVideo(path) {
+
+    return typeof path === "string" &&
+           /^videos\/[a-z0-9._ -]+\.mp4$/i.test(path);
+
+  }
+
+
+  /* ====================================
+     02 – VIDEO UND TITEL EINBINDEN
+  ==================================== */
+
+  function renderItem(item, isJingle) {
+
+    if (
+      !item ||
+      typeof item.title !== "string" ||
+      !item.title.trim() ||
+      !validVideo(item.video)
+    ) {
+
+      throw new Error(
+        "Ungültige Videodaten."
+      );
+
+    }
+
+
+    /* TITEL UND MIXBEZEICHNUNG */
+
+    const version =
+      !isJingle &&
+      typeof item.version === "string"
+        ? item.version.trim()
+        : "";
+
+    const title =
+      item.title.trim() +
+      (version ? " (" + version + ")" : "");
+
+
+    /* VIDEOFORMAT */
+
+    const landscape =
+      isJingle || item.format === "16:9";
+
+    $("releaseCover").classList.toggle(
+      "landscape",
+      landscape
+    );
+
+    dialog.classList.toggle(
+      "landscape",
+      landscape
+    );
+
+
+    /* TITEL EINTRAGEN */
+
+    $("releaseTitle").textContent =
+      title;
+
+    $("videoTitle").textContent =
+      "R.M.B. – " + title;
+
+    openButton.setAttribute(
+      "aria-label",
+      title + " abspielen"
+    );
+
+    preview.setAttribute(
+      "aria-label",
+      title + " – Videovorschau"
+    );
+
+
+    /* VERÖFFENTLICHUNGSDATUM */
+
+    const date =
+      !isJingle &&
+      typeof item.releaseDate === "string"
+        ? item.releaseDate.trim()
+        : "";
+
+    $("releaseDate").textContent =
+      date ? "Release: " + date : "";
+
+    $("releaseDate").hidden =
+      !date;
+
+
+    /* VIDEODATEI LADEN */
+
+    const path = item.video
+      .split("/")
+      .map(encodeURIComponent)
+      .join("/");
+
+    preview.src =
+      path + "#t=0.1";
+
+    video.src =
+      path;
+
+
+    /* VIDEOVORSCHAU ANZEIGEN */
+
+    $("releaseArticle").hidden =
+      false;
+
+    status.hidden =
+      true;
+
+    ready =
+      true;
+
+  }
+
+
+  /* ====================================
+     03 – JINGLE-EINTRAG PRÜFEN
+
+     NUR AKTIVIERTE UND VOLLSTÄNDIGE
+     JINGLES WERDEN BERÜCKSICHTIGT
+  ==================================== */
+
+  function validJingle(item) {
+
+    return item &&
+
+      item.active === true &&
+
+      Number.isSafeInteger(item.id) &&
+
+      item.id > 0 &&
+
+      typeof item.title === "string" &&
+
+      item.title.trim() !== "" &&
+
+      validVideo(item.video);
+
+  }
+
+
+  /* ====================================
+     04 – JINGLE-BIBLIOTHEK
+
+     MANUAL:
+     MANUELL AUSGEWÄHLTER JINGLE
+
+     ROTATION:
+     JINGLES WECHSELN DER REIHE NACH
+
+     RANDOM:
+     ZUFÄLLIGE JINGLE-AUSWAHL
+
+     BELIEBIG VIELE JINGLE-EINTRÄGE
+     WERDEN UNTERSTÜTZT
+  ==================================== */
+
+  function selectJingle(data) {
+
+
+    /* KOMPATIBILITÄT MIT ALTER JSON-DATEI */
+
+    if (!Array.isArray(data.jingles)) {
+
+      return data.jingle || null;
+
+    }
+
+
+    /* NUR AKTIVE JINGLES AUSWÄHLEN */
+
+    const enabled =
+
+      data.jingles.filter(validJingle);
+
+
+    /* KEINE AKTIVEN JINGLES VORHANDEN */
+
+    if (!enabled.length) {
+
+      return null;
+
+    }
+
+
+    /* WIEDERGABEMODUS LADEN */
+
+    const settings =
+
+      data.jingleSettings || {};
+
+    const mode =
+
+      settings.mode || "manual";
+
+
+    /* ====================================
+       ZUFÄLLIGE JINGLE-AUSWAHL
+    ==================================== */
+
+    if (mode === "random") {
+
+      const randomIndex = Math.floor(
+
+        Math.random() * enabled.length
+
+      );
+
+      return enabled[randomIndex];
+
+    }
+
+
+    /* ====================================
+       AUTOMATISCHE JINGLE-ROTATION
+    ==================================== */
+
+    if (mode === "rotation") {
+
+      let index = 0;
+
+      try {
+
+
+        /* ZULETZT ANGEZEIGTEN JINGLE LESEN */
+
+        const lastId =
+
+          localStorage.getItem(
+            ROTATION_KEY
+          );
+
+        const lastIndex = enabled.findIndex(
+
+          item => String(item.id) === lastId
+
+        );
+
+
+        /* NÄCHSTEN AKTIVEN JINGLE AUSWÄHLEN */
+
+        index =
+
+          (lastIndex + 1) % enabled.length;
+
+
+        /* AKTUELLEN JINGLE SPEICHERN */
+
+        localStorage.setItem(
+
+          ROTATION_KEY,
+
+          String(enabled[index].id)
+
+        );
+
+      } catch {
+
+        // Wenn kein Browserspeicher verfügbar
+        // ist, wird der erste aktive Jingle
+        // angezeigt.
+
+      }
+
+      return enabled[index];
+
+    }
+
+
+    /* ====================================
+       MANUELLE JINGLE-AUSWAHL
+
+       FALLS DER AUSGEWÄHLTE JINGLE NICHT
+       AKTIV IST, WIRD DER ERSTE AKTIVE
+       JINGLE ANGEZEIGT
+    ==================================== */
+
+    return enabled.find(
+
+      item => item.id === settings.selected
+
+    ) || enabled[0];
+
+  }
+
+
+  /* ====================================
+     05 – UPCOMING.JSON LADEN
+
+     DIE MUSIKVORSCHAU HAT IMMER VORRANG
+     VOR DER GESAMTEN JINGLE-BIBLIOTHEK
+  ==================================== */
+
+  async function loadUpcoming() {
+
+    try {
+
+
+      /* AKTUELLE JSON-DATEI LADEN */
+
+      const response = await fetch(
+
+        "upcoming.json",
+
+        {
+          cache: "no-store"
+        }
+
+      );
+
+      if (!response.ok) {
+
+        throw new Error(
+          "JSON-Datei nicht verfügbar."
+        );
+
+      }
+
+      const data = await response.json();
+
+
+      /* KONFIGURATION PRÜFEN */
+
+      if (
+
+        !data ||
+
+        !data.upcoming ||
+
+        typeof data.upcoming.active !== "boolean"
+
+      ) {
+
+        throw new Error(
+          "Ungültige Konfiguration."
+        );
+
+      }
+
+
+      /* ====================================
+         MUSIKVORSCHAU AKTIV
+
+         JINGLE-BIBLIOTHEK WIRD NICHT
+         VERWENDET
+      ==================================== */
+
+      if (data.upcoming.active === true) {
+
+        renderItem(
+
+          data.upcoming,
+
+          false
+
+        );
+
+        return;
+
+      }
+
+
+      /* ====================================
+         KEINE MUSIKVORSCHAU AKTIV
+
+         JINGLE AUS BIBLIOTHEK AUSWÄHLEN
+      ==================================== */
+
+      const jingle = selectJingle(data);
+
+
+      /* KEIN AKTIVER JINGLE VORHANDEN */
+
+      if (!jingle) {
+
+        status.textContent =
+
+          "Zurzeit ist keine Videovorschau verfügbar.";
+
+        status.hidden = false;
+
+        return;
+
+      }
+
+
+      /* AUSGEWÄHLTEN JINGLE ANZEIGEN */
+
+      renderItem(
+
+        jingle,
+
+        true
+
+      );
+
+
+    } catch (error) {
+
+      console.error(
+
+        "R.M.B. Upcoming:",
+
+        error
+
+      );
+
+      status.textContent =
+
+        "Die Videovorschau konnte nicht geladen werden.";
+
+      status.hidden = false;
+
+    }
+
+  }
+
+
+  /* ====================================
+     06 – VIDEO ÖFFNEN
+  ==================================== */
 
   function openVideo() {
 
-    previousFocus = document.activeElement;
+    if (!ready) {
+
+      return;
+
+    }
+
+    previousFocus =
+
+      document.activeElement;
 
     modal.classList.add("open");
-    modal.setAttribute("aria-hidden", "false");
 
-    document.body.classList.add("modal-open");
+    modal.setAttribute(
+
+      "aria-hidden",
+
+      "false"
+
+    );
+
+    document.body.classList.add(
+
+      "modal-open"
+
+    );
 
     dialog.focus();
 
     const playPromise = video.play();
 
     if (playPromise !== undefined) {
+
       playPromise.catch(function () {
-        // Browser kann manuelles Starten verlangen.
+
+        // Manuelles Starten über die
+        // Player-Steuerung bleibt möglich.
+
       });
+
     }
+
   }
+
+
+  /* ====================================
+     07 – VIDEO SCHLIESSEN
+
+     WIEDERGABE STOPPEN UND ZURÜCKSETZEN
+  ==================================== */
 
   function closeVideo() {
 
     video.pause();
-    video.currentTime = 0;
+
+    if (video.readyState > 0) {
+
+      video.currentTime = 0;
+
+    }
 
     modal.classList.remove("open");
-    modal.setAttribute("aria-hidden", "true");
 
-    document.body.classList.remove("modal-open");
+    modal.setAttribute(
+
+      "aria-hidden",
+
+      "true"
+
+    );
+
+    document.body.classList.remove(
+
+      "modal-open"
+
+    );
 
     if (
+
       previousFocus &&
+
       typeof previousFocus.focus === "function"
+
     ) {
+
       previousFocus.focus();
+
     }
+
   }
 
+
+  /* ====================================
+     08 – PLAY- UND SCHLIESSEN-BUTTON
+  ==================================== */
+
   openButton.addEventListener(
+
     "click",
+
     openVideo
+
   );
 
   closeButton.addEventListener(
+
     "click",
+
     closeVideo
+
   );
 
+
+  /* ====================================
+     09 – POPUP AUSSENBEREICH
+  ==================================== */
+
   modal.addEventListener(
+
     "click",
+
     function (event) {
 
       if (event.target === modal) {
+
         closeVideo();
+
       }
+
     }
+
   );
 
+
+  /* ====================================
+     10 – TASTATURSTEUERUNG
+  ==================================== */
+
   document.addEventListener(
+
     "keydown",
+
     function (event) {
 
       if (!modal.classList.contains("open")) {
+
         return;
+
       }
 
       if (event.key === "Escape") {
+
         closeVideo();
+
         return;
+
       }
 
       if (event.key === "Tab") {
 
         const focusable = [
+
           closeButton,
+
           video
+
         ];
 
         const first = focusable[0];
-        const last = focusable[focusable.length - 1];
+
+        const last =
+
+          focusable[focusable.length - 1];
 
         if (
+
           event.shiftKey &&
+
           document.activeElement === first
+
         ) {
+
           event.preventDefault();
+
           last.focus();
 
         } else if (
+
           !event.shiftKey &&
+
           document.activeElement === last
+
         ) {
+
           event.preventDefault();
+
           first.focus();
 
         } else if (
-          !focusable.includes(document.activeElement)
+
+          !focusable.includes(
+            document.activeElement
+          )
+
         ) {
+
           event.preventDefault();
-          first.focus();
+
+          (event.shiftKey ? last : first).focus();
+
         }
+
       }
+
     }
+
   );
+
+
+  /* ====================================
+     11 – ANWENDUNG STARTEN
+  ==================================== */
+
+  loadUpcoming();
+
 
 })();
 
