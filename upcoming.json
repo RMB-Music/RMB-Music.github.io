@@ -1,1 +1,78 @@
+{
+  "jingleSettings": {
+    "mode": "rotation",
+    "selected": 1
+  },
 
+  "jingles": [
+    {
+      "id": 1,
+      "active": true,
+      "title": "The sound of R.M.B.",
+      "video": "videos/RMB-Jingle.mp4"
+    },
+    {
+      "id": 2,
+      "active": false,
+      "title": "",
+      "video": ""
+    },
+    {
+      "id": 3,
+      "active": false,
+      "title": "",
+      "video": ""
+    },
+    {
+      "id": 4,
+      "active": false,
+      "title": "",
+      "video": ""
+    },
+    {
+      "id": 5,
+      "active": false,
+      "title": "",
+      "video": ""
+    },
+    {
+      "id": 6,
+      "active": false,
+      "title": "",
+      "video": ""
+    },
+    {
+      "id": 7,
+      "active": false,
+      "title": "",
+      "video": ""
+    },
+    {
+      "id": 8,
+      "active": false,
+      "title": "",
+      "video": ""
+    },
+    {
+      "id": 9,
+      "active": false,
+      "title": "",
+      "video": ""
+    },
+    {
+      "id": 10,
+      "active": false,
+      "title": "",
+      "video": ""
+    }
+  ],
+
+  "upcoming": {
+    "active": false,
+    "title": "R-M-B … Are here!",
+    "version": "Electro Club Mix",
+    "video": "videos/R-M-B-Are-Here-Upcoming.MP4",
+    "releaseDate": "",
+    "format": "9:16"
+  }
+}
